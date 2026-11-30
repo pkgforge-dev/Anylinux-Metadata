@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-30T14:50:35.099Z",
+  "updatedAt": "2026-11-30T15:22:29.942Z",
   "totalAnylinuxApps": 523,
   "flathubCoveredCount": 259,
   "targetCount": 264,
-  "completedCount": 222,
-  "pendingCount": 42,
-  "progressPercent": 84,
+  "completedCount": 264,
+  "pendingCount": 0,
+  "progressPercent": 100,
   "completed": [
     {
       "name": "12to11",
@@ -122,6 +122,12 @@
       "slug": "bulky"
     },
     {
+      "name": "Candle",
+      "url": "https://github.com/pkgforge-dev/Candle-AppImage",
+      "repo": "pkgforge-dev/Candle-AppImage",
+      "slug": "candle"
+    },
+    {
       "name": "Cannonball",
       "url": "https://github.com/pkgforge-dev/Cannonball-AppImage",
       "repo": "pkgforge-dev/Cannonball-AppImage",
@@ -150,6 +156,18 @@
       "url": "https://github.com/pkgforge-dev/Catfish-AppImage",
       "repo": "pkgforge-dev/Catfish-AppImage",
       "slug": "catfish"
+    },
+    {
+      "name": "ChatGPT",
+      "url": "https://github.com/pkgforge-dev/ChatGPT-Desktop-AppImage",
+      "repo": "pkgforge-dev/ChatGPT-Desktop-AppImage",
+      "slug": "chatgpt"
+    },
+    {
+      "name": "Chocolate Stunts",
+      "url": "https://github.com/pkgforge-dev/Chocolate-Stunts-AppImage",
+      "repo": "pkgforge-dev/Chocolate-Stunts-AppImage",
+      "slug": "chocolate-stunts"
     },
     {
       "name": "ClassicImageViewer",
@@ -260,6 +278,12 @@
       "slug": "deadbeef"
     },
     {
+      "name": "DeckCraft",
+      "url": "https://github.com/pkgforge-dev/DeckCraft-AppImage",
+      "repo": "pkgforge-dev/DeckCraft-AppImage",
+      "slug": "deckcraft"
+    },
+    {
       "name": "Deepin Calculator",
       "url": "https://github.com/pkgforge-dev/Deepin-Calculator-AppImage",
       "repo": "pkgforge-dev/Deepin-Calculator-AppImage",
@@ -278,10 +302,22 @@
       "slug": "denise"
     },
     {
+      "name": "DesignCraft",
+      "url": "https://github.com/pkgforge-dev/DesignCraft-AppImage",
+      "repo": "pkgforge-dev/DesignCraft-AppImage",
+      "slug": "designcraft"
+    },
+    {
       "name": "dethrace",
       "url": "https://github.com/pkgforge-dev/dethrace-AppImage",
       "repo": "pkgforge-dev/dethrace-AppImage",
       "slug": "dethrace"
+    },
+    {
+      "name": "Devin Desktop",
+      "url": "https://github.com/pkgforge-dev/Devin-Desktop-AppImage",
+      "repo": "pkgforge-dev/Devin-Desktop-AppImage",
+      "slug": "devin-desktop"
     },
     {
       "name": "DiffPDF",
@@ -300,6 +336,12 @@
       "url": "https://github.com/pkgforge-dev/DingusPPC-AppImage",
       "repo": "pkgforge-dev/DingusPPC-AppImage",
       "slug": "dingusppc"
+    },
+    {
+      "name": "Distrobox",
+      "url": "https://github.com/pkgforge-dev/Distrobox-AppImage",
+      "repo": "pkgforge-dev/Distrobox-AppImage",
+      "slug": "distrobox"
     },
     {
       "name": "DNZHRecomp",
@@ -374,6 +416,12 @@
       "slug": "ecwolf"
     },
     {
+      "name": "EffectCraft",
+      "url": "https://github.com/pkgforge-dev/EffectCraft-AppImage",
+      "repo": "pkgforge-dev/EffectCraft-AppImage",
+      "slug": "effectcraft"
+    },
+    {
       "name": "ePSXe",
       "url": "https://github.com/pkgforge-dev/ePSXe-AppImage",
       "repo": "pkgforge-dev/ePSXe-AppImage",
@@ -404,10 +452,28 @@
       "slug": "ffmpeg"
     },
     {
+      "name": "FilmCraft",
+      "url": "https://github.com/pkgforge-dev/FilmCraft-AppImage",
+      "repo": "pkgforge-dev/FilmCraft-AppImage",
+      "slug": "filmcraft"
+    },
+    {
+      "name": "Firefox-PowerPC64",
+      "url": "https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage",
+      "repo": "pkgforge-dev/Firefox-PowerPC64-AppImage",
+      "slug": "firefox-powerpc64"
+    },
+    {
       "name": "Flashrom",
       "url": "https://github.com/pkgforge-dev/Flashrom-AppImage",
       "repo": "pkgforge-dev/Flashrom-AppImage",
       "slug": "flashrom"
+    },
+    {
+      "name": "FlatCAM",
+      "url": "https://github.com/pkgforge-dev/FlatCAM-AppImage",
+      "repo": "pkgforge-dev/FlatCAM-AppImage",
+      "slug": "flatcam"
     },
     {
       "name": "foobar2000",
@@ -470,6 +536,12 @@
       "slug": "gearsystem"
     },
     {
+      "name": "Geartowns",
+      "url": "https://github.com/pkgforge-dev/Geartowns-AppImage",
+      "repo": "pkgforge-dev/Geartowns-AppImage",
+      "slug": "geartowns"
+    },
+    {
       "name": "Ghostscript",
       "url": "https://github.com/pkgforge-dev/Ghostscript-AppImage",
       "repo": "pkgforge-dev/Ghostscript-AppImage",
@@ -500,6 +572,12 @@
       "slug": "github-desktop-plus"
     },
     {
+      "name": "Glypha",
+      "url": "https://github.com/pkgforge-dev/Glypha-AppImage",
+      "repo": "pkgforge-dev/Glypha-AppImage",
+      "slug": "glypha"
+    },
+    {
       "name": "Gnome Pomodoro",
       "url": "https://github.com/pkgforge-dev/gnome-pomodoro-appimage",
       "repo": "pkgforge-dev/gnome-pomodoro-appimage",
@@ -518,10 +596,22 @@
       "slug": "gnu-freedink"
     },
     {
+      "name": "goose Desktop",
+      "url": "https://github.com/pkgforge-dev/goose-Desktop-AppImage",
+      "repo": "pkgforge-dev/goose-Desktop-AppImage",
+      "slug": "goose-desktop"
+    },
+    {
       "name": "Gram",
       "url": "https://github.com/pkgforge-dev/Gram-AppImage-Enhanced",
       "repo": "pkgforge-dev/Gram-AppImage-Enhanced",
       "slug": "gram"
+    },
+    {
+      "name": "GridCraft",
+      "url": "https://github.com/pkgforge-dev/GridCraft-AppImage",
+      "repo": "pkgforge-dev/GridCraft-AppImage",
+      "slug": "gridcraft"
     },
     {
       "name": "Helium Browser",
@@ -596,10 +686,28 @@
       "slug": "kdeconnect"
     },
     {
+      "name": "KDE Partition Manager",
+      "url": "https://github.com/pkgforge-dev/KDE-Partition-Manager-AppImage",
+      "repo": "pkgforge-dev/KDE-Partition-Manager-AppImage",
+      "slug": "kde-partition-manager"
+    },
+    {
+      "name": "KeeperFX",
+      "url": "https://github.com/pkgforge-dev/KeeperFX-AppImage",
+      "repo": "pkgforge-dev/KeeperFX-AppImage",
+      "slug": "keeperfx"
+    },
+    {
       "name": "Kronos",
       "url": "https://github.com/pkgforge-dev/Kronos-AppImage",
       "repo": "pkgforge-dev/Kronos-AppImage",
       "slug": "kronos"
+    },
+    {
+      "name": "KytyPS5",
+      "url": "https://github.com/pkgforge-dev/KytyPS5-AppImage",
+      "repo": "pkgforge-dev/KytyPS5-AppImage",
+      "slug": "kytyps5"
     },
     {
       "name": "Ladybird",
@@ -612,6 +720,12 @@
       "url": "https://github.com/pkgforge-dev/Libation-AppImage",
       "repo": "pkgforge-dev/Libation-AppImage",
       "slug": "libation"
+    },
+    {
+      "name": "LightCraft",
+      "url": "https://github.com/pkgforge-dev/LightCraft-AppImage",
+      "repo": "pkgforge-dev/LightCraft-AppImage",
+      "slug": "lightcraft"
     },
     {
       "name": "Lighthouse",
@@ -636,6 +750,12 @@
       "url": "https://github.com/pkgforge-dev/MarioKart64Recomp-AppImage",
       "repo": "pkgforge-dev/MarioKart64Recomp-AppImage",
       "slug": "mariokart64recomp"
+    },
+    {
+      "name": "MaSzyna",
+      "url": "https://github.com/pkgforge-dev/MaSzyna-AppImage",
+      "repo": "pkgforge-dev/MaSzyna-AppImage",
+      "slug": "maszyna"
     },
     {
       "name": "MATE Calculator",
@@ -674,10 +794,22 @@
       "slug": "myth-ii"
     },
     {
+      "name": "Namida",
+      "url": "https://github.com/pkgforge-dev/Namida-AppImage",
+      "repo": "pkgforge-dev/Namida-AppImage",
+      "slug": "namida"
+    },
+    {
       "name": "NBlood",
       "url": "https://github.com/pkgforge-dev/NBlood-AppImage",
       "repo": "pkgforge-dev/NBlood-AppImage",
       "slug": "nblood"
+    },
+    {
+      "name": "NetHack-X11",
+      "url": "https://github.com/pkgforge-dev/NetHack-X11-AppImage",
+      "repo": "pkgforge-dev/NetHack-X11-AppImage",
+      "slug": "nethack-x11"
     },
     {
       "name": "NFSIISE",
@@ -692,10 +824,22 @@
       "slug": "nitrogen"
     },
     {
+      "name": "Nota DAW",
+      "url": "https://github.com/pkgforge-dev/Nota-DAW-AppImage-Enhanced",
+      "repo": "pkgforge-dev/Nota-DAW-AppImage-Enhanced",
+      "slug": "nota-daw"
+    },
+    {
       "name": "NP2kai",
       "url": "https://github.com/pkgforge-dev/Neko-Project-II-Kai-AppImage",
       "repo": "pkgforge-dev/Neko-Project-II-Kai-AppImage",
       "slug": "np2kai"
+    },
+    {
+      "name": "NSCB Desktop",
+      "url": "https://github.com/pkgforge-dev/NSCB-Desktop-AppImage-Enhanced",
+      "repo": "pkgforge-dev/NSCB-Desktop-AppImage-Enhanced",
+      "slug": "nscb-desktop"
     },
     {
       "name": "NSZ",
@@ -734,6 +878,18 @@
       "slug": "openclaw"
     },
     {
+      "name": "OpenCMR2",
+      "url": "https://github.com/pkgforge-dev/OpenCMR2-AppImage",
+      "repo": "pkgforge-dev/OpenCMR2-AppImage",
+      "slug": "opencmr2"
+    },
+    {
+      "name": "Open CoD:UO",
+      "url": "https://github.com/pkgforge-dev/opencoduo-AppImage",
+      "repo": "pkgforge-dev/opencoduo-AppImage",
+      "slug": "open-cod-uo"
+    },
+    {
       "name": "OpenGothic",
       "url": "https://github.com/pkgforge-dev/OpenGothic-AppImage",
       "repo": "pkgforge-dev/OpenGothic-AppImage",
@@ -744,6 +900,12 @@
       "url": "https://github.com/pkgforge-dev/OpenJazz-AppImage",
       "repo": "pkgforge-dev/OpenJazz-AppImage",
       "slug": "openjazz"
+    },
+    {
+      "name": "OpenKeeper",
+      "url": "https://github.com/pkgforge-dev/OpenKeeper-AppImage",
+      "repo": "pkgforge-dev/OpenKeeper-AppImage",
+      "slug": "openkeeper"
     },
     {
       "name": "OpenLara",
@@ -762,6 +924,12 @@
       "url": "https://github.com/pkgforge-dev/OpenMoHAA-AppImage",
       "repo": "pkgforge-dev/OpenMoHAA-AppImage",
       "slug": "openmohaa"
+    },
+    {
+      "name": "OpenRealm",
+      "url": "https://github.com/pkgforge-dev/OpenRealm-AppImage",
+      "repo": "pkgforge-dev/OpenRealm-AppImage",
+      "slug": "openrealm"
     },
     {
       "name": "OpenSnitch",
@@ -788,6 +956,12 @@
       "slug": "opentyrian2000"
     },
     {
+      "name": "OpenUnleashed",
+      "url": "https://github.com/pkgforge-dev/OpenUnleashed-AppImage",
+      "repo": "pkgforge-dev/OpenUnleashed-AppImage",
+      "slug": "openunleashed"
+    },
+    {
       "name": "OpenXRay",
       "url": "https://github.com/pkgforge-dev/OpenXRay-AppImage",
       "repo": "pkgforge-dev/OpenXRay-AppImage",
@@ -804,6 +978,12 @@
       "url": "https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced",
       "repo": "pkgforge-dev/Paperboat-AppImage-Enhanced",
       "slug": "paperboat"
+    },
+    {
+      "name": "Patchy",
+      "url": "https://github.com/pkgforge-dev/Patchy-AppImage",
+      "repo": "pkgforge-dev/Patchy-AppImage",
+      "slug": "patchy"
     },
     {
       "name": "Pattypan",
@@ -824,6 +1004,12 @@
       "slug": "pcsx-redux"
     },
     {
+      "name": "PdfCraft",
+      "url": "https://github.com/pkgforge-dev/PdfCraft-AppImage",
+      "repo": "pkgforge-dev/PdfCraft-AppImage",
+      "slug": "pdfcraft"
+    },
+    {
       "name": "Perfect Dark",
       "url": "https://github.com/pkgforge-dev/Perfect-Dark-AppImage",
       "repo": "pkgforge-dev/Perfect-Dark-AppImage",
@@ -840,6 +1026,12 @@
       "url": "https://github.com/pkgforge-dev/phoenix-x-server-AppImage",
       "repo": "pkgforge-dev/phoenix-x-server-AppImage",
       "slug": "phoenix-x-server"
+    },
+    {
+      "name": "PhotoCraft",
+      "url": "https://github.com/pkgforge-dev/PhotoCraft-AppImage",
+      "repo": "pkgforge-dev/PhotoCraft-AppImage",
+      "slug": "photocraft"
     },
     {
       "name": "Piglit",
@@ -1028,6 +1220,12 @@
       "slug": "servo"
     },
     {
+      "name": "Shadow of the Wyrm",
+      "url": "https://github.com/pkgforge-dev/Shadow-of-the-Wyrm-AppImage",
+      "repo": "pkgforge-dev/Shadow-of-the-Wyrm-AppImage",
+      "slug": "shadow-of-the-wyrm"
+    },
+    {
       "name": "SheepShaver",
       "url": "https://github.com/pkgforge-dev/SheepShaver-AppImage",
       "repo": "pkgforge-dev/SheepShaver-AppImage",
@@ -1082,6 +1280,12 @@
       "slug": "sonic-robo-blast-2"
     },
     {
+      "name": "SoundCraft",
+      "url": "https://github.com/pkgforge-dev/SoundCraft-AppImage",
+      "repo": "pkgforge-dev/SoundCraft-AppImage",
+      "slug": "soundcraft"
+    },
+    {
       "name": "sound-space-plus",
       "url": "https://github.com/pkgforge-dev/sound-space-plus-AppImage",
       "repo": "pkgforge-dev/sound-space-plus-AppImage",
@@ -1130,6 +1334,12 @@
       "slug": "super-mario-war"
     },
     {
+      "name": "Syncthing",
+      "url": "https://github.com/pkgforge-dev/Syncthing-AppImage",
+      "repo": "pkgforge-dev/Syncthing-AppImage",
+      "slug": "syncthing"
+    },
+    {
       "name": "tachoparser",
       "url": "https://github.com/pkgforge-dev/tachoparser-AppImage",
       "repo": "pkgforge-dev/tachoparser-AppImage",
@@ -1146,6 +1356,12 @@
       "url": "https://github.com/pkgforge-dev/Themix-GUI-AppImage",
       "repo": "pkgforge-dev/Themix-GUI-AppImage",
       "slug": "themix"
+    },
+    {
+      "name": "Tibia",
+      "url": "https://github.com/pkgforge-dev/Tibia-AppImage",
+      "repo": "pkgforge-dev/Tibia-AppImage",
+      "slug": "tibia"
     },
     {
       "name": "Torzu",
@@ -1170,6 +1386,12 @@
       "url": "https://github.com/pkgforge-dev/UnleashedRecomp-AppImage",
       "repo": "pkgforge-dev/UnleashedRecomp-AppImage",
       "slug": "unleashedrecomp"
+    },
+    {
+      "name": "VectorCraft",
+      "url": "https://github.com/pkgforge-dev/VectorCraft-AppImage",
+      "repo": "pkgforge-dev/VectorCraft-AppImage",
+      "slug": "vectorcraft"
     },
     {
       "name": "VeraCrypt",
@@ -1208,6 +1430,12 @@
       "slug": "wipeout-rewrite"
     },
     {
+      "name": "WordCraft",
+      "url": "https://github.com/pkgforge-dev/WordCraft-AppImage",
+      "repo": "pkgforge-dev/WordCraft-AppImage",
+      "slug": "wordcraft"
+    },
+    {
       "name": "Xash3D-FWGS",
       "url": "https://github.com/pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
       "repo": "pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
@@ -1220,10 +1448,22 @@
       "slug": "xclock"
     },
     {
+      "name": "xed",
+      "url": "https://github.com/pkgforge-dev/Xed-AppImage",
+      "repo": "pkgforge-dev/Xed-AppImage",
+      "slug": "xed"
+    },
+    {
       "name": "xenia-canary",
       "url": "https://github.com/pkgforge-dev/xenia-canary-AppImage",
       "repo": "pkgforge-dev/xenia-canary-AppImage",
       "slug": "xenia-canary"
+    },
+    {
+      "name": "Xepub",
+      "url": "https://github.com/pkgforge-dev/Xepub-AppImage",
+      "repo": "pkgforge-dev/Xepub-AppImage",
+      "slug": "xepub"
     },
     {
       "name": "xeyes",
@@ -1280,6 +1520,12 @@
       "slug": "zod-engine"
     },
     {
+      "name": "Zrythm",
+      "url": "https://github.com/pkgforge-dev/Zrythm-AppImage",
+      "repo": "pkgforge-dev/Zrythm-AppImage",
+      "slug": "zrythm"
+    },
+    {
       "name": "AM-GUI",
       "url": "https://github.com/Shikakiben/AM-GUI",
       "repo": "Shikakiben/AM-GUI",
@@ -1290,6 +1536,12 @@
       "url": "https://github.com/kem-a/AppManager",
       "repo": "kem-a/AppManager",
       "slug": "appmanager"
+    },
+    {
+      "name": "Carpocalypse2",
+      "url": "https://github.com/Link4Electronics/Carpocalypse2",
+      "repo": "Link4Electronics/Carpocalypse2",
+      "slug": "carpocalypse2"
     },
     {
       "name": "Citron Neo",
@@ -1340,260 +1592,7 @@
       "slug": "vita3k"
     }
   ],
-  "pending": [
-    {
-      "name": "Candle",
-      "url": "https://github.com/pkgforge-dev/Candle-AppImage",
-      "repo": "pkgforge-dev/Candle-AppImage",
-      "slug": "candle"
-    },
-    {
-      "name": "ChatGPT",
-      "url": "https://github.com/pkgforge-dev/ChatGPT-Desktop-AppImage",
-      "repo": "pkgforge-dev/ChatGPT-Desktop-AppImage",
-      "slug": "chatgpt"
-    },
-    {
-      "name": "Chocolate Stunts",
-      "url": "https://github.com/pkgforge-dev/Chocolate-Stunts-AppImage",
-      "repo": "pkgforge-dev/Chocolate-Stunts-AppImage",
-      "slug": "chocolate-stunts"
-    },
-    {
-      "name": "DeckCraft",
-      "url": "https://github.com/pkgforge-dev/DeckCraft-AppImage",
-      "repo": "pkgforge-dev/DeckCraft-AppImage",
-      "slug": "deckcraft"
-    },
-    {
-      "name": "DesignCraft",
-      "url": "https://github.com/pkgforge-dev/DesignCraft-AppImage",
-      "repo": "pkgforge-dev/DesignCraft-AppImage",
-      "slug": "designcraft"
-    },
-    {
-      "name": "Devin Desktop",
-      "url": "https://github.com/pkgforge-dev/Devin-Desktop-AppImage",
-      "repo": "pkgforge-dev/Devin-Desktop-AppImage",
-      "slug": "devin-desktop"
-    },
-    {
-      "name": "Distrobox",
-      "url": "https://github.com/pkgforge-dev/Distrobox-AppImage",
-      "repo": "pkgforge-dev/Distrobox-AppImage",
-      "slug": "distrobox"
-    },
-    {
-      "name": "EffectCraft",
-      "url": "https://github.com/pkgforge-dev/EffectCraft-AppImage",
-      "repo": "pkgforge-dev/EffectCraft-AppImage",
-      "slug": "effectcraft"
-    },
-    {
-      "name": "FilmCraft",
-      "url": "https://github.com/pkgforge-dev/FilmCraft-AppImage",
-      "repo": "pkgforge-dev/FilmCraft-AppImage",
-      "slug": "filmcraft"
-    },
-    {
-      "name": "Firefox-PowerPC64",
-      "url": "https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage",
-      "repo": "pkgforge-dev/Firefox-PowerPC64-AppImage",
-      "slug": "firefox-powerpc64"
-    },
-    {
-      "name": "FlatCAM",
-      "url": "https://github.com/pkgforge-dev/FlatCAM-AppImage",
-      "repo": "pkgforge-dev/FlatCAM-AppImage",
-      "slug": "flatcam"
-    },
-    {
-      "name": "Geartowns",
-      "url": "https://github.com/pkgforge-dev/Geartowns-AppImage",
-      "repo": "pkgforge-dev/Geartowns-AppImage",
-      "slug": "geartowns"
-    },
-    {
-      "name": "Glypha",
-      "url": "https://github.com/pkgforge-dev/Glypha-AppImage",
-      "repo": "pkgforge-dev/Glypha-AppImage",
-      "slug": "glypha"
-    },
-    {
-      "name": "goose Desktop",
-      "url": "https://github.com/pkgforge-dev/goose-Desktop-AppImage",
-      "repo": "pkgforge-dev/goose-Desktop-AppImage",
-      "slug": "goose-desktop"
-    },
-    {
-      "name": "GridCraft",
-      "url": "https://github.com/pkgforge-dev/GridCraft-AppImage",
-      "repo": "pkgforge-dev/GridCraft-AppImage",
-      "slug": "gridcraft"
-    },
-    {
-      "name": "KDE Partition Manager",
-      "url": "https://github.com/pkgforge-dev/KDE-Partition-Manager-AppImage",
-      "repo": "pkgforge-dev/KDE-Partition-Manager-AppImage",
-      "slug": "kde-partition-manager"
-    },
-    {
-      "name": "KeeperFX",
-      "url": "https://github.com/pkgforge-dev/KeeperFX-AppImage",
-      "repo": "pkgforge-dev/KeeperFX-AppImage",
-      "slug": "keeperfx"
-    },
-    {
-      "name": "KytyPS5",
-      "url": "https://github.com/pkgforge-dev/KytyPS5-AppImage",
-      "repo": "pkgforge-dev/KytyPS5-AppImage",
-      "slug": "kytyps5"
-    },
-    {
-      "name": "LightCraft",
-      "url": "https://github.com/pkgforge-dev/LightCraft-AppImage",
-      "repo": "pkgforge-dev/LightCraft-AppImage",
-      "slug": "lightcraft"
-    },
-    {
-      "name": "MaSzyna",
-      "url": "https://github.com/pkgforge-dev/MaSzyna-AppImage",
-      "repo": "pkgforge-dev/MaSzyna-AppImage",
-      "slug": "maszyna"
-    },
-    {
-      "name": "Namida",
-      "url": "https://github.com/pkgforge-dev/Namida-AppImage",
-      "repo": "pkgforge-dev/Namida-AppImage",
-      "slug": "namida"
-    },
-    {
-      "name": "NetHack-X11",
-      "url": "https://github.com/pkgforge-dev/NetHack-X11-AppImage",
-      "repo": "pkgforge-dev/NetHack-X11-AppImage",
-      "slug": "nethack-x11"
-    },
-    {
-      "name": "Nota DAW",
-      "url": "https://github.com/pkgforge-dev/Nota-DAW-AppImage-Enhanced",
-      "repo": "pkgforge-dev/Nota-DAW-AppImage-Enhanced",
-      "slug": "nota-daw"
-    },
-    {
-      "name": "NSCB Desktop",
-      "url": "https://github.com/pkgforge-dev/NSCB-Desktop-AppImage-Enhanced",
-      "repo": "pkgforge-dev/NSCB-Desktop-AppImage-Enhanced",
-      "slug": "nscb-desktop"
-    },
-    {
-      "name": "OpenCMR2",
-      "url": "https://github.com/pkgforge-dev/OpenCMR2-AppImage",
-      "repo": "pkgforge-dev/OpenCMR2-AppImage",
-      "slug": "opencmr2"
-    },
-    {
-      "name": "Open CoD:UO",
-      "url": "https://github.com/pkgforge-dev/opencoduo-AppImage",
-      "repo": "pkgforge-dev/opencoduo-AppImage",
-      "slug": "open-cod-uo"
-    },
-    {
-      "name": "OpenKeeper",
-      "url": "https://github.com/pkgforge-dev/OpenKeeper-AppImage",
-      "repo": "pkgforge-dev/OpenKeeper-AppImage",
-      "slug": "openkeeper"
-    },
-    {
-      "name": "OpenRealm",
-      "url": "https://github.com/pkgforge-dev/OpenRealm-AppImage",
-      "repo": "pkgforge-dev/OpenRealm-AppImage",
-      "slug": "openrealm"
-    },
-    {
-      "name": "OpenUnleashed",
-      "url": "https://github.com/pkgforge-dev/OpenUnleashed-AppImage",
-      "repo": "pkgforge-dev/OpenUnleashed-AppImage",
-      "slug": "openunleashed"
-    },
-    {
-      "name": "Patchy",
-      "url": "https://github.com/pkgforge-dev/Patchy-AppImage",
-      "repo": "pkgforge-dev/Patchy-AppImage",
-      "slug": "patchy"
-    },
-    {
-      "name": "PdfCraft",
-      "url": "https://github.com/pkgforge-dev/PdfCraft-AppImage",
-      "repo": "pkgforge-dev/PdfCraft-AppImage",
-      "slug": "pdfcraft"
-    },
-    {
-      "name": "PhotoCraft",
-      "url": "https://github.com/pkgforge-dev/PhotoCraft-AppImage",
-      "repo": "pkgforge-dev/PhotoCraft-AppImage",
-      "slug": "photocraft"
-    },
-    {
-      "name": "Shadow of the Wyrm",
-      "url": "https://github.com/pkgforge-dev/Shadow-of-the-Wyrm-AppImage",
-      "repo": "pkgforge-dev/Shadow-of-the-Wyrm-AppImage",
-      "slug": "shadow-of-the-wyrm"
-    },
-    {
-      "name": "SoundCraft",
-      "url": "https://github.com/pkgforge-dev/SoundCraft-AppImage",
-      "repo": "pkgforge-dev/SoundCraft-AppImage",
-      "slug": "soundcraft"
-    },
-    {
-      "name": "Syncthing",
-      "url": "https://github.com/pkgforge-dev/Syncthing-AppImage",
-      "repo": "pkgforge-dev/Syncthing-AppImage",
-      "slug": "syncthing"
-    },
-    {
-      "name": "Tibia",
-      "url": "https://github.com/pkgforge-dev/Tibia-AppImage",
-      "repo": "pkgforge-dev/Tibia-AppImage",
-      "slug": "tibia"
-    },
-    {
-      "name": "VectorCraft",
-      "url": "https://github.com/pkgforge-dev/VectorCraft-AppImage",
-      "repo": "pkgforge-dev/VectorCraft-AppImage",
-      "slug": "vectorcraft"
-    },
-    {
-      "name": "WordCraft",
-      "url": "https://github.com/pkgforge-dev/WordCraft-AppImage",
-      "repo": "pkgforge-dev/WordCraft-AppImage",
-      "slug": "wordcraft"
-    },
-    {
-      "name": "xed",
-      "url": "https://github.com/pkgforge-dev/Xed-AppImage",
-      "repo": "pkgforge-dev/Xed-AppImage",
-      "slug": "xed"
-    },
-    {
-      "name": "Xepub",
-      "url": "https://github.com/pkgforge-dev/Xepub-AppImage",
-      "repo": "pkgforge-dev/Xepub-AppImage",
-      "slug": "xepub"
-    },
-    {
-      "name": "Zrythm",
-      "url": "https://github.com/pkgforge-dev/Zrythm-AppImage",
-      "repo": "pkgforge-dev/Zrythm-AppImage",
-      "slug": "zrythm"
-    },
-    {
-      "name": "Carpocalypse2",
-      "url": "https://github.com/Link4Electronics/Carpocalypse2",
-      "repo": "Link4Electronics/Carpocalypse2",
-      "slug": "carpocalypse2"
-    }
-  ],
+  "pending": [],
   "flathubCovered": [
     "86Box",
     "AAAAXY",

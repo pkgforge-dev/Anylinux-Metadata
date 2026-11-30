@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
+  "appstream": {
+    "type": "manual",
+    "metadata": {
+      "id": "io.github.second_boot.open_unleashed",
+      "name": "OpenUnleashed",
+      "summary": "Open-source Rust engine reimplementation of Need for Speed: Porsche Unleashed",
+      "description": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "OpenUnleashed is an unofficial, clean-room reimplementation of the Need for Speed: Porsche Unleashed (PC, 2000) game engine written from scratch in Rust with winit and wgpu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "It runs natively on Linux without Wine or emulation, reproducing vehicle physics, Evolution career mode, Factory Driver challenges, and network racing using user-supplied original game data."
+            }
+          ]
+        },
+        {
+          "type": "unordered-list",
+          "items": [
+            [
+              {
+                "type": "text",
+                "value": "Clean-room Rust engine powered by winit and wgpu for modern GPUs"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Reproduces original car physics, opponent AI, traffic, and tracks"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Supports Evolution career, Factory Driver mode, and multiplayer races"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Runs natively on Linux without Windows compatibility layers"
+              }
+            ]
+          ]
+        }
+      ],
+      "projectLicense": "GPL-3.0-or-later",
+      "developer": {
+        "name": "Second-Boot",
+        "url": "https://github.com/Second-Boot"
+      },
+      "homepage": "https://github.com/Second-Boot/Open-Unleashed",
+      "repository": "https://github.com/Second-Boot/Open-Unleashed",
+      "keywords": [
+        "racing",
+        "nfs",
+        "porsche-unleashed",
+        "rust",
+        "wgpu",
+        "engine"
+      ],
+      "categories": [
+        "Game",
+        "SportsGame",
+        "Simulation"
+      ]
+    },
+    "media": {
+      "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/openunleashed.png",
+      "screenshots": [
+        {
+          "caption": "OpenUnleashed interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+        }
+      ]
+    }
+  },
+  "addedAt": "2026-11-30",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/OpenUnleashed-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": true,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input"
+    ],
+    "sessionBus": {
+      "access": "none",
+      "rules": []
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

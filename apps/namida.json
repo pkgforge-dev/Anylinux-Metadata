@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
+  "appstream": {
+    "type": "manual",
+    "metadata": {
+      "id": "io.github.namidaco.namida",
+      "name": "Namida",
+      "summary": "Feature-rich music and video player with YouTube support built in Flutter",
+      "description": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "Namida is a feature-rich desktop music and video player built with Flutter, combining local library playback with integrated YouTube discovery and streaming."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "It features customizable themes, synced lyrics, history tracking, tag editing, and smooth animations across Linux desktops."
+            }
+          ]
+        },
+        {
+          "type": "unordered-list",
+          "items": [
+            [
+              {
+                "type": "text",
+                "value": "Plays local audio and video libraries alongside integrated YouTube streaming"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Rich theme customization, dynamic colors, and sleek animated UI"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Built-in queue management, equalizer, lyrics display, and library indexing"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Playlist backup, metadata tagging, and miniplayer support"
+              }
+            ]
+          ]
+        }
+      ],
+      "projectLicense": "LicenseRef-Proprietary",
+      "developer": {
+        "name": "namidaco",
+        "url": "https://github.com/namidaco"
+      },
+      "homepage": "https://github.com/namidaco/namida",
+      "repository": "https://github.com/namidaco/namida",
+      "keywords": [
+        "music",
+        "player",
+        "video",
+        "youtube",
+        "flutter",
+        "audio",
+        "lyrics"
+      ],
+      "categories": [
+        "AudioVideo",
+        "Audio",
+        "Music",
+        "Player"
+      ]
+    },
+    "media": {
+      "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/namida.png",
+      "screenshots": [
+        {
+          "caption": "Namida music library view in light theme",
+          "source": "https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_light_1.webp"
+        },
+        {
+          "caption": "Namida dark theme player and track collection",
+          "source": "https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_dark_1.webp"
+        },
+        {
+          "caption": "Namida album and playlist browser",
+          "source": "https://raw.githubusercontent.com/namidaco/namida-assets/main/screenshots/readme/collection_light_2.webp"
+        }
+      ]
+    }
+  },
+  "addedAt": "2026-11-30",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Namida-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": true,
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-write"
+      },
+      {
+        "location": "videos",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "none",
+      "rules": []
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

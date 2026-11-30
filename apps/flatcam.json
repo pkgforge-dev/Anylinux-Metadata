@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
+  "appstream": {
+    "type": "manual",
+    "metadata": {
+      "id": "org.flatcam.flatcam",
+      "name": "FlatCAM",
+      "summary": "2D computer-aided PCB manufacturing tool converting Gerber files to G-Code",
+      "description": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "FlatCAM is an open-source 2D Computer-Aided Manufacturing (CAM) program designed for preparing CNC jobs to manufacture printed circuit boards on CNC routers. It reads Gerber and Excellon drill files from PCB CAD tools and generates isolation routing G-Code."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "Packaged as a portable AnyLinux AppImage, it bundles Python, PyQt5, SciPy, Shapely, and geometry dependencies that are otherwise difficult to install on modern Linux systems."
+            }
+          ]
+        },
+        {
+          "type": "unordered-list",
+          "items": [
+            [
+              {
+                "type": "text",
+                "value": "Imports Gerber, Excellon drill, and SVG files from standard PCB CAD suites"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Generates G-Code for isolation routing, copper clearing, board cutouts, and drilling"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Includes double-sided PCB alignment, solder mask, and bed-leveling utilities"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Built-in 2D geometry viewer and toolpath simulation"
+              }
+            ]
+          ]
+        }
+      ],
+      "projectLicense": "MIT",
+      "developer": {
+        "name": "Juan Pablo Caram",
+        "url": "https://bitbucket.org/jpcgt/flatcam"
+      },
+      "homepage": "https://bitbucket.org/jpcgt/flatcam/src/master",
+      "repository": "https://github.com/pkgforge-dev/FlatCAM-AppImage",
+      "keywords": [
+        "pcb",
+        "cam",
+        "gerber",
+        "gcode",
+        "cnc",
+        "electronics",
+        "routing"
+      ],
+      "categories": [
+        "Engineering",
+        "Electronics",
+        "Science"
+      ]
+    },
+    "media": {
+      "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/flatcam.png",
+      "screenshots": [
+        {
+          "caption": "FlatCAM interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+        }
+      ]
+    }
+  },
+  "addedAt": "2026-11-30",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/FlatCAM-AppImage"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "wayland-or-x11",
+    "audio": "none",
+    "processes": "isolated",
+    "ipc": true,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "none",
+      "rules": []
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

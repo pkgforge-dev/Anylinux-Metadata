@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
+  "appstream": {
+    "type": "manual",
+    "metadata": {
+      "id": "com.tibia.tibia",
+      "name": "Tibia",
+      "summary": "Classic 2D fantasy MMORPG client from CipSoft packaged for Linux",
+      "description": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "Tibia is one of the longest-running 2D fantasy massively multiplayer online role-playing games (MMORPG), created and operated by CipSoft. Players explore vast worlds, battle monsters, complete quests, and interact with guilds and economies."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "value": "This portable AnyLinux AppImage bundles Qt6 and graphics runtime dependencies so the Linux Tibia client runs across modern and legacy distributions."
+            }
+          ]
+        },
+        {
+          "type": "unordered-list",
+          "items": [
+            [
+              {
+                "type": "text",
+                "value": "Official Linux client for the classic 2D fantasy MMORPG Tibia"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Bundles Qt6, OpenGL, Vulkan, and audio libraries for portable execution"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Supports persistent multiplayer worlds, quests, housing, and guild systems"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Self-contained packaging independent of host distribution Qt versions"
+              }
+            ]
+          ]
+        }
+      ],
+      "projectLicense": "LicenseRef-Proprietary",
+      "developer": {
+        "name": "CipSoft GmbH",
+        "url": "https://www.tibia.com"
+      },
+      "homepage": "https://www.tibia.com/account/?subtopic=downloadclient",
+      "repository": "https://github.com/pkgforge-dev/Tibia-AppImage",
+      "keywords": [
+        "tibia",
+        "mmorpg",
+        "rpg",
+        "fantasy",
+        "multiplayer",
+        "cipsoft"
+      ],
+      "categories": [
+        "Game",
+        "RolePlaying"
+      ]
+    },
+    "media": {
+      "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/tibia.png",
+      "screenshots": [
+        {
+          "caption": "Tibia interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+        }
+      ]
+    }
+  },
+  "addedAt": "2026-11-30",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Tibia-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": true,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input"
+    ],
+    "sessionBus": {
+      "access": "none",
+      "rules": []
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}
