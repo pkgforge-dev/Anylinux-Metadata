@@ -36,13 +36,6 @@ function refreshAllViews() {
   populateCategoryFilter();
   renderCatalogGrid();
   renderBacklogTable();
-  populateTemplateDropdown();
-
-  if (catalogData[currentSlug]) {
-    loadAppIntoStudio(currentSlug);
-  } else if (catalogList.length > 0) {
-    loadAppIntoStudio(catalogList[0].slug);
-  }
 
   handleRouting(true);
 }
@@ -104,7 +97,6 @@ initLightbox();
 initAppDetailPage();
 initCatalog();
 initBacklog();
-initStudio();
 initValidator();
 
 handleRouting(true);

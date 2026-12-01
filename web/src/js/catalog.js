@@ -138,7 +138,6 @@ function renderCatalogGrid() {
         <span class="card-footer-badge">AppImage</span>
         <div class="card-actions-quick">
           <a href="?app=${encodeURIComponent(item.slug)}" class="btn btn-xs btn-outline btn-card-inspect" title="View details">${ICONS.eye} View</a>
-          <button class="btn btn-xs btn-outline btn-card-edit" title="Edit in Studio">${ICONS.edit} Edit</button>
           <button class="btn btn-xs btn-outline btn-card-copy" title="Copy JSON">${ICONS.copy}</button>
         </div>
       </div>
@@ -161,12 +160,6 @@ function renderCatalogGrid() {
         navigateToApp(item.slug, true);
       });
     }
-
-    card.querySelector('.btn-card-edit').addEventListener('click', (e) => {
-      e.stopPropagation();
-      loadAppIntoStudio(item.slug);
-      switchTab('studio');
-    });
 
     card.querySelector('.btn-card-copy').addEventListener('click', (e) => {
       e.stopPropagation();

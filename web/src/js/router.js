@@ -101,12 +101,12 @@ function handleRouting(isInitial = false) {
     }
   }
 
-  if (queryTab && ['catalog', 'backlog', 'studio', 'validator'].includes(queryTab)) {
+  if (queryTab && ['catalog', 'backlog', 'validator'].includes(queryTab)) {
     switchTab(queryTab, false);
     return;
   }
 
-  if (rawHash && ['catalog', 'backlog', 'studio', 'validator'].includes(rawHash)) {
+  if (rawHash && ['catalog', 'backlog', 'validator'].includes(rawHash)) {
     switchTab(rawHash, false);
     return;
   }

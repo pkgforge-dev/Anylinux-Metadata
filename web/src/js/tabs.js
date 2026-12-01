@@ -33,7 +33,6 @@ function switchTab(tabId, updateUrl = true) {
   const titles = {
     catalog: 'AnyLinux Metadata Portal',
     backlog: 'Pending Backlog - AnyLinux Metadata Portal',
-    studio: 'Authoring Studio - AnyLinux Metadata Portal',
     validator: 'Manifest Validator - AnyLinux Metadata Portal'
   };
   document.title = titles[tabId] || 'AnyLinux Metadata Portal';

@@ -1,4 +1,4 @@
-name: "Deploy Catalog & Web Editor to GitHub Pages"
+name: "Deploy Catalog & Web Portal to GitHub Pages"
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
       - name: Compile Downstream Distribution Catalog
         run: bun run export
 
-      - name: Copy Web Editor & Assets to dist
+      - name: Copy Web Portal & Assets to dist
         run: |
           cp -r web/* dist/
           mkdir -p dist/icons

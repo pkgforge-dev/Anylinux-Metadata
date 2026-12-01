@@ -25,7 +25,7 @@ Links: [Web Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/) | [Status
 | `schema/` | Zod schemas, sandbox v1 spec, and generated `app-manifest.json` |
 | `scripts/` | Validation, sync, import, enrichment, and export scripts |
 | `tests/` | Automated test suite |
-| `web/` | Static web catalog explorer and manifest editor |
+| `web/` | Static web catalog explorer and schema validator |
 
 ## Commands
 
@@ -44,9 +44,8 @@ Requires **Bun** (v1.1+) or **Node.js** (v20+).
 
 Submissions are accepted via:
 
-1. **Web Editor**: [AnyLinux Metadata Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/)
-2. **Issue Forms**: [New Application Submission](../../issues/new?template=add-app.yml)
-3. **Pull Requests**: Add `apps/<slug>.json` and `icons/<slug>.png` and run `npm run validate && npm test` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+1. **Issue Forms**: [New Application Submission](../../issues/new?template=add-app.yml)
+2. **Pull Requests**: Add `apps/<slug>.json` and `icons/<slug>.png` and run `npm run validate && npm test` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## License
 

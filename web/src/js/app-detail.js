@@ -6,7 +6,6 @@ const appPageCategory = document.getElementById('appPageCategory');
 const appPageBreadcrumbName = document.getElementById('appPageBreadcrumbName');
 const btnAppPageShare = document.getElementById('btnAppPageShare');
 const btnAppPageCopyJson = document.getElementById('btnAppPageCopyJson');
-const btnAppPageEditStudio = document.getElementById('btnAppPageEditStudio');
 const appPageIcon = document.getElementById('appPageIcon');
 const appPageHeroCategory = document.getElementById('appPageHeroCategory');
 const appPageHeroLicense = document.getElementById('appPageHeroLicense');
@@ -311,14 +310,6 @@ function renderAppDetailPage(slug) {
     btnAppPageCopyJsonSnippet.onclick = () => {
       copyTextToClipboard(jsonStr);
       showToast(`Copied ${appName} manifest JSON to clipboard`, 'success');
-    };
-  }
-
-  if (btnAppPageEditStudio) {
-    btnAppPageEditStudio.onclick = () => {
-      loadAppIntoStudio(slug);
-      switchTab('studio');
-      safeScrollToTop();
     };
   }
 }

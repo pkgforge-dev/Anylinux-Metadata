@@ -332,7 +332,7 @@ async function main() {
   }
 
   md += `## Pending Backlog (${targetPending.length})\n\n`;
-  md += `To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or the [Web Editor](https://pkgforge-dev.github.io/Anylinux-Metadata/).\n\n`;
+  md += `To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.\n\n`;
   md += `| Application | Slug | Release Source |\n`;
   md += `| :--- | :--- | :--- |\n`;
   for (const a of targetPending.slice(0, 100)) {

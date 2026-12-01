@@ -20,7 +20,6 @@ const JS_FILES = [
   "app-detail.js",
   "catalog.js",
   "backlog.js",
-  "studio.js",
   "validator.js",
   "init.js"
 ];
@@ -32,7 +31,6 @@ const CSS_FILES = [
   "layout.css",
   "catalog.css",
   "backlog.css",
-  "studio.css",
   "app-detail.css",
   "modals.css",
   "responsive.css"

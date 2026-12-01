@@ -281,7 +281,7 @@
 
 ## Pending Backlog (0)
 
-To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or the [Web Editor](https://pkgforge-dev.github.io/Anylinux-Metadata/).
+To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
 | Application | Slug | Release Source |
 | :--- | :--- | :--- |

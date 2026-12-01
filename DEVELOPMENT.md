@@ -31,7 +31,7 @@ flowchart LR
         direction TB
         Validator["scripts/validate.ts"]
         Exporter["scripts/export-catalog.ts"]
-        WebEditor["web/ (Static SPA)"]
+        WebPortal["web/ (Static SPA)"]
     end
 
     subgraph Downstream["Downstream Consumers"]
@@ -45,7 +45,7 @@ flowchart LR
     Validator --> Exporter
     Exporter --> CatalogJSON
     Exporter --> AppStreamXML
-    WebEditor --> WebPages
+    WebPortal --> WebPages
 ```
 
 ### Component Roles
@@ -54,7 +54,7 @@ flowchart LR
 - **`icons/`**: Curated PNG icon assets corresponding 1:1 with applications in `apps/`.
 - **`schema/`**: Type definitions, Zod validation schemas, sandbox permission profiles, and the pre-compiled IDE JSON Schema (`app-manifest.json`).
 - **`scripts/`**: Automation tooling for synchronization, validation, ingestion, and downstream export.
-- **`web/`**: Zero-dependency browser-based single-page application for non-technical community contributors.
+- **`web/`**: Zero-dependency browser-based catalog explorer, pending backlog viewer, and manifest validator.
 - **`tests/`**: Automated schema and invariant test suite.
 
 ---
@@ -223,14 +223,14 @@ A standard Freedesktop AppStream 1.0 XML catalog collection compressed with Gzip
 
 ---
 
-## 6. Web Editor (`web/`)
+## 6. Web Portal (`web/`)
 
-The repository includes a static web editor located in `web/`:
+The repository includes a static web portal located in `web/`:
 - Zero external runtime dependencies; can be served by any static web server (e.g. `python3 -m http.server 8000` from `web/`).
 - Automatically deployed to GitHub Pages via `.github/workflows/deploy-pages.yml`.
-- Allows contributors to enter app metadata, validate in real-time, preview icons, and automatically generate GitHub issue submissions or JSON manifests.
+- Allows users to browse the catalog, inspect application metadata and sandbox permissions, view the pending backlog, and validate manifest JSON payloads client-side.
 
-To test the web editor locally:
+To test the web portal locally:
 ```bash
 python3 -m http.server 8000 --directory web
 ```
@@ -245,4 +245,4 @@ The project utilizes automated GitHub Actions workflows:
 1. **`validate-pr.yml`**: Triggers on pull requests to `main`. Executes unit tests, validates all manifests against the schema, confirms icon asset presence, and posts an automated summary card.
 2. **`sync-upstream.yml`**: Daily scheduled cron job. Runs `scripts/sync-upstream.ts` to diff against `pkgforge-dev/Anylinux-AppImages` and Flathub. Opens an automated update PR when backlog changes occur.
 3. **`issue-to-pr.yml`**: Triggers when a contributor submits the GitHub Issue Form (`add-app.yml`). Automatically converts the form inputs into a verified manifest and creates a pull request.
-4. **`deploy-pages.yml`**: Triggers on pushes to `main`. Builds catalog artifacts and deploys the static web editor and compiled catalog to GitHub Pages.
+4. **`deploy-pages.yml`**: Triggers on pushes to `main`. Builds catalog artifacts and deploys the static web portal and compiled catalog to GitHub Pages.

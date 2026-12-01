@@ -5,7 +5,6 @@ const validatorReportEl = document.getElementById('validatorReport');
 const btnRunValidation = document.getElementById('btnRunValidation');
 const btnFormatValidatorJson = document.getElementById('btnFormatValidatorJson');
 const btnClearValidatorJson = document.getElementById('btnClearValidatorJson');
-const btnLoadValidToStudio = document.getElementById('btnLoadValidToStudio');
 
 function runValidator() {
   if (!validatorInputEl || !validatorReportEl) return;
@@ -22,7 +21,6 @@ function runValidator() {
     validatorReportEl.innerHTML = `
       <div class="val-banner fail">JSON Syntax Error: ${escapeHtml(err.message)}</div>
     `;
-    if (btnLoadValidToStudio) btnLoadValidToStudio.style.display = 'none';
     return;
   }
 
@@ -79,17 +77,7 @@ function runValidator() {
         <p>Sandbox network: <code>${escapeHtml(sandbox.network || 'none')}</code></p>
       </div>
     `;
-    if (btnLoadValidToStudio) {
-      btnLoadValidToStudio.style.display = 'inline-flex';
-      btnLoadValidToStudio.onclick = () => {
-        const slug = meta.id.split('.').pop().toLowerCase();
-        catalogData[slug] = parsed;
-        loadAppIntoStudio(slug);
-        switchTab('studio');
-      };
-    }
   } else {
-    if (btnLoadValidToStudio) btnLoadValidToStudio.style.display = 'none';
     validatorReportEl.innerHTML = `
       <div class="val-banner fail">${ICONS.cross} Validation Failed: ${errors.length} issue(s) detected</div>
       <ul class="val-errors-list">
@@ -124,7 +112,6 @@ function initValidator() {
       if (!validatorInputEl || !validatorReportEl) return;
       validatorInputEl.value = '';
       validatorReportEl.innerHTML = '<p class="hint">Paste a JSON manifest and click "Validate Manifest" to inspect compliance.</p>';
-      if (btnLoadValidToStudio) btnLoadValidToStudio.style.display = 'none';
     });
   }
 }

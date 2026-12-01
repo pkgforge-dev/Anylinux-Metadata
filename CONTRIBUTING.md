@@ -6,23 +6,14 @@ This document outlines the workflow and quality standards for contributing appli
 
 ## Contribution Channels
 
-### 1. Web Metadata Editor
-
-Contributors may use the browser-based [AnyLinux Metadata Editor](https://pkgforge-dev.github.io/Anylinux-Metadata/). The editor provides:
-- Client-side validation against the canonical schema.
-- Real-time syntax checking (such as trailing period detection on summaries).
-- AST generation for descriptions and list items.
-- Live asset previews for icons and screenshots.
-- Direct export to a pre-filled GitHub issue or downloadable JSON manifest.
-
-### 2. GitHub Issue Forms
+### 1. GitHub Issue Forms
 
 For contributions submitted through the web interface without using Git:
 1. Open a new issue using the [Application Submission Form](../../issues/new?template=add-app.yml).
 2. Complete the required fields (Name, Slug, Reverse-DNS ID, Summary, Description, License, Category, and URLs).
 3. Submit the issue. An automated workflow validates the payload and opens a pull request on your behalf.
 
-### 3. Direct Pull Request
+### 2. Direct Pull Request
 
 For contributors using Git:
 1. Fork and clone the repository:

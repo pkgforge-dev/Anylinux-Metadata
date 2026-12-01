@@ -122,7 +122,6 @@ function openAppDetailModal(slug) {
       </div>
       <div class="modal-footer-buttons">
         <button class="btn btn-sm btn-secondary" id="modalBtnCopyJson">${ICONS.copy} Copy JSON</button>
-        <button class="btn btn-sm btn-primary" id="modalBtnEditStudio">${ICONS.edit} Edit in Studio</button>
       </div>
     </div>
   `;
@@ -130,13 +129,6 @@ function openAppDetailModal(slug) {
   document.getElementById('modalBtnCopyJson').addEventListener('click', () => {
     copyTextToClipboard(JSON.stringify(app, null, 2));
     showToast('Copied JSON manifest to clipboard', 'success');
-  });
-
-  document.getElementById('modalBtnEditStudio').addEventListener('click', () => {
-    closeAppDetailModal();
-    loadAppIntoStudio(slug);
-    switchTab('studio');
-    safeScrollToTop();
   });
 
   const modalItems = modalDetailContent.querySelectorAll('.modal-screenshot-item');
