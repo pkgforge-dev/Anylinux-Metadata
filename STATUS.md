@@ -4,8 +4,8 @@
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `523` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
-| **Flathub Covered** | `259` | Handled directly by Flathub AppStream |
+| **Total AnyLinux AppImages** | `524` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Flathub Covered** | `260` | Handled directly by Flathub AppStream |
 | **Target Database Apps** | `264` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `264` (`100%`) | Fully validated and ready |
 | **Pending Backlog** | `0` | Pending manifest creation or verification |
