@@ -7,12 +7,18 @@ const catalogSearchClearEl = document.getElementById('catalogSearchClear');
 const catalogGridEl = document.getElementById('catalogGrid');
 const catalogResultsCountEl = document.getElementById('catalogResultsCount');
 
+function getItemCategories(item) {
+  const cats = item.appstream?.metadata?.categories;
+  return Array.isArray(cats) && cats.length > 0 ? cats : ['Utility'];
+}
+
 function populateCategoryFilter() {
   if (!catalogCategoryFilterEl) return;
   const counts = {};
   catalogList.forEach((item) => {
-    const cat = item.appstream?.metadata?.categories?.[0] || 'Utility';
-    counts[cat] = (counts[cat] || 0) + 1;
+    new Set(getItemCategories(item)).forEach((cat) => {
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
   });
 
   const currentVal = catalogCategoryFilterEl.value;
@@ -37,12 +43,13 @@ function renderCatalogGrid() {
 
   let filtered = catalogList.filter((item) => {
     const meta = item.appstream?.metadata || {};
+    const itemCats = getItemCategories(item);
     const name = (meta.name || '').toLowerCase();
     const slug = item.slug.toLowerCase();
     const id = (meta.id || '').toLowerCase();
     const summary = (meta.summary || '').toLowerCase();
     const keywords = (meta.keywords || []).map((k) => k.toLowerCase()).join(' ');
-    const categories = (meta.categories || []).map((c) => c.toLowerCase()).join(' ');
+    const categories = itemCats.map((c) => c.toLowerCase()).join(' ');
 
     const matchesSearch =
       !query ||
@@ -55,7 +62,7 @@ function renderCatalogGrid() {
 
     const matchesCategory =
       catFilter === 'all' ||
-      (meta.categories && meta.categories.includes(catFilter));
+      itemCats.includes(catFilter);
 
     return matchesSearch && matchesCategory;
   });
@@ -84,9 +91,9 @@ function renderCatalogGrid() {
   if (filtered.length === 0) {
     catalogResultsCountEl.innerText = 'No applications found matching your criteria';
     catalogGridEl.innerHTML = `
-      <div class="empty-state" role="status" style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--text-dim);">
-        <p style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-secondary);">No applications found matching your criteria</p>
-        <p style="font-size: 0.85rem;">Try clearing the search query or selecting "All Categories"</p>
+      <div class="empty-state" role="status">
+        <p class="empty-state-title">No applications found matching your criteria</p>
+        <p class="empty-state-desc">Try clearing the search query or selecting "All Categories"</p>
       </div>
     `;
     return;

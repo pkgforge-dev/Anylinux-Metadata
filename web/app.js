@@ -1259,12 +1259,18 @@
   const catalogGridEl = document.getElementById('catalogGrid');
   const catalogResultsCountEl = document.getElementById('catalogResultsCount');
   
+  function getItemCategories(item) {
+    const cats = item.appstream?.metadata?.categories;
+    return Array.isArray(cats) && cats.length > 0 ? cats : ['Utility'];
+  }
+  
   function populateCategoryFilter() {
     if (!catalogCategoryFilterEl) return;
     const counts = {};
     catalogList.forEach((item) => {
-      const cat = item.appstream?.metadata?.categories?.[0] || 'Utility';
-      counts[cat] = (counts[cat] || 0) + 1;
+      new Set(getItemCategories(item)).forEach((cat) => {
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
     });
   
     const currentVal = catalogCategoryFilterEl.value;
@@ -1289,12 +1295,13 @@
   
     let filtered = catalogList.filter((item) => {
       const meta = item.appstream?.metadata || {};
+      const itemCats = getItemCategories(item);
       const name = (meta.name || '').toLowerCase();
       const slug = item.slug.toLowerCase();
       const id = (meta.id || '').toLowerCase();
       const summary = (meta.summary || '').toLowerCase();
       const keywords = (meta.keywords || []).map((k) => k.toLowerCase()).join(' ');
-      const categories = (meta.categories || []).map((c) => c.toLowerCase()).join(' ');
+      const categories = itemCats.map((c) => c.toLowerCase()).join(' ');
   
       const matchesSearch =
         !query ||
@@ -1307,7 +1314,7 @@
   
       const matchesCategory =
         catFilter === 'all' ||
-        (meta.categories && meta.categories.includes(catFilter));
+        itemCats.includes(catFilter);
   
       return matchesSearch && matchesCategory;
     });
