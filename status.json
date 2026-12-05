@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-04T04:56:33.694Z",
-  "totalAnylinuxApps": 524,
+  "updatedAt": "2026-12-05T12:52:49.464Z",
+  "totalAnylinuxApps": 525,
   "flathubCoveredCount": 260,
-  "targetCount": 264,
+  "targetCount": 265,
   "completedCount": 264,
-  "pendingCount": 0,
+  "pendingCount": 1,
   "progressPercent": 100,
   "completed": [
     {
@@ -1592,7 +1592,14 @@
       "slug": "vita3k"
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "name": "osmin",
+      "url": "https://github.com/pkgforge-dev/osmin-AppImage",
+      "repo": "pkgforge-dev/osmin-AppImage",
+      "slug": "osmin"
+    }
+  ],
   "flathubCovered": [
     "86Box",
     "AAAAXY",
