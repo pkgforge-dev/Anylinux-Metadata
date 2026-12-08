@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-07T14:35:53.364Z",
-  "totalAnylinuxApps": 526,
+  "updatedAt": "2026-12-08T15:07:23.633Z",
+  "totalAnylinuxApps": 527,
   "flathubCoveredCount": 260,
-  "targetCount": 266,
+  "targetCount": 267,
   "completedCount": 264,
-  "pendingCount": 2,
+  "pendingCount": 3,
   "progressPercent": 99,
   "completed": [
     {
@@ -1593,6 +1593,12 @@
     }
   ],
   "pending": [
+    {
+      "name": "describealaign",
+      "url": "https://github.com/pkgforge-dev/describealaign-AppImage",
+      "repo": "pkgforge-dev/describealaign-AppImage",
+      "slug": "describealaign"
+    },
     {
       "name": "osmin",
       "url": "https://github.com/pkgforge-dev/osmin-AppImage",

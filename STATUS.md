@@ -1,14 +1,14 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-07*
+*Last synchronized: 2026-12-08*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `526` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `527` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `260` | Handled directly by Flathub AppStream |
-| **Target Database Apps** | `266` | Exclusive non-Flathub apps requiring metadata |
+| **Target Database Apps** | `267` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `264` (`99%`) | Fully validated and ready |
-| **Pending Backlog** | `2` | Pending manifest creation or verification |
+| **Pending Backlog** | `3` | Pending manifest creation or verification |
 
 ## Completed Applications (264)
 
@@ -279,11 +279,12 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (2)
+## Pending Backlog (3)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
 | Application | Slug | Release Source |
 | :--- | :--- | :--- |
+| **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
