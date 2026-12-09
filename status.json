@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-08T15:07:23.633Z",
-  "totalAnylinuxApps": 527,
-  "flathubCoveredCount": 260,
+  "updatedAt": "2026-12-09T17:35:41.304Z",
+  "totalAnylinuxApps": 528,
+  "flathubCoveredCount": 261,
   "targetCount": 267,
   "completedCount": 264,
   "pendingCount": 3,
@@ -1743,6 +1743,7 @@
     "Mousai",
     "mpv",
     "NeoChat",
+    "Neovim",
     "Nestopia",
     "Neverball",
     "NewPipe",
