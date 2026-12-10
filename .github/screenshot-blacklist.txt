@@ -1,0 +1,37 @@
+# Slugs excluded from automated headless screenshot capture.
+# One slug per line; lines starting with # and blank lines are ignored.
+# Apps with sandbox.display == "none" are also excluded automatically.
+
+# Pure CLI tools, daemons, servers, and runtime bridges
+12to11
+android-tools
+android-translation-layer
+asphyxia-core
+cuberite
+cursor-cli
+dunst
+ffmpeg
+flashrom
+gamescope
+ghostscript
+imagemagick
+img2pdf
+innoextract
+mednafen
+nsz
+oxicord
+phoenix-x-server
+piglit
+playerctl
+polybar
+qarma
+quickshell
+rofi
+satty
+streamlink
+syncthing
+yt-dlp
+zenity
+
+# Non-x86_64 builds that cannot run on x86_64 GitHub Actions runners
+firefox-powerpc64

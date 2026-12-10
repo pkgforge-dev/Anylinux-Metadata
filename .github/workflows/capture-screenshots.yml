@@ -1,0 +1,81 @@
+name: Capture Missing Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_apps:
+        description: Maximum number of apps to capture (one issue per app)
+        required: false
+        type: number
+        default: 10
+      delay:
+        description: Seconds to wait for each app window to open
+        required: false
+        type: number
+        default: 20
+      settle_delay:
+        description: Seconds to wait after window maps before capture
+        required: false
+        type: number
+        default: 12
+      site_images:
+        description: Also fetch the largest upstream README/homepage image as fallback/comparison
+        required: false
+        type: boolean
+        default: true
+      apps_file:
+        description: Path to newline-separated list of app slugs to process
+        required: false
+        type: string
+        default: screenshots-needed.txt
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: capture-screenshots
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Allow unprivileged user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install capture dependencies
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/{azure,microsoft}*
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q \
+            xvfb x11-xserver-utils x11-utils x11-apps xdotool imagemagick unzip p7zip-full \
+            xz-utils binutils file curl wget jq libfuse2 dbus dbus-x11 \
+            fonts-dejavu-core openbox \
+            libegl1 libgl1 libgl1-mesa-dri libopengl0 mesa-utils \
+            libdbus-glib-1-2 zenity \
+            libasound2t64 libportaudio2 libjack-jackd2-0 libsndfile1 libpulse0 \
+            libvulkan1 mesa-vulkan-drivers libgtk2.0-0t64 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-cursor0 \
+            libxkbcommon-x11-0
+
+      - name: Capture screenshots and file issues
+        env:
+          REPO: ${{ github.repository }}
+          APPS_FILE: ${{ inputs.apps_file }}
+          MAX_APPS: ${{ inputs.max_apps }}
+          DELAY: ${{ inputs.delay }}
+          SETTLE_DELAY: ${{ inputs.settle_delay }}
+          SITE_IMAGES: ${{ inputs.site_images && '1' || '0' }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/capture-app-screenshots.sh
