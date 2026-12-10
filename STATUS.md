@@ -1,14 +1,14 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-09*
+*Last synchronized: 2026-12-10*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `528` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
-| **Flathub Covered** | `261` | Handled directly by Flathub AppStream |
-| **Target Database Apps** | `267` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `264` (`99%`) | Fully validated and ready |
-| **Pending Backlog** | `3` | Pending manifest creation or verification |
+| **Total AnyLinux AppImages** | `533` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Flathub Covered** | `263` | Handled directly by Flathub AppStream |
+| **Target Database Apps** | `270` | Exclusive non-Flathub apps requiring metadata |
+| **Completed Manifests** | `264` (`98%`) | Fully validated and ready |
+| **Pending Backlog** | `6` | Pending manifest creation or verification |
 
 ## Completed Applications (264)
 
@@ -279,7 +279,7 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (3)
+## Pending Backlog (6)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -288,3 +288,6 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
+| **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
+| **LibreSplit** | `libresplit` | [`LibreSplit/LibreSplit`](https://github.com/LibreSplit/LibreSplit) |
+| **ScarletNX** | `scarletnx` | [`scarletnx/ScarletNX`](https://github.com/scarletnx/ScarletNX) |

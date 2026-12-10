@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T17:35:41.304Z",
-  "totalAnylinuxApps": 528,
-  "flathubCoveredCount": 261,
-  "targetCount": 267,
+  "updatedAt": "2026-12-10T19:10:23.092Z",
+  "totalAnylinuxApps": 533,
+  "flathubCoveredCount": 263,
+  "targetCount": 270,
   "completedCount": 264,
-  "pendingCount": 3,
-  "progressPercent": 99,
+  "pendingCount": 6,
+  "progressPercent": 98,
   "completed": [
     {
       "name": "12to11",
@@ -1610,6 +1610,24 @@
       "url": "https://github.com/pkgforge-dev/TagStudio-AppImage",
       "repo": "pkgforge-dev/TagStudio-AppImage",
       "slug": "tagstudio"
+    },
+    {
+      "name": "Blue Dove",
+      "url": "https://github.com/pkgforge-apps/blue-dove",
+      "repo": "pkgforge-apps/blue-dove",
+      "slug": "blue-dove"
+    },
+    {
+      "name": "LibreSplit",
+      "url": "https://github.com/LibreSplit/LibreSplit",
+      "repo": "LibreSplit/LibreSplit",
+      "slug": "libresplit"
+    },
+    {
+      "name": "ScarletNX",
+      "url": "https://github.com/scarletnx/ScarletNX",
+      "repo": "scarletnx/ScarletNX",
+      "slug": "scarletnx"
     }
   ],
   "flathubCovered": [
@@ -1868,8 +1886,10 @@
     "Converseen",
     "CPU-X",
     "Eden",
+    "Faugus Launcher",
     "Goverlay",
     "interstellar",
+    "MangoJuice",
     "PPSSPP",
     "RSS Guard",
     "VSCodium",
