@@ -50,10 +50,13 @@ mkdir -p "$HOME/.config/alsa" 2>/dev/null || true
 printf 'pcm.!default { type null }\nctl.!default { type null }\n' > "$HOME/.asoundrc"
 export DISPLAY="${DISPLAY:-:99}"
 
-# Suppress AppImage desktop integration dialogs.
-mkdir -p "$HOME/.local/share/appimagekit"
+# Suppress AppImage desktop integration and Anylinux self-updater prompts.
+export DISABLE_AUTO_UPDATES=1
+mkdir -p "$HOME/.local/share/appimagekit" "$HOME/.config/auto-updates-policy"
 sudo mkdir -p /usr/share/appimagekit /etc/appimagekit 2>/dev/null || true
 touch "$HOME/.local/share/appimagekit/no_desktopintegration"
+touch "$HOME/.local/share/appimagekit/no_updatecheck"
+touch "$HOME/.config/auto-updates-policy/no_updatecheck"
 sudo touch /usr/share/appimagekit/no_desktopintegration 2>/dev/null || true
 sudo touch /etc/appimagekit/no_desktopintegration 2>/dev/null || true
 export DESKTOPINTEGRATION="NO THANKS"
@@ -177,7 +180,7 @@ for app in "${APPS[@]}"; do
         BIN="$WORK_DIR/bin/$app.AppImage"
         log "downloading $asset_url..."
         if curl -fsSL --max-time 300 -A "$UA" -L "$asset_url" -o "$BIN" 2>"$WORK_DIR/$app.download.log"; then
-            chmod a+x "$BIN"
+            chmod 0555 "$BIN"
         else
             log "download failed for $app"
             rm -f "$BIN"
@@ -270,6 +273,10 @@ for app in "${APPS[@]}"; do
         else
             log "  no window found after ${DELAY}s, capturing full root"
             timeout 10 xwininfo -root -tree 2>/dev/null | tail -n 15 > "$WORK_DIR/$app.tree.log" || true
+            if [ -s "$WORK_DIR/$app.launch.log" ]; then
+                log "  launch log tail:"
+                tail -n 10 "$WORK_DIR/$app.launch.log" | tee -a "$WORK_DIR/log.txt" >&2 || true
+            fi
         fi
 
         local root_wid captured="" target
