@@ -1,6 +1,7 @@
 import { describe, it as test } from "node:test";
 import assert from "node:assert/strict";
 import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
+import { hasUnsupportedImageExtension, inspectPng } from "../scripts/validate.ts";
 
 describe("Schema Validation Tests", () => {
   test("Validates a compliant app manifest", () => {
@@ -260,5 +261,33 @@ describe("Schema Validation Tests", () => {
       }).success,
       false
     );
+  });
+
+  test("Validates PNG icon dimensions and rejects animated or unsupported media", () => {
+    const chunk = (type: string, payload: Buffer) => {
+      const len = Buffer.alloc(4);
+      len.writeUInt32BE(payload.length, 0);
+      return Buffer.concat([len, Buffer.from(type, "ascii"), payload, Buffer.alloc(4)]);
+    };
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(128, 0);
+    ihdr.writeUInt32BE(128, 4);
+    const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const validPng = Buffer.concat([sig, chunk("IHDR", ihdr), chunk("IEND", Buffer.alloc(0))]);
+    const animatedPng = Buffer.concat([
+      sig,
+      chunk("IHDR", ihdr),
+      chunk("acTL", Buffer.alloc(8)),
+      chunk("IEND", Buffer.alloc(0)),
+    ]);
+
+    assert.deepEqual(inspectPng(validPng), { width: 128, height: 128 });
+    assert.throws(() => inspectPng(animatedPng), /Animated PNG/);
+    assert.throws(() => inspectPng(Buffer.from("not-a-png")), /Invalid PNG/);
+
+    assert.equal(hasUnsupportedImageExtension("https://example.com/demo.svg"), true);
+    assert.equal(hasUnsupportedImageExtension("https://example.com/demo.gif?raw=true"), true);
+    assert.equal(hasUnsupportedImageExtension("https://example.com/shot.png"), false);
+    assert.equal(hasUnsupportedImageExtension("https://github.com/user-attachments/assets/abc"), false);
   });
 });

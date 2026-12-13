@@ -7,6 +7,7 @@
 android-tools
 android-translation-layer
 asphyxia-core
+claude-code
 cuberite
 cursor-cli
 dunst
@@ -19,6 +20,7 @@ img2pdf
 innoextract
 mednafen
 nsz
+ocrmypdf
 oxicord
 phoenix-x-server
 piglit
@@ -28,6 +30,7 @@ qarma
 quickshell
 rofi
 satty
+starship
 streamlink
 syncthing
 yt-dlp

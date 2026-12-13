@@ -96,8 +96,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ocrmypdf.png",
       "screenshots": [
         {
-          "caption": "OCRmyPDF terminal execution and processing demonstration",
-          "source": "https://raw.githubusercontent.com/ocrmypdf/OCRmyPDF/main/misc/screencast/demo.svg"
+          "caption": "ocrmypdf interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

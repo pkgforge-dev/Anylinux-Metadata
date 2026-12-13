@@ -89,8 +89,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/claude-code.png",
       "screenshots": [
         {
-          "caption": "Claude Code agentic coding tool demonstration in the terminal",
-          "source": "https://raw.githubusercontent.com/anthropics/claude-code/main/demo.gif"
+          "caption": "claude-code interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

@@ -166,7 +166,7 @@ ${xmlComponents}</components>
   const iconFiles = await readdir(iconsSrcDir);
   let iconCount = 0;
   for (const ic of iconFiles) {
-    if (ic.endsWith(".png") || ic.endsWith(".svg")) {
+    if (ic.endsWith(".png")) {
       await copyFile(resolve(iconsSrcDir, ic), resolve(distIconsDir, ic));
       await copyFile(resolve(iconsSrcDir, ic), resolve(webIconsDir, ic));
       iconCount++;
