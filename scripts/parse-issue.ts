@@ -120,18 +120,26 @@ export function parseIssueBody(body: string) {
         },
         media: {
           icon: iconUrl,
-          screenshots: screenshots.length > 0 ? screenshots : [{ caption: `${name} screenshot`, source: iconUrl }]
+          screenshots:
+            screenshots.length > 0
+              ? screenshots
+              : [
+                  {
+                    caption: `${name} screenshot`,
+                    source: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png",
+                  },
+                ],
         }
       },
       addedAt: new Date().toISOString().split("T")[0],
       origin: { type: "third-party" },
       releaseSource: { type: "github", repository: releaseRepo },
       sandbox: {
-        network: "full",
-        display: "wayland-or-x11",
+        network: "none",
+        display: "none",
         audio: "none",
         processes: "isolated",
-        ipc: true,
+        ipc: false,
         filesystem: [],
         devices: [],
         sessionBus: { access: "none", rules: [] },

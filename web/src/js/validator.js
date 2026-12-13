@@ -6,6 +6,32 @@ const btnRunValidation = document.getElementById('btnRunValidation');
 const btnFormatValidatorJson = document.getElementById('btnFormatValidatorJson');
 const btnClearValidatorJson = document.getElementById('btnClearValidatorJson');
 
+function isHttpsUrl(value) {
+  if (typeof value !== 'string') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port;
+  } catch {
+    return false;
+  }
+}
+
+function isIsoCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+function hasUnsupportedImageExt(urlString) {
+  try {
+    const pathname = new URL(urlString).pathname.toLowerCase();
+    return /\.(svgz?|gif|bmp|ico|tiff?)$/.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 function runValidator() {
   if (!validatorInputEl || !validatorReportEl) return;
   const raw = validatorInputEl.value.trim();
@@ -24,19 +50,23 @@ function runValidator() {
     return;
   }
 
-  // Comprehensive Schema Invariants Check
+  // Comprehensive Schema Invariants Check aligned with apphub
   const errors = [];
   const meta = parsed?.appstream?.metadata;
   const media = parsed?.appstream?.media;
+  const origin = parsed?.origin;
   const release = parsed?.releaseSource;
   const sandbox = parsed?.sandbox;
 
   if (!parsed?.$schema) errors.push({ path: '$schema', msg: 'Missing $schema declaration pointing to official app-manifest.json' });
+  if (parsed?.appstream?.type !== 'manual') {
+    errors.push({ path: 'appstream.type', msg: 'appstream.type must be "manual"' });
+  }
 
   if (!meta) {
     errors.push({ path: 'appstream.metadata', msg: 'Missing appstream.metadata block' });
   } else {
-    if (!meta.id || !/^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/.test(meta.id)) {
+    if (!meta.id || !/^[A-Za-z0-9][A-Za-z0-9._-]+$/.test(meta.id) || !meta.id.includes('.')) {
       errors.push({ path: 'appstream.metadata.id', msg: `Invalid reverse-DNS identifier: "${meta.id || ''}"` });
     }
     if (!meta.name) errors.push({ path: 'appstream.metadata.name', msg: 'Application name is required' });
@@ -50,21 +80,74 @@ function runValidator() {
       errors.push({ path: 'appstream.metadata.description', msg: 'Description must be an array of AST blocks (paragraphs and lists)' });
     }
     if (!meta.projectLicense) errors.push({ path: 'appstream.metadata.projectLicense', msg: 'SPDX project license is required' });
+    if (!meta.developer?.name) errors.push({ path: 'appstream.metadata.developer.name', msg: 'Developer name is required' });
+    if (!isHttpsUrl(meta.homepage)) errors.push({ path: 'appstream.metadata.homepage', msg: 'Homepage must be a valid HTTPS URL' });
     if (!Array.isArray(meta.categories) || meta.categories.length === 0) {
       errors.push({ path: 'appstream.metadata.categories', msg: 'At least one Freedesktop main category is required' });
     }
   }
 
-  if (!media || !media.icon) {
+  if (!media || !isHttpsUrl(media.icon)) {
     errors.push({ path: 'appstream.media.icon', msg: 'Canonical HTTPS icon URL is required' });
+  } else if (hasUnsupportedImageExt(media.icon)) {
+    errors.push({ path: 'appstream.media.icon', msg: 'Icon must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
   }
 
-  if (!release || !release.repository) {
-    errors.push({ path: 'releaseSource.repository', msg: 'Upstream AnyLinux release repository is required' });
+  if (!Array.isArray(media?.screenshots) || media.screenshots.length < 1 || media.screenshots.length > 5) {
+    errors.push({ path: 'appstream.media.screenshots', msg: 'Between 1 and 5 screenshots are required' });
+  } else {
+    media.screenshots.forEach((ss, idx) => {
+      if (!ss?.caption) errors.push({ path: `appstream.media.screenshots[${idx}].caption`, msg: 'Screenshot caption is required' });
+      if (!isHttpsUrl(ss?.source)) {
+        errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot source must be an HTTPS URL' });
+      } else if (hasUnsupportedImageExt(ss.source)) {
+        errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
+      }
+    });
+  }
+
+  if (!isIsoCalendarDate(parsed?.addedAt)) {
+    errors.push({ path: 'addedAt', msg: 'addedAt must be a valid YYYY-MM-DD date' });
+  }
+
+  if (!origin || (origin.type !== 'third-party' && origin.type !== 'upstream')) {
+    errors.push({ path: 'origin', msg: 'origin.type must be "third-party" or "upstream"' });
+  } else if (origin.type === 'upstream') {
+    const method = origin.evidence?.method;
+    if (method !== 'upstream-repository' && method !== 'upstream-link') {
+      errors.push({ path: 'origin.evidence.method', msg: 'Upstream origin requires evidence.method ("upstream-repository" or "upstream-link")' });
+    }
+    if (!isHttpsUrl(origin.evidence?.url)) {
+      errors.push({ path: 'origin.evidence.url', msg: 'Upstream origin requires a valid HTTPS evidence URL' });
+    }
+  }
+
+  if (!release || !release.type) {
+    errors.push({ path: 'releaseSource', msg: 'releaseSource configuration is required' });
+  } else if (release.type === 'feed') {
+    if (!isHttpsUrl(release.url)) errors.push({ path: 'releaseSource.url', msg: 'Feed releaseSource requires a valid HTTPS url' });
+  } else if (['github', 'gitlab', 'codeberg'].includes(release.type)) {
+    if (!release.repository) errors.push({ path: 'releaseSource.repository', msg: 'Forge releaseSource requires repository' });
+  } else {
+    errors.push({ path: 'releaseSource.type', msg: 'releaseSource.type must be github, gitlab, codeberg, or feed' });
+  }
+
+  if (parsed?.submittedBy !== undefined) {
+    if (!parsed.submittedBy?.name) errors.push({ path: 'submittedBy.name', msg: 'submittedBy requires a non-empty name' });
+    if (parsed.submittedBy?.url !== undefined && !isHttpsUrl(parsed.submittedBy.url)) {
+      errors.push({ path: 'submittedBy.url', msg: 'submittedBy.url must be a valid HTTPS URL' });
+    }
   }
 
   if (!sandbox) {
     errors.push({ path: 'sandbox', msg: 'Sandbox permissions configuration is required' });
+  } else {
+    for (const key of ['network', 'display', 'audio', 'processes']) {
+      if (typeof sandbox[key] !== 'string') errors.push({ path: `sandbox.${key}`, msg: `sandbox.${key} is required` });
+    }
+    if (typeof sandbox.ipc !== 'boolean') errors.push({ path: 'sandbox.ipc', msg: 'sandbox.ipc must be a boolean' });
+    if (!Array.isArray(sandbox.filesystem)) errors.push({ path: 'sandbox.filesystem', msg: 'sandbox.filesystem must be an array' });
+    if (!Array.isArray(sandbox.devices)) errors.push({ path: 'sandbox.devices', msg: 'sandbox.devices must be an array' });
   }
 
   if (errors.length === 0) {
@@ -74,6 +157,7 @@ function runValidator() {
         <p>Verified application ID: <code>${escapeHtml(meta.id)}</code></p>
         <p>License: <code>${escapeHtml(meta.projectLicense)}</code></p>
         <p>Main Category: <code>${escapeHtml(meta.categories[0])}</code></p>
+        <p>Origin: <code>${escapeHtml(origin.type)}</code></p>
         <p>Sandbox network: <code>${escapeHtml(sandbox.network || 'none')}</code></p>
       </div>
     `;

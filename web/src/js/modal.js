@@ -26,6 +26,7 @@ function openAppDetailModal(slug) {
   const media = app.appstream?.media || {};
   const sandbox = app.sandbox || {};
   const release = app.releaseSource || {};
+  const releaseInfo = getReleaseSourceInfo(release);
   const mainCategory = meta.categories?.[0] || 'Utility';
   const iconSrc = getPrimaryIconUrl(slug);
 
@@ -105,12 +106,9 @@ function openAppDetailModal(slug) {
     <div class="modal-sandbox-section">
       <h4 class="modal-section-heading">Sandbox Permissions</h4>
       <div class="modal-sandbox-grid">
-        <div class="modal-sandbox-item"><span class="sec-label">Network:</span> <strong>${escapeHtml(sandbox.network || 'none')}</strong></div>
-        <div class="modal-sandbox-item"><span class="sec-label">Display:</span> <strong>${escapeHtml(sandbox.display || 'none')}</strong></div>
-        <div class="modal-sandbox-item"><span class="sec-label">Audio:</span> <strong>${escapeHtml(sandbox.audio || 'none')}</strong></div>
-        <div class="modal-sandbox-item"><span class="sec-label">Processes:</span> <strong>${escapeHtml(sandbox.processes || 'isolated')}</strong></div>
-        <div class="modal-sandbox-item"><span class="sec-label">IPC:</span> <strong>${sandbox.ipc ? 'enabled' : 'disabled'}</strong></div>
-        <div class="modal-sandbox-item"><span class="sec-label">GPU:</span> <strong>${sandbox.devices?.includes('gpu') ? 'enabled' : 'none'}</strong></div>
+        ${formatSandboxPermissions(sandbox)
+          .map((p) => `<div class="modal-sandbox-item"><span class="sec-label">${escapeHtml(p.label)}:</span> <strong>${escapeHtml(p.value)}</strong></div>`)
+          .join('')}
       </div>
     </div>
 
@@ -118,7 +116,7 @@ function openAppDetailModal(slug) {
       <div class="modal-footer-links">
         ${meta.homepage ? `<a href="${escapeHtml(meta.homepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Homepage</a>` : ''}
         ${meta.repository ? `<a href="${escapeHtml(meta.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Source Code</a>` : ''}
-        ${release.repository ? `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Release Repo</a>` : ''}
+        ${releaseInfo.url ? `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Release Repo</a>` : ''}
       </div>
       <div class="modal-footer-buttons">
         <button class="btn btn-sm btn-secondary" id="modalBtnCopyJson">${ICONS.copy} Copy JSON</button>

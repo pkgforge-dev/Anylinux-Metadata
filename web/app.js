@@ -155,6 +155,53 @@
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   }
   
+  function getReleaseSourceInfo(release) {
+    if (!release || !release.type) {
+      return { label: 'pkgforge-dev/Anylinux-AppImages', url: null };
+    }
+    if (release.type === 'github' && release.repository) {
+      return { label: release.repository, url: `https://github.com/${release.repository}` };
+    }
+    if (release.type === 'gitlab' && release.repository) {
+      return { label: release.repository, url: `https://gitlab.com/${release.repository}` };
+    }
+    if (release.type === 'codeberg' && release.repository) {
+      return { label: release.repository, url: `https://codeberg.org/${release.repository}` };
+    }
+    if (release.type === 'feed' && release.url) {
+      return { label: release.url, url: release.url };
+    }
+    return { label: release.repository || 'pkgforge-dev/Anylinux-AppImages', url: null };
+  }
+  
+  function formatBusAccess(bus) {
+    const access = bus?.access || 'none';
+    if (access === 'filtered' && Array.isArray(bus.rules) && bus.rules.length > 0) {
+      return `filtered (${bus.rules.length} rule${bus.rules.length === 1 ? '' : 's'})`;
+    }
+    return access;
+  }
+  
+  function formatSandboxPermissions(sandbox) {
+    const s = sandbox || {};
+    const devices = Array.isArray(s.devices) && s.devices.length > 0 ? s.devices.join(', ') : 'none';
+    const filesystem = Array.isArray(s.filesystem) && s.filesystem.length > 0
+      ? s.filesystem.map((f) => `${f.location || f.path} (${f.access})`).join(', ')
+      : 'Strict Isolation (none)';
+  
+    return [
+      { label: 'Network Access', value: s.network || 'none', active: Boolean(s.network && s.network !== 'none') },
+      { label: 'Display Server', value: s.display || 'none', active: Boolean(s.display && s.display !== 'none') },
+      { label: 'Audio System', value: s.audio || 'none', active: Boolean(s.audio && s.audio !== 'none') },
+      { label: 'Process Isolation', value: s.processes || 'isolated', active: s.processes === 'isolated' },
+      { label: 'Inter-Process Comm (IPC)', value: s.ipc ? 'enabled' : 'disabled', active: Boolean(s.ipc) },
+      { label: 'Devices', value: devices, active: devices !== 'none' },
+      { label: 'Filesystem Access', value: filesystem, active: filesystem !== 'Strict Isolation (none)' },
+      { label: 'Session D-Bus', value: formatBusAccess(s.sessionBus), active: Boolean(s.sessionBus?.access && s.sessionBus.access !== 'none') },
+      { label: 'System D-Bus', value: formatBusAccess(s.systemBus), active: Boolean(s.systemBus?.access && s.systemBus.access !== 'none') }
+    ];
+  }
+  
 
   // --- state.js ---
   // Central Application State
@@ -254,20 +301,11 @@
       window.history.pushState({ tab: tabId }, '', url.toString());
     }
     const titles = {
-      catalog: 'AnyLinux Metadata - Curated Freedesktop AppStream Registry',
+      catalog: 'AnyLinux Metadata Portal',
       backlog: 'Pending Backlog - AnyLinux Metadata Portal',
       validator: 'Manifest Validator - AnyLinux Metadata Portal'
     };
     document.title = titles[tabId] || 'AnyLinux Metadata Portal';
-    if (typeof updateCanonicalUrl === 'function') {
-      if (tabId === 'catalog') {
-        updateCanonicalUrl('https://pkgforge-dev.github.io/Anylinux-Metadata/');
-        restoreRootSeoMetadata();
-      } else {
-        updateCanonicalUrl(`https://pkgforge-dev.github.io/Anylinux-Metadata/?tab=${encodeURIComponent(tabId)}`);
-        updateAppStructuredData(null, null);
-      }
-    }
   }
   
   function initTabs() {
@@ -306,118 +344,6 @@
   }
   
 
-  // --- seo.js ---
-  // Dynamic SEO Metadata and Structured Data Management
-
-  function updateCanonicalUrl(url) {
-    let link = document.querySelector('link[rel="canonical"]');
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', url);
-  }
-
-  function updateMetaTag(selector, attrName, value) {
-    let el = document.querySelector(selector);
-    if (!el) {
-      el = document.createElement('meta');
-      const inner = selector.replace('meta[', '').replace(']', '');
-      const eqIdx = inner.indexOf('=');
-      if (eqIdx !== -1) {
-        const key = inner.slice(0, eqIdx);
-        const val = inner.slice(eqIdx + 1).replace(/["']/g, '');
-        el.setAttribute(key, val);
-        document.head.appendChild(el);
-      }
-    }
-    if (el) {
-      el.setAttribute(attrName, value);
-    }
-  }
-
-  function restoreRootSeoMetadata() {
-    const rootTitle = 'AnyLinux Metadata - Curated Freedesktop AppStream Registry';
-    const rootDesc = 'Official AnyLinux Metadata Portal and Freedesktop AppStream 1.0 registry. Browse, search, and validate curated metadata, sandbox profiles, and icons for portable Linux AppImages not on Flathub.';
-    const rootUrl = 'https://pkgforge-dev.github.io/Anylinux-Metadata/';
-    const defaultIcon = 'https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ghostty.png';
-
-    updateCanonicalUrl(rootUrl);
-    updateMetaTag('meta[name="description"]', 'content', rootDesc);
-    updateMetaTag('meta[property="og:title"]', 'content', rootTitle);
-    updateMetaTag('meta[property="og:description"]', 'content', rootDesc);
-    updateMetaTag('meta[property="og:url"]', 'content', rootUrl);
-    updateMetaTag('meta[property="og:image"]', 'content', defaultIcon);
-    updateMetaTag('meta[name="twitter:title"]', 'content', rootTitle);
-    updateMetaTag('meta[name="twitter:description"]', 'content', rootDesc);
-    updateMetaTag('meta[name="twitter:image"]', 'content', defaultIcon);
-    updateAppStructuredData(null, null);
-  }
-
-  function updateAppStructuredData(app, slug) {
-    const existing = document.getElementById('app-structured-data');
-    if (existing) {
-      existing.remove();
-    }
-    if (!app || !slug) return;
-
-    const meta = app.appstream?.metadata || {};
-    const release = app.releaseSource || {};
-    const categories = Array.isArray(meta.categories) && meta.categories.length > 0 ? meta.categories : ['Utility'];
-    const mainCat = categories[0] || 'Utility';
-
-    const schemaCategoryMap = {
-      AudioVideo: 'MultimediaApplication',
-      Audio: 'AudioApplication',
-      Video: 'VideoApplication',
-      Development: 'DeveloperApplication',
-      Game: 'GameApplication',
-      Graphics: 'DesignApplication',
-      Network: 'NetworkApplication',
-      WebBrowser: 'BrowserApplication',
-      Office: 'BusinessApplication',
-      Science: 'EducationalApplication',
-      Education: 'EducationalApplication',
-      System: 'UtilitiesApplication',
-      Utility: 'UtilitiesApplication'
-    };
-
-    const appName = meta.name || slug;
-    const summary = meta.summary || '';
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      'name': `${appName} AppImage`,
-      'operatingSystem': 'Linux',
-      'applicationCategory': schemaCategoryMap[mainCat] || 'UtilitiesApplication',
-      'description': summary,
-      'softwareVersion': 'Portable AppImage',
-      'offers': {
-        '@type': 'Offer',
-        'price': '0',
-        'priceCurrency': 'USD'
-      }
-    };
-
-    if (meta.homepage) {
-      schema.url = meta.homepage;
-    }
-    if (release.repository) {
-      schema.downloadUrl = `https://github.com/${release.repository}`;
-    }
-    if (meta.projectLicense) {
-      schema.license = `https://spdx.org/licenses/${encodeURIComponent(meta.projectLicense)}.html`;
-    }
-
-    const script = document.createElement('script');
-    script.id = 'app-structured-data';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schema, null, 2);
-    document.head.appendChild(script);
-  }
-
-
   // --- router.js ---
   // URL Routing and History State Synchronization
   
@@ -452,29 +378,13 @@
       }
       window.history.pushState({ app: slug }, '', url.toString());
     }
-
+  
     if (typeof document !== 'undefined' && document.body?.classList) {
       document.body.classList.add('viewing-app');
     }
   
     const appName = app.appstream?.metadata?.name || slug;
-    const summary = app.appstream?.metadata?.summary || 'Curated portable Linux application.';
-    const appTitle = `${appName} AppImage - Portable Linux Application | AnyLinux Metadata`;
-    const appDesc = `${appName} AppImage: ${summary} Verified AppStream 1.0 metadata, sandbox permissions, and release details.`;
-    const appUrl = `https://pkgforge-dev.github.io/Anylinux-Metadata/?app=${encodeURIComponent(slug)}`;
-    const appIcon = getPrimaryIconUrl(slug);
-
-    document.title = appTitle;
-    updateCanonicalUrl(appUrl);
-    updateMetaTag('meta[name="description"]', 'content', appDesc);
-    updateMetaTag('meta[property="og:title"]', 'content', appTitle);
-    updateMetaTag('meta[property="og:description"]', 'content', appDesc);
-    updateMetaTag('meta[property="og:url"]', 'content', appUrl);
-    updateMetaTag('meta[property="og:image"]', 'content', appIcon);
-    updateMetaTag('meta[name="twitter:title"]', 'content', appTitle);
-    updateMetaTag('meta[name="twitter:description"]', 'content', appDesc);
-    updateMetaTag('meta[name="twitter:image"]', 'content', appIcon);
-    updateAppStructuredData(app, slug);
+    document.title = `${appName} - AnyLinux Metadata Portal`;
     safeScrollToTop();
   }
   
@@ -504,14 +414,14 @@
       window.history.pushState({ tab: 'catalog' }, '', url.toString());
     }
   
-    document.title = 'AnyLinux Metadata - Curated Freedesktop AppStream Registry';
-    restoreRootSeoMetadata();
+    document.title = 'AnyLinux Metadata Portal';
     safeScrollToTop();
   }
   
   function handleRouting(isInitial = false) {
     if (typeof closeScreenshotLightbox === 'function') closeScreenshotLightbox();
     if (typeof closeAppDetailModal === 'function') closeAppDetailModal();
+  
     const params = new URLSearchParams(window.location.search);
     const queryApp = params.get('app');
     const queryTab = params.get('tab');
@@ -713,6 +623,7 @@
     const media = app.appstream?.media || {};
     const sandbox = app.sandbox || {};
     const release = app.releaseSource || {};
+    const releaseInfo = getReleaseSourceInfo(release);
     const mainCategory = meta.categories?.[0] || 'Utility';
     const iconSrc = getPrimaryIconUrl(slug);
   
@@ -792,12 +703,9 @@
       <div class="modal-sandbox-section">
         <h4 class="modal-section-heading">Sandbox Permissions</h4>
         <div class="modal-sandbox-grid">
-          <div class="modal-sandbox-item"><span class="sec-label">Network:</span> <strong>${escapeHtml(sandbox.network || 'none')}</strong></div>
-          <div class="modal-sandbox-item"><span class="sec-label">Display:</span> <strong>${escapeHtml(sandbox.display || 'none')}</strong></div>
-          <div class="modal-sandbox-item"><span class="sec-label">Audio:</span> <strong>${escapeHtml(sandbox.audio || 'none')}</strong></div>
-          <div class="modal-sandbox-item"><span class="sec-label">Processes:</span> <strong>${escapeHtml(sandbox.processes || 'isolated')}</strong></div>
-          <div class="modal-sandbox-item"><span class="sec-label">IPC:</span> <strong>${sandbox.ipc ? 'enabled' : 'disabled'}</strong></div>
-          <div class="modal-sandbox-item"><span class="sec-label">GPU:</span> <strong>${sandbox.devices?.includes('gpu') ? 'enabled' : 'none'}</strong></div>
+          ${formatSandboxPermissions(sandbox)
+            .map((p) => `<div class="modal-sandbox-item"><span class="sec-label">${escapeHtml(p.label)}:</span> <strong>${escapeHtml(p.value)}</strong></div>`)
+            .join('')}
         </div>
       </div>
   
@@ -805,7 +713,7 @@
         <div class="modal-footer-links">
           ${meta.homepage ? `<a href="${escapeHtml(meta.homepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Homepage</a>` : ''}
           ${meta.repository ? `<a href="${escapeHtml(meta.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Source Code</a>` : ''}
-          ${release.repository ? `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Release Repo</a>` : ''}
+          ${releaseInfo.url ? `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Release Repo</a>` : ''}
         </div>
         <div class="modal-footer-buttons">
           <button class="btn btn-sm btn-secondary" id="modalBtnCopyJson">${ICONS.copy} Copy JSON</button>
@@ -899,6 +807,7 @@
     const media = app.appstream?.media || {};
     const sandbox = app.sandbox || {};
     const release = app.releaseSource || {};
+    const releaseInfo = getReleaseSourceInfo(release);
     const mainCategory = meta.categories?.[0] || 'Utility';
     const iconSrc = getPrimaryIconUrl(slug);
     const appName = meta.name || slug;
@@ -922,7 +831,7 @@
     }
     if (appPageHeroCategory) appPageHeroCategory.innerText = mainCategory;
     if (appPageHeroLicense) appPageHeroLicense.innerText = meta.projectLicense || 'Unknown';
-    if (appPageHeroRelease) appPageHeroRelease.innerText = release.repository || 'pkgforge-dev';
+    if (appPageHeroRelease) appPageHeroRelease.innerText = releaseInfo.label;
     if (appPageHeroAdded) appPageHeroAdded.innerText = app.addedAt ? `Added: ${app.addedAt}` : 'Added: 2026-09-16';
     if (appPageTitle) appPageTitle.innerText = appName;
     if (appPageId) appPageId.innerText = meta.id || slug;
@@ -937,8 +846,8 @@
       if (meta.repository) {
         linksHtml += `<a href="${escapeHtml(meta.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> Source Code</a>`;
       }
-      if (release.repository) {
-        linksHtml += `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> Release Package</a>`;
+      if (releaseInfo.url) {
+        linksHtml += `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> Release Package</a>`;
       }
       appPageExternalLinks.innerHTML = linksHtml;
     }
@@ -1104,9 +1013,19 @@
           </dd>
         </div>
         <div class="meta-row">
-          <dt class="meta-label">Release Repository</dt>
-          <dd class="meta-val">${release.repository ? `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:600;">${escapeHtml(release.repository)}</a>` : 'pkgforge-dev/Anylinux-AppImages'}</dd>
+          <dt class="meta-label">Release Source</dt>
+          <dd class="meta-val">${releaseInfo.url ? `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:600;">${escapeHtml(releaseInfo.label)}</a>` : escapeHtml(releaseInfo.label)}${release.tags ? ` (tags: <code>${escapeHtml(release.tags)}</code>)` : ''}</dd>
         </div>
+        <div class="meta-row">
+          <dt class="meta-label">AppImage Origin</dt>
+          <dd class="meta-val">${app.origin?.type === 'upstream' ? (app.origin.evidence?.url ? `<a href="${escapeHtml(app.origin.evidence.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); text-decoration:underline;">upstream (${escapeHtml(app.origin.evidence.method)})</a>` : 'upstream') : escapeHtml(app.origin?.type || 'third-party')}</dd>
+        </div>
+        ${app.submittedBy?.name ? `
+          <div class="meta-row">
+            <dt class="meta-label">Submitted By</dt>
+            <dd class="meta-val">${app.submittedBy.url ? `<a href="${escapeHtml(app.submittedBy.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); text-decoration:underline;">${escapeHtml(app.submittedBy.name)}</a>` : escapeHtml(app.submittedBy.name)}</dd>
+          </div>
+        ` : ''}
         <div class="meta-row">
           <dt class="meta-label">Added Date</dt>
           <dd class="meta-val">${escapeHtml(app.addedAt || '2026-09-16')}</dd>
@@ -1124,23 +1043,7 @@
   
     // 7. Sandbox Security Profile
     if (appPageSandboxList) {
-      const perms = [
-        { label: 'Network Access', value: sandbox.network || 'none', active: sandbox.network && sandbox.network !== 'none' },
-        { label: 'Display Server', value: sandbox.display || 'none', active: sandbox.display && sandbox.display !== 'none' },
-        { label: 'Audio System', value: sandbox.audio || 'none', active: sandbox.audio && sandbox.audio !== 'none' },
-        { label: 'Process Isolation', value: sandbox.processes || 'isolated', active: sandbox.processes === 'isolated' },
-        { label: 'Inter-Process Comm (IPC)', value: sandbox.ipc ? 'enabled' : 'disabled', active: !!sandbox.ipc },
-        { label: 'GPU Acceleration', value: sandbox.devices?.includes('gpu') ? 'enabled' : 'none', active: sandbox.devices?.includes('gpu') },
-        {
-          label: 'Filesystem Access',
-          value: sandbox.filesystem && sandbox.filesystem.length > 0
-            ? sandbox.filesystem.map((f) => `${f.path} (${f.access})`).join(', ')
-            : 'Strict Isolation (none)',
-          active: false
-        },
-        { label: 'Session D-Bus', value: sandbox.sessionBus?.access || 'none', active: sandbox.sessionBus?.access && sandbox.sessionBus.access !== 'none' },
-        { label: 'System D-Bus', value: sandbox.systemBus?.access || 'none', active: sandbox.systemBus?.access && sandbox.systemBus.access !== 'none' }
-      ];
+      const perms = formatSandboxPermissions(sandbox);
   
       appPageSandboxList.innerHTML = perms
         .map(
@@ -1446,7 +1349,7 @@
     if (filtered.length === 0) {
       backlogTableBodyEl.innerHTML = `
         <tr role="status">
-          <td colspan="3" class="table-empty-cell">
+          <td colspan="3" style="text-align: center; padding: 2.5rem; color: var(--text-dim);">
             No pending applications match your search query.
           </td>
         </tr>
@@ -1482,6 +1385,32 @@
   const btnFormatValidatorJson = document.getElementById('btnFormatValidatorJson');
   const btnClearValidatorJson = document.getElementById('btnClearValidatorJson');
   
+  function isHttpsUrl(value) {
+    if (typeof value !== 'string') return false;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password && !url.port;
+    } catch {
+      return false;
+    }
+  }
+  
+  function isIsoCalendarDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [y, m, d] = value.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  
+  function hasUnsupportedImageExt(urlString) {
+    try {
+      const pathname = new URL(urlString).pathname.toLowerCase();
+      return /\.(svgz?|gif|bmp|ico|tiff?)$/.test(pathname);
+    } catch {
+      return false;
+    }
+  }
+  
   function runValidator() {
     if (!validatorInputEl || !validatorReportEl) return;
     const raw = validatorInputEl.value.trim();
@@ -1500,19 +1429,23 @@
       return;
     }
   
-    // Comprehensive Schema Invariants Check
+    // Comprehensive Schema Invariants Check aligned with apphub
     const errors = [];
     const meta = parsed?.appstream?.metadata;
     const media = parsed?.appstream?.media;
+    const origin = parsed?.origin;
     const release = parsed?.releaseSource;
     const sandbox = parsed?.sandbox;
   
     if (!parsed?.$schema) errors.push({ path: '$schema', msg: 'Missing $schema declaration pointing to official app-manifest.json' });
+    if (parsed?.appstream?.type !== 'manual') {
+      errors.push({ path: 'appstream.type', msg: 'appstream.type must be "manual"' });
+    }
   
     if (!meta) {
       errors.push({ path: 'appstream.metadata', msg: 'Missing appstream.metadata block' });
     } else {
-      if (!meta.id || !/^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/.test(meta.id)) {
+      if (!meta.id || !/^[A-Za-z0-9][A-Za-z0-9._-]+$/.test(meta.id) || !meta.id.includes('.')) {
         errors.push({ path: 'appstream.metadata.id', msg: `Invalid reverse-DNS identifier: "${meta.id || ''}"` });
       }
       if (!meta.name) errors.push({ path: 'appstream.metadata.name', msg: 'Application name is required' });
@@ -1526,21 +1459,74 @@
         errors.push({ path: 'appstream.metadata.description', msg: 'Description must be an array of AST blocks (paragraphs and lists)' });
       }
       if (!meta.projectLicense) errors.push({ path: 'appstream.metadata.projectLicense', msg: 'SPDX project license is required' });
+      if (!meta.developer?.name) errors.push({ path: 'appstream.metadata.developer.name', msg: 'Developer name is required' });
+      if (!isHttpsUrl(meta.homepage)) errors.push({ path: 'appstream.metadata.homepage', msg: 'Homepage must be a valid HTTPS URL' });
       if (!Array.isArray(meta.categories) || meta.categories.length === 0) {
         errors.push({ path: 'appstream.metadata.categories', msg: 'At least one Freedesktop main category is required' });
       }
     }
   
-    if (!media || !media.icon) {
+    if (!media || !isHttpsUrl(media.icon)) {
       errors.push({ path: 'appstream.media.icon', msg: 'Canonical HTTPS icon URL is required' });
+    } else if (hasUnsupportedImageExt(media.icon)) {
+      errors.push({ path: 'appstream.media.icon', msg: 'Icon must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
     }
   
-    if (!release || !release.repository) {
-      errors.push({ path: 'releaseSource.repository', msg: 'Upstream AnyLinux release repository is required' });
+    if (!Array.isArray(media?.screenshots) || media.screenshots.length < 1 || media.screenshots.length > 5) {
+      errors.push({ path: 'appstream.media.screenshots', msg: 'Between 1 and 5 screenshots are required' });
+    } else {
+      media.screenshots.forEach((ss, idx) => {
+        if (!ss?.caption) errors.push({ path: `appstream.media.screenshots[${idx}].caption`, msg: 'Screenshot caption is required' });
+        if (!isHttpsUrl(ss?.source)) {
+          errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot source must be an HTTPS URL' });
+        } else if (hasUnsupportedImageExt(ss.source)) {
+          errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
+        }
+      });
+    }
+  
+    if (!isIsoCalendarDate(parsed?.addedAt)) {
+      errors.push({ path: 'addedAt', msg: 'addedAt must be a valid YYYY-MM-DD date' });
+    }
+  
+    if (!origin || (origin.type !== 'third-party' && origin.type !== 'upstream')) {
+      errors.push({ path: 'origin', msg: 'origin.type must be "third-party" or "upstream"' });
+    } else if (origin.type === 'upstream') {
+      const method = origin.evidence?.method;
+      if (method !== 'upstream-repository' && method !== 'upstream-link') {
+        errors.push({ path: 'origin.evidence.method', msg: 'Upstream origin requires evidence.method ("upstream-repository" or "upstream-link")' });
+      }
+      if (!isHttpsUrl(origin.evidence?.url)) {
+        errors.push({ path: 'origin.evidence.url', msg: 'Upstream origin requires a valid HTTPS evidence URL' });
+      }
+    }
+  
+    if (!release || !release.type) {
+      errors.push({ path: 'releaseSource', msg: 'releaseSource configuration is required' });
+    } else if (release.type === 'feed') {
+      if (!isHttpsUrl(release.url)) errors.push({ path: 'releaseSource.url', msg: 'Feed releaseSource requires a valid HTTPS url' });
+    } else if (['github', 'gitlab', 'codeberg'].includes(release.type)) {
+      if (!release.repository) errors.push({ path: 'releaseSource.repository', msg: 'Forge releaseSource requires repository' });
+    } else {
+      errors.push({ path: 'releaseSource.type', msg: 'releaseSource.type must be github, gitlab, codeberg, or feed' });
+    }
+  
+    if (parsed?.submittedBy !== undefined) {
+      if (!parsed.submittedBy?.name) errors.push({ path: 'submittedBy.name', msg: 'submittedBy requires a non-empty name' });
+      if (parsed.submittedBy?.url !== undefined && !isHttpsUrl(parsed.submittedBy.url)) {
+        errors.push({ path: 'submittedBy.url', msg: 'submittedBy.url must be a valid HTTPS URL' });
+      }
     }
   
     if (!sandbox) {
       errors.push({ path: 'sandbox', msg: 'Sandbox permissions configuration is required' });
+    } else {
+      for (const key of ['network', 'display', 'audio', 'processes']) {
+        if (typeof sandbox[key] !== 'string') errors.push({ path: `sandbox.${key}`, msg: `sandbox.${key} is required` });
+      }
+      if (typeof sandbox.ipc !== 'boolean') errors.push({ path: 'sandbox.ipc', msg: 'sandbox.ipc must be a boolean' });
+      if (!Array.isArray(sandbox.filesystem)) errors.push({ path: 'sandbox.filesystem', msg: 'sandbox.filesystem must be an array' });
+      if (!Array.isArray(sandbox.devices)) errors.push({ path: 'sandbox.devices', msg: 'sandbox.devices must be an array' });
     }
   
     if (errors.length === 0) {
@@ -1550,6 +1536,7 @@
           <p>Verified application ID: <code>${escapeHtml(meta.id)}</code></p>
           <p>License: <code>${escapeHtml(meta.projectLicense)}</code></p>
           <p>Main Category: <code>${escapeHtml(meta.categories[0])}</code></p>
+          <p>Origin: <code>${escapeHtml(origin.type)}</code></p>
           <p>Sandbox network: <code>${escapeHtml(sandbox.network || 'none')}</code></p>
         </div>
       `;

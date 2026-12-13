@@ -109,3 +109,50 @@ function safeScrollToTop() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 }
+
+function getReleaseSourceInfo(release) {
+  if (!release || !release.type) {
+    return { label: 'pkgforge-dev/Anylinux-AppImages', url: null };
+  }
+  if (release.type === 'github' && release.repository) {
+    return { label: release.repository, url: `https://github.com/${release.repository}` };
+  }
+  if (release.type === 'gitlab' && release.repository) {
+    return { label: release.repository, url: `https://gitlab.com/${release.repository}` };
+  }
+  if (release.type === 'codeberg' && release.repository) {
+    return { label: release.repository, url: `https://codeberg.org/${release.repository}` };
+  }
+  if (release.type === 'feed' && release.url) {
+    return { label: release.url, url: release.url };
+  }
+  return { label: release.repository || 'pkgforge-dev/Anylinux-AppImages', url: null };
+}
+
+function formatBusAccess(bus) {
+  const access = bus?.access || 'none';
+  if (access === 'filtered' && Array.isArray(bus.rules) && bus.rules.length > 0) {
+    return `filtered (${bus.rules.length} rule${bus.rules.length === 1 ? '' : 's'})`;
+  }
+  return access;
+}
+
+function formatSandboxPermissions(sandbox) {
+  const s = sandbox || {};
+  const devices = Array.isArray(s.devices) && s.devices.length > 0 ? s.devices.join(', ') : 'none';
+  const filesystem = Array.isArray(s.filesystem) && s.filesystem.length > 0
+    ? s.filesystem.map((f) => `${f.location || f.path} (${f.access})`).join(', ')
+    : 'Strict Isolation (none)';
+
+  return [
+    { label: 'Network Access', value: s.network || 'none', active: Boolean(s.network && s.network !== 'none') },
+    { label: 'Display Server', value: s.display || 'none', active: Boolean(s.display && s.display !== 'none') },
+    { label: 'Audio System', value: s.audio || 'none', active: Boolean(s.audio && s.audio !== 'none') },
+    { label: 'Process Isolation', value: s.processes || 'isolated', active: s.processes === 'isolated' },
+    { label: 'Inter-Process Comm (IPC)', value: s.ipc ? 'enabled' : 'disabled', active: Boolean(s.ipc) },
+    { label: 'Devices', value: devices, active: devices !== 'none' },
+    { label: 'Filesystem Access', value: filesystem, active: filesystem !== 'Strict Isolation (none)' },
+    { label: 'Session D-Bus', value: formatBusAccess(s.sessionBus), active: Boolean(s.sessionBus?.access && s.sessionBus.access !== 'none') },
+    { label: 'System D-Bus', value: formatBusAccess(s.systemBus), active: Boolean(s.systemBus?.access && s.systemBus.access !== 'none') }
+  ];
+}

@@ -1,6 +1,7 @@
 import { describe, it as test } from "node:test";
 import assert from "node:assert/strict";
 import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
+import { parseIssueBody } from "../scripts/parse-issue.ts";
 import { hasUnsupportedImageExtension, inspectPng } from "../scripts/validate.ts";
 
 describe("Schema Validation Tests", () => {
@@ -289,5 +290,30 @@ describe("Schema Validation Tests", () => {
     assert.equal(hasUnsupportedImageExtension("https://example.com/demo.gif?raw=true"), true);
     assert.equal(hasUnsupportedImageExtension("https://example.com/shot.png"), false);
     assert.equal(hasUnsupportedImageExtension("https://github.com/user-attachments/assets/abc"), false);
+  });
+
+  test("Builds deny-all sandbox defaults when parsing issue submissions", () => {
+    const body = [
+      "### Application Name\n\nExample Tool",
+      "### Application Slug\n\nexample-tool",
+      "### Reverse-DNS AppStream ID\n\nio.github.example.tool",
+      "### Summary\n\nMinimal command-line utility.",
+      "### Description\n\nExample Tool runs locally.",
+      "### License (SPDX Identifier)\n\nMIT",
+      "### Main Category\n\nUtility",
+      "### Developer Name\n\nExample Dev",
+      "### Homepage URL\n\nhttps://example.org",
+      "### AnyLinux Release Repository\n\npkgforge-dev/example-tool-AppImage",
+      "### Icon URL\n\nhttps://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/example-tool.png",
+      "### Screenshot URLs\n\nhttps://example.org/shot.png",
+    ].join("\n\n");
+
+    const { slug, manifest } = parseIssueBody(body);
+    assert.equal(slug, "example-tool");
+    assert.equal(manifest.sandbox.network, "none");
+    assert.equal(manifest.sandbox.display, "none");
+    assert.equal(manifest.sandbox.audio, "none");
+    assert.equal(manifest.sandbox.processes, "isolated");
+    assert.equal(manifest.sandbox.ipc, false);
   });
 });

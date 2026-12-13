@@ -32,6 +32,7 @@ function renderAppDetailPage(slug) {
   const media = app.appstream?.media || {};
   const sandbox = app.sandbox || {};
   const release = app.releaseSource || {};
+  const releaseInfo = getReleaseSourceInfo(release);
   const mainCategory = meta.categories?.[0] || 'Utility';
   const iconSrc = getPrimaryIconUrl(slug);
   const appName = meta.name || slug;
@@ -55,7 +56,7 @@ function renderAppDetailPage(slug) {
   }
   if (appPageHeroCategory) appPageHeroCategory.innerText = mainCategory;
   if (appPageHeroLicense) appPageHeroLicense.innerText = meta.projectLicense || 'Unknown';
-  if (appPageHeroRelease) appPageHeroRelease.innerText = release.repository || 'pkgforge-dev';
+  if (appPageHeroRelease) appPageHeroRelease.innerText = releaseInfo.label;
   if (appPageHeroAdded) appPageHeroAdded.innerText = app.addedAt ? `Added: ${app.addedAt}` : 'Added: 2026-09-16';
   if (appPageTitle) appPageTitle.innerText = appName;
   if (appPageId) appPageId.innerText = meta.id || slug;
@@ -70,8 +71,8 @@ function renderAppDetailPage(slug) {
     if (meta.repository) {
       linksHtml += `<a href="${escapeHtml(meta.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> Source Code</a>`;
     }
-    if (release.repository) {
-      linksHtml += `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> Release Package</a>`;
+    if (releaseInfo.url) {
+      linksHtml += `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> Release Package</a>`;
     }
     appPageExternalLinks.innerHTML = linksHtml;
   }
@@ -237,9 +238,19 @@ function renderAppDetailPage(slug) {
         </dd>
       </div>
       <div class="meta-row">
-        <dt class="meta-label">Release Repository</dt>
-        <dd class="meta-val">${release.repository ? `<a href="https://github.com/${escapeHtml(release.repository)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:600;">${escapeHtml(release.repository)}</a>` : 'pkgforge-dev/Anylinux-AppImages'}</dd>
+        <dt class="meta-label">Release Source</dt>
+        <dd class="meta-val">${releaseInfo.url ? `<a href="${escapeHtml(releaseInfo.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:600;">${escapeHtml(releaseInfo.label)}</a>` : escapeHtml(releaseInfo.label)}${release.tags ? ` (tags: <code>${escapeHtml(release.tags)}</code>)` : ''}</dd>
       </div>
+      <div class="meta-row">
+        <dt class="meta-label">AppImage Origin</dt>
+        <dd class="meta-val">${app.origin?.type === 'upstream' ? (app.origin.evidence?.url ? `<a href="${escapeHtml(app.origin.evidence.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); text-decoration:underline;">upstream (${escapeHtml(app.origin.evidence.method)})</a>` : 'upstream') : escapeHtml(app.origin?.type || 'third-party')}</dd>
+      </div>
+      ${app.submittedBy?.name ? `
+        <div class="meta-row">
+          <dt class="meta-label">Submitted By</dt>
+          <dd class="meta-val">${app.submittedBy.url ? `<a href="${escapeHtml(app.submittedBy.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); text-decoration:underline;">${escapeHtml(app.submittedBy.name)}</a>` : escapeHtml(app.submittedBy.name)}</dd>
+        </div>
+      ` : ''}
       <div class="meta-row">
         <dt class="meta-label">Added Date</dt>
         <dd class="meta-val">${escapeHtml(app.addedAt || '2026-09-16')}</dd>
@@ -257,23 +268,7 @@ function renderAppDetailPage(slug) {
 
   // 7. Sandbox Security Profile
   if (appPageSandboxList) {
-    const perms = [
-      { label: 'Network Access', value: sandbox.network || 'none', active: sandbox.network && sandbox.network !== 'none' },
-      { label: 'Display Server', value: sandbox.display || 'none', active: sandbox.display && sandbox.display !== 'none' },
-      { label: 'Audio System', value: sandbox.audio || 'none', active: sandbox.audio && sandbox.audio !== 'none' },
-      { label: 'Process Isolation', value: sandbox.processes || 'isolated', active: sandbox.processes === 'isolated' },
-      { label: 'Inter-Process Comm (IPC)', value: sandbox.ipc ? 'enabled' : 'disabled', active: !!sandbox.ipc },
-      { label: 'GPU Acceleration', value: sandbox.devices?.includes('gpu') ? 'enabled' : 'none', active: sandbox.devices?.includes('gpu') },
-      {
-        label: 'Filesystem Access',
-        value: sandbox.filesystem && sandbox.filesystem.length > 0
-          ? sandbox.filesystem.map((f) => `${f.path} (${f.access})`).join(', ')
-          : 'Strict Isolation (none)',
-        active: false
-      },
-      { label: 'Session D-Bus', value: sandbox.sessionBus?.access || 'none', active: sandbox.sessionBus?.access && sandbox.sessionBus.access !== 'none' },
-      { label: 'System D-Bus', value: sandbox.systemBus?.access || 'none', active: sandbox.systemBus?.access && sandbox.systemBus.access !== 'none' }
-    ];
+    const perms = formatSandboxPermissions(sandbox);
 
     appPageSandboxList.innerHTML = perms
       .map(

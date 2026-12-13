@@ -329,11 +329,11 @@ async function importApp(appEntry: { name: string; slug: string; repo: string; u
       repository: appEntry.repo,
     },
     sandbox: {
-      network: "full",
-      display: "wayland-or-x11",
+      network: "none",
+      display: "none",
       audio: "none",
       processes: "isolated",
-      ipc: true,
+      ipc: false,
       filesystem: [],
       devices: [],
       sessionBus: {
