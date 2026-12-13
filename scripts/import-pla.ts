@@ -294,7 +294,6 @@ async function importApp(appEntry: { name: string; slug: string; repo: string; u
   const appId = inferAppId(slug, appEntry.repo, homepage);
 
   const manifest: AppManifest = {
-    $schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
     appstream: {
       type: "manual",
       metadata: {

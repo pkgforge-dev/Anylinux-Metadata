@@ -58,7 +58,23 @@ function runValidator() {
   const release = parsed?.releaseSource;
   const sandbox = parsed?.sandbox;
 
-  if (!parsed?.$schema) errors.push({ path: '$schema', msg: 'Missing $schema declaration pointing to official app-manifest.json' });
+  const allowedRootKeys = new Set([
+    'appstream',
+    'addedAt',
+    'submittedBy',
+    'origin',
+    'releaseSource',
+    'sandbox',
+    'assets',
+  ]);
+  for (const key of Object.keys(parsed || {})) {
+    if (!allowedRootKeys.has(key)) {
+      errors.push({
+        path: key,
+        msg: `Unexpected root key "${key}": AppHub uses a strict schema and rejects extra keys like $schema`,
+      });
+    }
+  }
   if (parsed?.appstream?.type !== 'manual') {
     errors.push({ path: 'appstream.type', msg: 'appstream.type must be "manual"' });
   }

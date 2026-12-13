@@ -103,7 +103,6 @@ export function parseIssueBody(body: string) {
     }
 
     manifest = {
-      $schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
       appstream: {
         type: "manual",
         metadata: {

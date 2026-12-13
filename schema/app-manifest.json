@@ -4,9 +4,6 @@
     "AnylinuxAppManifest": {
       "type": "object",
       "properties": {
-        "$schema": {
-          "type": "string"
-        },
         "appstream": {
           "type": "object",
           "properties": {

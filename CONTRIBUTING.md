@@ -23,10 +23,9 @@ For contributors using Git:
    bun install   # or npm install
    ```
 2. Check [STATUS.md](STATUS.md) to select an application from the pending backlog.
-3. Create the manifest file at `apps/<slug>.json`. Reference the schema at the top of the file:
+3. Create the manifest file at `apps/<slug>.json` matching AppHub's strict manifest structure (do not include a `$schema` key; configure editor schema matching against `schema/app-manifest.json` in editor settings instead):
    ```json
    {
-     "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
      "appstream": { ... }
    }
    ```

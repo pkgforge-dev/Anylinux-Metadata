@@ -5,13 +5,17 @@ import { fileURLToPath } from "node:url";
 import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
 
 const currentDir = import.meta.dirname ?? dirname(fileURLToPath(import.meta.url));
-const appsDir = resolve(currentDir, "../apps");
-const iconsDir = resolve(currentDir, "../icons");
+const repoRoot = resolve(currentDir, "..");
+const appsDir = resolve(repoRoot, "apps");
+const iconsDir = resolve(repoRoot, "icons");
+const screenshotsDir = resolve(repoRoot, "screenshots");
 
 const MAX_MANIFEST_BYTES = 64 * 1024;
 const MAX_ICON_BYTES = 1024 * 1024;
+const MAX_SCREENSHOT_BYTES = 10 * 1024 * 1024;
 const MIN_ICON_SIZE = 128;
 const MAX_ICON_SIZE = 1024;
+const MAX_SCREENSHOT_PIXELS = 33_177_600;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const UNSUPPORTED_IMAGE_EXTENSIONS = new Set([".svg", ".svgz", ".gif", ".bmp", ".ico", ".tif", ".tiff"]);
 
@@ -55,6 +59,64 @@ export function inspectPng(data: Buffer): { width: number; height: number } {
 
   if (!foundIhdr || width <= 0 || height <= 0) {
     throw new Error("PNG has no dimensions");
+  }
+
+  return { width, height };
+}
+
+/** Inspect a WebP buffer and return dimensions or throw on invalid or animated WebP images. */
+export function inspectWebp(data: Buffer): { width: number; height: number } {
+  if (
+    data.length < 20 ||
+    data.subarray(0, 4).toString("ascii") !== "RIFF" ||
+    data.subarray(8, 12).toString("ascii") !== "WEBP"
+  ) {
+    throw new Error("Invalid WebP signature");
+  }
+
+  let offset = 12;
+  let width = 0;
+  let height = 0;
+
+  while (offset + 8 <= data.length) {
+    const fourCc = data.subarray(offset, offset + 4).toString("ascii");
+    const size = data.readUInt32LE(offset + 4);
+    const dataStart = offset + 8;
+    const nextOffset = dataStart + size + (size % 2);
+
+    if (dataStart + size > data.length) {
+      throw new Error("Truncated WebP chunk");
+    }
+
+    if (fourCc === "ANIM") {
+      throw new Error("Animated WebP images are not supported");
+    }
+
+    if (fourCc === "VP8X" && size >= 10) {
+      if ((data[dataStart] & 0x02) !== 0) {
+        throw new Error("Animated WebP images are not supported");
+      }
+      width = (data.readUIntLE(dataStart + 4, 3) + 1) >>> 0;
+      height = (data.readUIntLE(dataStart + 7, 3) + 1) >>> 0;
+    } else if (fourCc === "VP8 " && size >= 10 && width === 0) {
+      if (data[dataStart + 3] === 0x9d && data[dataStart + 4] === 0x01 && data[dataStart + 5] === 0x2a) {
+        width = data.readUInt16LE(dataStart + 6) & 0x3fff;
+        height = data.readUInt16LE(dataStart + 8) & 0x3fff;
+      }
+    } else if (fourCc === "VP8L" && size >= 5 && data[dataStart] === 0x2f && width === 0) {
+      const bits = data.readUInt32LE(dataStart + 1);
+      width = (bits & 0x3fff) + 1;
+      height = ((bits >> 14) & 0x3fff) + 1;
+    }
+
+    offset = nextOffset;
+  }
+
+  if (width <= 0 || height <= 0) {
+    throw new Error("WebP has no dimensions");
+  }
+  if (width > 8192 || height > 8192 || width * height > MAX_SCREENSHOT_PIXELS) {
+    throw new Error(`WebP dimensions exceed limits (${width}x${height})`);
   }
 
   return { width, height };
@@ -183,11 +245,46 @@ async function validateAll() {
       }
     }
 
-    // 6. Screenshot format check for explicitly unsupported extensions
+    // 6. Screenshot format check for explicitly unsupported extensions and local repo assets
     for (const screenshot of manifest.appstream.media.screenshots) {
       if (hasUnsupportedImageExtension(screenshot.source)) {
         console.error(`FAIL [${file}]: Unsupported screenshot format in "${screenshot.source}" (SVG/GIF are rejected by apphub).`);
         errorCount++;
+        continue;
+      }
+
+      const rawPrefix = "Anylinux-Metadata/main/screenshots/";
+      const idx = screenshot.source.indexOf(rawPrefix);
+      if (idx !== -1) {
+        const relShot = screenshot.source.slice(idx + rawPrefix.length);
+        const shotPath = resolve(screenshotsDir, relShot);
+        if (!shotPath.startsWith(screenshotsDir + "/") || !existsSync(shotPath)) {
+          console.error(`FAIL [${file}]: Referenced screenshot "${relShot}" not found in screenshots/ directory.`);
+          errorCount++;
+          continue;
+        }
+        try {
+          const shotStats = await lstat(shotPath);
+          if (!shotStats.isFile()) {
+            throw new Error("screenshot must be a regular file");
+          }
+          if (shotStats.size > MAX_SCREENSHOT_BYTES) {
+            throw new Error(`screenshot exceeds 10 MiB (${shotStats.size} bytes)`);
+          }
+          const lower = relShot.toLowerCase();
+          const data = await readFile(shotPath);
+          if (lower.endsWith(".png")) {
+            const { width, height } = inspectPng(data);
+            if (width > 8192 || height > 8192 || width * height > MAX_SCREENSHOT_PIXELS) {
+              throw new Error(`PNG dimensions exceed limits (${width}x${height})`);
+            }
+          } else if (lower.endsWith(".webp")) {
+            inspectWebp(data);
+          }
+        } catch (err: any) {
+          console.error(`FAIL [${file}]: Invalid screenshot "${relShot}" - ${err.message}`);
+          errorCount++;
+        }
       }
     }
   }

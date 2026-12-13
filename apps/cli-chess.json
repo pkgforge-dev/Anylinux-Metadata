@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
   "appstream": {
     "type": "manual",
     "metadata": {
@@ -95,11 +94,11 @@
       "screenshots": [
         {
           "caption": "Playing an offline chess match against Fairy-Stockfish in the terminal",
-          "source": "https://github.com/trevorbayless/cli-chess/assets/3620552/6d02585e-bca7-4260-aa5c-ccb228d41033"
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cli-chess/offline-match.webp"
         },
         {
           "caption": "Watching a live UltraBullet game on Lichess TV",
-          "source": "https://github.com/trevorbayless/cli-chess/assets/3620552/759ae63b-9e8b-4bee-adb0-1762b13c41a7"
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cli-chess/lichess-tv.webp"
         }
       ]
     }

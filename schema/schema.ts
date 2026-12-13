@@ -258,7 +258,6 @@ export const upstreamMediaSchema = z
 
 export const appManifestSchema = z
   .object({
-    $schema: z.string().optional(),
     appstream: z
       .object({
         type: z.literal("manual"),

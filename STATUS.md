@@ -1,16 +1,16 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-12*
+*Last synchronized: 2026-12-13*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
 | **Total AnyLinux AppImages** | `533` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `263` | Handled directly by Flathub AppStream |
 | **Target Database Apps** | `270` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `264` (`98%`) | Fully validated and ready |
-| **Pending Backlog** | `6` | Pending manifest creation or verification |
+| **Completed Manifests** | `262` (`97%`) | Fully validated and ready |
+| **Pending Backlog** | `8` | Pending manifest creation or verification |
 
-## Completed Applications (264)
+## Completed Applications (262)
 
 | Application | Manifest | Release Source |
 | :--- | :--- | :--- |
@@ -270,16 +270,14 @@
 | **AM-GUI** | [`apps/am-gui.json`](apps/am-gui.json) | [`Shikakiben/AM-GUI`](https://github.com/Shikakiben/AM-GUI) |
 | **AppManager** | [`apps/appmanager.json`](apps/appmanager.json) | [`kem-a/AppManager`](https://github.com/kem-a/AppManager) |
 | **Carpocalypse2** | [`apps/carpocalypse2.json`](apps/carpocalypse2.json) | [`Link4Electronics/Carpocalypse2`](https://github.com/Link4Electronics/Carpocalypse2) |
-| **Citron Neo** | [`apps/citron-neo.json`](apps/citron-neo.json) | [`citron-neo`](https://github.com/citron-neo) |
 | **cli-chess** | [`apps/cli-chess.json`](apps/cli-chess.json) | [`trevorbayless/cli-chess`](https://github.com/trevorbayless/cli-chess/) |
 | **GPU-T** | [`apps/gpu-t.json`](apps/gpu-t.json) | [`lseurttyuu/GPU-T`](https://github.com/lseurttyuu/GPU-T) |
 | **lba2-classic-community** | [`apps/lba2-classic-community.json`](apps/lba2-classic-community.json) | [`LBALab/lba2-classic-community`](https://github.com/LBALab/lba2-classic-community) |
 | **OpenTubeX** | [`apps/opentubex.json`](apps/opentubex.json) | [`OpenTubeX/OpenTubeX`](https://github.com/OpenTubeX/OpenTubeX) |
-| **QDash** | [`apps/qdash.json`](apps/qdash.json) | [`https://git.crueter.xyz/QFRC/QDash`](https://git.crueter.xyz/QFRC/QDash) |
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (6)
+## Pending Backlog (8)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -289,5 +287,7 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
 | **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
+| **Citron Neo** | `citron-neo` | [`citron-neo`](https://github.com/citron-neo) |
 | **LibreSplit** | `libresplit` | [`LibreSplit/LibreSplit`](https://github.com/LibreSplit/LibreSplit) |
+| **QDash** | `qdash` | [`https://git.crueter.xyz/QFRC/QDash`](https://git.crueter.xyz/QFRC/QDash) |
 | **ScarletNX** | `scarletnx` | [`scarletnx/ScarletNX`](https://github.com/scarletnx/ScarletNX) |

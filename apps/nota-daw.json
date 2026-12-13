@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
   "appstream": {
     "type": "manual",
     "metadata": {
@@ -83,16 +82,16 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/nota-daw.png",
       "screenshots": [
         {
-          "caption": "Nota DAW live playback and mixer view",
-          "source": "https://raw.githubusercontent.com/nota-daw/nota/main/assets/screenshots/playback.webp"
-        },
-        {
           "caption": "Nota DAW multi-track arrangement timeline",
           "source": "https://raw.githubusercontent.com/nota-daw/nota/main/assets/screenshots/arrangement.webp"
         },
         {
           "caption": "Nota DAW modular audio routing workspace",
           "source": "https://raw.githubusercontent.com/nota-daw/nota/main/assets/screenshots/modular.webp"
+        },
+        {
+          "caption": "Nota DAW appearance settings with Studio Dark and light visual themes",
+          "source": "https://raw.githubusercontent.com/nota-daw/nota/main/assets/screenshots/appearance.webp"
         }
       ]
     }

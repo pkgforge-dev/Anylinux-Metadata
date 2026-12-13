@@ -1,18 +1,17 @@
 {
-  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
   "appstream": {
     "type": "manual",
     "metadata": {
       "id": "br.gov.itr2025",
       "name": "ITR 2025",
-      "summary": "Programa Gerador da Declara\u00e7\u00e3o do Imposto sobre a Propriedade Territorial Rural 2025 da Receita Federal",
+      "summary": "Programa Gerador da Declaração do Imposto sobre a Propriedade Territorial Rural 2025 da Receita Federal",
       "description": [
         {
           "type": "paragraph",
           "content": [
             {
               "type": "text",
-              "value": "O ITR 2025 (Programa Gerador da Declara\u00e7\u00e3o do ITR 2025) \u00e9 o aplicativo oficial da Secretaria Especial da Receita Federal do Brasil destinado \u00e0 elabora\u00e7\u00e3o e transmiss\u00e3o da Declara\u00e7\u00e3o do Imposto sobre a Propriedade Territorial Rural para o exerc\u00edcio de 2025."
+              "value": "O ITR 2025 (Programa Gerador da Declaração do ITR 2025) é o aplicativo oficial da Secretaria Especial da Receita Federal do Brasil destinado à elaboração e transmissão da Declaração do Imposto sobre a Propriedade Territorial Rural para o exercício de 2025."
             }
           ]
         },
@@ -21,7 +20,7 @@
           "content": [
             {
               "type": "text",
-              "value": "Esta edi\u00e7\u00e3o empacotada de forma port\u00e1til foi constru\u00edda para funcionar de maneira transparente em diversas distribui\u00e7\u00f5es Linux modernas e legadas, sem exigir depend\u00eancias complexas de sistema."
+              "value": "Esta edição empacotada de forma portátil foi construída para funcionar de maneira transparente em diversas distribuições Linux modernas e legadas, sem exigir dependências complexas de sistema."
             }
           ]
         },
@@ -31,37 +30,37 @@
             [
               {
                 "type": "text",
-                "value": "Elabora\u00e7\u00e3o completa da Declara\u00e7\u00e3o do Imposto sobre a Propriedade Territorial Rural (DITR)"
+                "value": "Elaboração completa da Declaração do Imposto sobre a Propriedade Territorial Rural (DITR)"
               }
             ],
             [
               {
                 "type": "text",
-                "value": "Valida\u00e7\u00e3o de dados fiscais e c\u00e1lculo autom\u00e1tico do imposto devido"
+                "value": "Validação de dados fiscais e cálculo automático do imposto devido"
               }
             ],
             [
               {
                 "type": "text",
-                "value": "Gera\u00e7\u00e3o e impress\u00e3o de comprovantes, recibos e DARF para pagamento"
+                "value": "Geração e impressão de comprovantes, recibos e DARF para pagamento"
               }
             ],
             [
               {
                 "type": "text",
-                "value": "Grava\u00e7\u00e3o e transmiss\u00e3o eletr\u00f4nica da declara\u00e7\u00e3o diretamente \u00e0 base da Receita Federal"
+                "value": "Gravação e transmissão eletrônica da declaração diretamente à base da Receita Federal"
               }
             ],
             [
               {
                 "type": "text",
-                "value": "Execu\u00e7\u00e3o port\u00e1til sem necessidade do FUSE via uruntime integrado"
+                "value": "Execução portátil sem necessidade do FUSE via uruntime integrado"
               }
             ],
             [
               {
                 "type": "text",
-                "value": "Sistema de notifica\u00e7\u00e3o de atualiza\u00e7\u00e3o integrado com suporte a gerenciadores de pacotes"
+                "value": "Sistema de notificação de atualização integrado com suporte a gerenciadores de pacotes"
               }
             ]
           ]

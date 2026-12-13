@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T19:13:00.918Z",
+  "updatedAt": "2026-12-13T10:13:39.217Z",
   "totalAnylinuxApps": 533,
   "flathubCoveredCount": 263,
   "targetCount": 270,
-  "completedCount": 264,
-  "pendingCount": 6,
-  "progressPercent": 98,
+  "completedCount": 262,
+  "pendingCount": 8,
+  "progressPercent": 97,
   "completed": [
     {
       "name": "12to11",
@@ -1544,12 +1544,6 @@
       "slug": "carpocalypse2"
     },
     {
-      "name": "Citron Neo",
-      "url": "https://github.com/citron-neo",
-      "repo": "citron-neo",
-      "slug": "citron-neo"
-    },
-    {
       "name": "cli-chess",
       "url": "https://github.com/trevorbayless/cli-chess/",
       "repo": "trevorbayless/cli-chess",
@@ -1572,12 +1566,6 @@
       "url": "https://github.com/OpenTubeX/OpenTubeX",
       "repo": "OpenTubeX/OpenTubeX",
       "slug": "opentubex"
-    },
-    {
-      "name": "QDash",
-      "url": "https://git.crueter.xyz/QFRC/QDash",
-      "repo": "https://git.crueter.xyz/QFRC/QDash",
-      "slug": "qdash"
     },
     {
       "name": "Stoat",
@@ -1618,10 +1606,22 @@
       "slug": "blue-dove"
     },
     {
+      "name": "Citron Neo",
+      "url": "https://github.com/citron-neo",
+      "repo": "citron-neo",
+      "slug": "citron-neo"
+    },
+    {
       "name": "LibreSplit",
       "url": "https://github.com/LibreSplit/LibreSplit",
       "repo": "LibreSplit/LibreSplit",
       "slug": "libresplit"
+    },
+    {
+      "name": "QDash",
+      "url": "https://git.crueter.xyz/QFRC/QDash",
+      "repo": "https://git.crueter.xyz/QFRC/QDash",
+      "slug": "qdash"
     },
     {
       "name": "ScarletNX",

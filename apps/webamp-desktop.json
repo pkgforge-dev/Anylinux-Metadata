@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
   "appstream": {
     "type": "manual",
     "metadata": {
@@ -12,7 +11,7 @@
           "content": [
             {
               "type": "text",
-              "value": "Webamp Desktop is a cross-platform desktop wrapper bringing the iconic Winamp 2 experience to modern operating systems. Powered by Webamp\u2014the faithful HTML5 and JavaScript reimplementation of Winamp 2.91\u2014it delivers the authentic retro audio player interface directly to your desktop environment."
+              "value": "Webamp Desktop is a cross-platform desktop wrapper bringing the iconic Winamp 2 experience to modern operating systems. Powered by Webamp—the faithful HTML5 and JavaScript reimplementation of Winamp 2.91—it delivers the authentic retro audio player interface directly to your desktop environment."
             }
           ]
         },

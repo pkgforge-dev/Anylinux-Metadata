@@ -18,7 +18,7 @@ Operational rules and schema invariants for AI agents working in `Anylinux-Metad
 
 Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts):
 
-- **Manifest File**: Regular file at `apps/<slug>.json`, `<= 64 KiB`. Note that `Anylinux-Metadata` permits `$schema` for editor tooling, whereas AppHub's strict ingestion schema rejects `$schema` unless omitted or stripped on import.
+- **Manifest File**: Regular file at `apps/<slug>.json`, `<= 64 KiB`, with 1:1 strict AppHub schema parity (`$schema` and any other extra root keys must not be included). See upstream AppHub docs ([Catalog](https://github.com/xlc-dev/apphub/blob/main/docs/catalog.md), [Sandbox v1](https://github.com/xlc-dev/apphub/blob/main/docs/sandbox.md)).
 - **Slug & File**: `apps/<slug>.json` matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - **App ID (`appstream.metadata.id`)**: Globally unique reverse-DNS identifier (e.g. `io.github.<owner>.<repo>` or `org.<domain>.<app>`), converting hyphens in segments to underscores. Suffix with `_<slug>` if needed for uniqueness.
 - **Summary (`appstream.metadata.summary`)**: Under 200 characters, **must not end with a period (`.`)**.
@@ -46,7 +46,7 @@ Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`
 1. Check `status.json` (`pending`) to verify the app is unmapped and not on Flathub.
 2. Gather metadata, license, icon, and screenshots from upstream repo, `Portable-Linux-Apps.github.io`, or `soarpkgs`.
 3. Save a clean, non-animated square PNG (`128x128` to `1024x1024`) to `icons/<slug>.png`.
-4. Write `apps/<slug>.json` with `$schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json"`.
+4. Write `apps/<slug>.json` without `$schema` (matching AppHub's strict ingestion schema; configure your editor against `schema/app-manifest.json` externally if needed).
 5. Run verification, status sync, and catalog export:
    ```bash
    bun run validate && bun test && bun run sync && bun run export

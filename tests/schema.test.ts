@@ -2,12 +2,11 @@ import { describe, it as test } from "node:test";
 import assert from "node:assert/strict";
 import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
 import { parseIssueBody } from "../scripts/parse-issue.ts";
-import { hasUnsupportedImageExtension, inspectPng } from "../scripts/validate.ts";
+import { hasUnsupportedImageExtension, inspectPng, inspectWebp } from "../scripts/validate.ts";
 
 describe("Schema Validation Tests", () => {
   test("Validates a compliant app manifest", () => {
     const validManifest = {
-      $schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
       appstream: {
         type: "manual",
         metadata: {
@@ -238,6 +237,13 @@ describe("Schema Validation Tests", () => {
     assert.equal(
       appManifestSchema.safeParse({
         ...base,
+        $schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
+      }).success,
+      false
+    );
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...base,
         releaseSource: { type: "feed", url: "https://example.com/releases.json", tags: "v*" },
       }).success,
       false
@@ -290,6 +296,23 @@ describe("Schema Validation Tests", () => {
     assert.equal(hasUnsupportedImageExtension("https://example.com/demo.gif?raw=true"), true);
     assert.equal(hasUnsupportedImageExtension("https://example.com/shot.png"), false);
     assert.equal(hasUnsupportedImageExtension("https://github.com/user-attachments/assets/abc"), false);
+
+    const vp8l = Buffer.alloc(26);
+    vp8l.write("RIFF", 0, "ascii");
+    vp8l.writeUInt32LE(18, 4);
+    vp8l.write("WEBP", 8, "ascii");
+    vp8l.write("VP8L", 12, "ascii");
+    vp8l.writeUInt32LE(5, 16);
+    vp8l[20] = 0x2f;
+    vp8l.writeUInt32LE((1279 & 0x3fff) | ((719 & 0x3fff) << 14), 21);
+    assert.deepEqual(inspectWebp(vp8l), { width: 1280, height: 720 });
+
+    const animWebp = Buffer.concat([
+      vp8l,
+      Buffer.from("ANIM", "ascii"),
+      Buffer.from([6, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    ]);
+    assert.throws(() => inspectWebp(animWebp), /Animated WebP/);
   });
 
   test("Builds deny-all sandbox defaults when parsing issue submissions", () => {

@@ -132,11 +132,10 @@ Every manifest must adhere to these rules:
 
 ### 4.2 Creating a New Manifest
 
-You can use the schema file in your editor (VS Code, Neovim, WebStorm) for autocomplete and inline validation:
+Manifests match AppHub's [catalog format](https://github.com/xlc-dev/apphub/blob/main/docs/catalog.md) and [sandbox v1 spec](https://github.com/xlc-dev/apphub/blob/main/docs/sandbox.md) 1:1 (omit `$schema` from the JSON file itself and map `schema/app-manifest.json` in your editor config if you want autocomplete):
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json",
   "appstream": {
     "type": "manual",
     "metadata": {
