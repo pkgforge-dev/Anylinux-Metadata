@@ -94,8 +94,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/cataclysm-tlg.png",
       "screenshots": [
         {
-          "caption": "Cataclysm-TLG screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Cataclysm: The Last Generation title screen displaying character creation options and navigation bar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cataclysm-tlg/main-menu.webp"
         }
       ]
     }

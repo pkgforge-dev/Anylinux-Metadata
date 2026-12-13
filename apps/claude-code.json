@@ -89,8 +89,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/claude-code.png",
       "screenshots": [
         {
-          "caption": "claude-code interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Claude Code CLI onboarding screen prompting to choose an authentication method",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/claude-code/login.webp"
         }
       ]
     }

@@ -81,8 +81,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/cubyz.png",
       "screenshots": [
         {
-          "caption": "Cubyz interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Cubyz 0.4.2 startup screen displaying the username setup dialog over a voxel world",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cubyz/name-prompt.webp"
         }
       ]
     }

@@ -94,8 +94,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/classicimageviewer.png",
       "screenshots": [
         {
-          "caption": "classicimageviewer interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ClassicImageViewer window showing toolbar controls, image viewport, and resolution status bar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/classicimageviewer/main-window.webp"
         }
       ]
     }

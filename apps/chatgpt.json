@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/chatgpt.png",
       "screenshots": [
         {
-          "caption": "ChatGPT interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ChatGPT desktop coding workspace with sidebar navigation and project prompt composer",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/chatgpt/workspace.webp"
         }
       ]
     }

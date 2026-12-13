@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/classicube.png",
       "screenshots": [
         {
-          "caption": "ClassiCube interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ClassiCube mode selection menu offering Enhanced, Classic +hax, and Classic options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/classicube/choose-mode.webp"
         }
       ]
     }
