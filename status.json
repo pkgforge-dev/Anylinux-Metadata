@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-13T10:13:39.217Z",
-  "totalAnylinuxApps": 533,
+  "updatedAt": "2026-12-13T18:47:09.914Z",
+  "totalAnylinuxApps": 534,
   "flathubCoveredCount": 263,
-  "targetCount": 270,
+  "targetCount": 271,
   "completedCount": 262,
-  "pendingCount": 8,
+  "pendingCount": 9,
   "progressPercent": 97,
   "completed": [
     {
@@ -794,12 +794,6 @@
       "slug": "myth-ii"
     },
     {
-      "name": "Namida",
-      "url": "https://github.com/pkgforge-dev/Namida-AppImage",
-      "repo": "pkgforge-dev/Namida-AppImage",
-      "slug": "namida"
-    },
-    {
       "name": "NBlood",
       "url": "https://github.com/pkgforge-dev/NBlood-AppImage",
       "repo": "pkgforge-dev/NBlood-AppImage",
@@ -1562,6 +1556,12 @@
       "slug": "lba2-classic-community"
     },
     {
+      "name": "Namida",
+      "url": "https://github.com/namidaco/namida",
+      "repo": "namidaco/namida",
+      "slug": "namida"
+    },
+    {
       "name": "OpenTubeX",
       "url": "https://github.com/OpenTubeX/OpenTubeX",
       "repo": "OpenTubeX/OpenTubeX",
@@ -1616,6 +1616,12 @@
       "url": "https://github.com/LibreSplit/LibreSplit",
       "repo": "LibreSplit/LibreSplit",
       "slug": "libresplit"
+    },
+    {
+      "name": "Luma",
+      "url": "https://github.com/frida/luma",
+      "repo": "frida/luma",
+      "slug": "luma"
     },
     {
       "name": "QDash",

@@ -4,11 +4,11 @@
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `533` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `534` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `263` | Handled directly by Flathub AppStream |
-| **Target Database Apps** | `270` | Exclusive non-Flathub apps requiring metadata |
+| **Target Database Apps** | `271` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `262` (`97%`) | Fully validated and ready |
-| **Pending Backlog** | `8` | Pending manifest creation or verification |
+| **Pending Backlog** | `9` | Pending manifest creation or verification |
 
 ## Completed Applications (262)
 
@@ -145,7 +145,6 @@
 | **MESA** | [`apps/mesa.json`](apps/mesa.json) | [`pkgforge-dev/MESA-AppImage`](https://github.com/pkgforge-dev/MESA-AppImage) |
 | **Mini-vMac** | [`apps/mini-vmac.json`](apps/mini-vmac.json) | [`pkgforge-dev/Mini-vMac-AppImage`](https://github.com/pkgforge-dev/Mini-vMac-AppImage) |
 | **Myth II** | [`apps/myth-ii.json`](apps/myth-ii.json) | [`pkgforge-dev/Myth-II-AppImage`](https://github.com/pkgforge-dev/Myth-II-AppImage) |
-| **Namida** | [`apps/namida.json`](apps/namida.json) | [`pkgforge-dev/Namida-AppImage`](https://github.com/pkgforge-dev/Namida-AppImage) |
 | **NBlood** | [`apps/nblood.json`](apps/nblood.json) | [`pkgforge-dev/NBlood-AppImage`](https://github.com/pkgforge-dev/NBlood-AppImage) |
 | **NetHack-X11** | [`apps/nethack-x11.json`](apps/nethack-x11.json) | [`pkgforge-dev/NetHack-X11-AppImage`](https://github.com/pkgforge-dev/NetHack-X11-AppImage) |
 | **NFSIISE** | [`apps/nfsiise.json`](apps/nfsiise.json) | [`pkgforge-dev/NFSIISE-AppImage`](https://github.com/pkgforge-dev/NFSIISE-AppImage) |
@@ -273,11 +272,12 @@
 | **cli-chess** | [`apps/cli-chess.json`](apps/cli-chess.json) | [`trevorbayless/cli-chess`](https://github.com/trevorbayless/cli-chess/) |
 | **GPU-T** | [`apps/gpu-t.json`](apps/gpu-t.json) | [`lseurttyuu/GPU-T`](https://github.com/lseurttyuu/GPU-T) |
 | **lba2-classic-community** | [`apps/lba2-classic-community.json`](apps/lba2-classic-community.json) | [`LBALab/lba2-classic-community`](https://github.com/LBALab/lba2-classic-community) |
+| **Namida** | [`apps/namida.json`](apps/namida.json) | [`namidaco/namida`](https://github.com/namidaco/namida) |
 | **OpenTubeX** | [`apps/opentubex.json`](apps/opentubex.json) | [`OpenTubeX/OpenTubeX`](https://github.com/OpenTubeX/OpenTubeX) |
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (8)
+## Pending Backlog (9)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -289,5 +289,6 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
 | **Citron Neo** | `citron-neo` | [`citron-neo`](https://github.com/citron-neo) |
 | **LibreSplit** | `libresplit` | [`LibreSplit/LibreSplit`](https://github.com/LibreSplit/LibreSplit) |
+| **Luma** | `luma` | [`frida/luma`](https://github.com/frida/luma) |
 | **QDash** | `qdash` | [`https://git.crueter.xyz/QFRC/QDash`](https://git.crueter.xyz/QFRC/QDash) |
 | **ScarletNX** | `scarletnx` | [`scarletnx/ScarletNX`](https://github.com/scarletnx/ScarletNX) |
