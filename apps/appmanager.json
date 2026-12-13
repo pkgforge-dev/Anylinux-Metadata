@@ -102,7 +102,11 @@
   },
   "addedAt": "2026-09-16",
   "origin": {
-    "type": "third-party"
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/kem-a/AppManager/releases"
+    }
   },
   "releaseSource": {
     "type": "github",

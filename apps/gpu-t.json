@@ -101,7 +101,11 @@
   },
   "addedAt": "2026-09-16",
   "origin": {
-    "type": "third-party"
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/lseurttyuu/GPU-T/releases"
+    }
   },
   "releaseSource": {
     "type": "github",

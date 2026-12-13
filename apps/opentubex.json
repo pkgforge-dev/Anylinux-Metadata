@@ -105,7 +105,11 @@
   },
   "addedAt": "2026-09-16",
   "origin": {
-    "type": "third-party"
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/OpenTubeX/OpenTubeX/releases"
+    }
   },
   "releaseSource": {
     "type": "github",

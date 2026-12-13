@@ -100,7 +100,11 @@
   },
   "addedAt": "2026-09-16",
   "origin": {
-    "type": "third-party"
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/LBALab/lba2-classic-community/releases"
+    }
   },
   "releaseSource": {
     "type": "github",
