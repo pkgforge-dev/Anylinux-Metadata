@@ -83,8 +83,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/bettermediainfo.png",
       "screenshots": [
         {
-          "caption": "BetterMediaInfo screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "BetterMediaInfo welcome dashboard with tool overview cards and file/folder import actions",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/bettermediainfo/welcome.webp"
         }
       ]
     }

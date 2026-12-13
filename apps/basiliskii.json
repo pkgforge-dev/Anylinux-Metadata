@@ -82,8 +82,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/basiliskii.png",
       "screenshots": [
         {
-          "caption": "BasiliskII screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Basilisk II Settings dialog displaying disk volumes, shared folder, and emulator configuration tabs",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/basiliskii/settings.webp"
         }
       ]
     }

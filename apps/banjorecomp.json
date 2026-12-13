@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/banjorecomp.png",
       "screenshots": [
         {
-          "caption": "BanjoRecomp interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Banjo: Recompiled title screen with ROM loader, controls, settings, and mod options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/banjorecomp/main-menu.webp"
         }
       ]
     }

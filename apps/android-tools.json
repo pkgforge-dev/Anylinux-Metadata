@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/android-tools.png",
       "screenshots": [
         {
-          "caption": "android-tools interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Android Debug Bridge (adb) CLI help output showing global options and networking commands",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/android-tools/help.webp"
         }
       ]
     }

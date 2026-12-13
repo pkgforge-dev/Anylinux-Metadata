@@ -77,8 +77,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/bm64recomp.png",
       "screenshots": [
         {
-          "caption": "Bomberman 64 Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Bomberman 64: Recompiled main menu with ROM selection, controls, settings, and mod options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/bm64recomp/main-menu.webp"
         }
       ]
     }

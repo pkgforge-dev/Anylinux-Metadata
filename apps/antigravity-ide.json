@@ -87,8 +87,12 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/antigravity-ide.png",
       "screenshots": [
         {
-          "caption": "Antigravity IDE interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Antigravity IDE welcome screen with launch action button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/antigravity-ide/welcome.webp"
+        },
+        {
+          "caption": "Antigravity IDE main editor window with Explorer panel and AI assistant sidebar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/antigravity-ide/workspace.webp"
         }
       ]
     }

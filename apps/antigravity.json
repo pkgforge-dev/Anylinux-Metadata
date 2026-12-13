@@ -89,8 +89,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/antigravity.png",
       "screenshots": [
         {
-          "caption": "Antigravity interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Antigravity conversation workspace with prompt composer and navigation sidebar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/antigravity/workspace.webp"
         }
       ]
     }
