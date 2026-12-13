@@ -13,8 +13,8 @@ Links: [Web Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/) | [Status
 
 1. **Differential Sync** (`scripts/sync-upstream.ts`): Compares `pkgforge-dev/Anylinux-AppImages` against the Flathub catalog API (`v2/appstream`). Apps already on Flathub are excluded; the rest are tracked in `status.json` and `STATUS.md`.
 2. **Manifests & Icons** (`apps/<slug>.json`, `icons/<slug>.png`): Each entry conforms to [`schema/schema.ts`](schema/schema.ts) and [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts).
-3. **Validation** (`scripts/validate.ts`): Verifies Zod schema compliance, SPDX license syntax, unique AppStream IDs, and local PNG icons.
-4. **Export** (`scripts/export-catalog.ts`): Builds `dist/catalog.json`, `dist/appstream.xml`, `dist/appstream.xml.gz`, and assets for downstream tools such as [AppHub](https://github.com/pkgforge-dev/apphub), [AppManager](https://github.com/ivan-hc/AM), and [Soar](https://github.com/pkgforge/soar).
+3. **Validation** (`scripts/validate.ts`): Verifies Zod schema compliance, 64 KiB manifest limit, SPDX license syntax, unique AppStream IDs, non-animated square PNG icons (`128x128` to `1024x1024`), and raster screenshot URLs.
+4. **Export** (`scripts/export-catalog.ts`): Builds `dist/catalog.json`, `dist/appstream.xml`, `dist/appstream.xml.gz`, and assets for downstream tools such as [AppHub](https://github.com/xlc-dev/apphub), [AppManager](https://github.com/ivan-hc/AM), and [Soar](https://github.com/pkgforge/soar).
 
 ## Layout
 
@@ -31,14 +31,16 @@ Links: [Web Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/) | [Status
 
 Requires **Bun** (v1.1+) or **Node.js** (v20+).
 
-| Task | Command | Make Target |
+| Task | Bun | npm |
 | :--- | :--- | :--- |
-| Validate manifests | `npm run validate` / `bun run validate` | `make validate` |
-| Run tests | `npm test` / `bun test` | `make test` |
-| Export `dist/` artifacts | `npm run export` / `bun run export` | `make export` |
-| Sync upstream backlog | `npm run sync` / `bun run sync` | `make sync` |
-| Import from PLA | `npm run import` / `bun run import` | - |
-| Regenerate JSON Schema | `npm run generate-schema` / `bun run generate-schema` | - |
+| Validate manifests | `bun run validate` | `npm run validate` |
+| Run tests | `bun test` | `npm test` |
+| Export `dist/` artifacts | `bun run export` | `npm run export` |
+| Sync upstream backlog | `bun run sync` | `npm run sync` |
+| Import from PLA | `bun run import` | `npm run import` |
+| Regenerate JSON Schema | `bun run generate-schema` | `npm run generate-schema` |
+| List missing screenshots | `bun run screenshots:list` | `npm run screenshots:list` |
+| Serve web portal locally | `bun run serve` | `npm run serve` |
 
 ## Contributing
 

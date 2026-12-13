@@ -95,12 +95,7 @@ Submissions must conform to the Freedesktop AppStream 1.0 standard and project g
 Run the test and validation commands prior to committing:
 
 ```bash
-# Using Make
-make test
-make validate
-make export
-
-# Or using Bun
+# Using Bun
 bun test
 bun run validate
 bun run export

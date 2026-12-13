@@ -99,16 +99,18 @@ npm run validate
 
 ## 3. Tooling and Command Reference
 
-A Unix `Makefile` is provided for standard workflows across both runtimes.
+Standard workflows across both runtimes:
 
-| Make Target | Equivalent Command | Description |
-| :--- | :--- | :--- |
-| `make test` | `npm test` or `bun test` | Executes schema unit tests |
-| `make validate` | `npm run validate` | Validates all manifests in `apps/` |
-| `make export` | `npm run export` | Compiles `dist/catalog.json` and `dist/appstream.xml.gz` |
-| `make sync` | `npm run sync` | Updates differential backlog from upstream & Flathub |
-| `make schema` | `npm run generate-schema` | Re-compiles `schema/app-manifest.json` from Zod |
-| `make clean` | `rm -rf dist .cache` | Cleans temporary build caches and distribution files |
+| Task | Bun | npm | Description |
+| :--- | :--- | :--- | :--- |
+| Run tests | `bun test` | `npm test` | Executes schema, sync, and screenshot unit tests |
+| Validate manifests | `bun run validate` | `npm run validate` | Validates all manifests in `apps/` and local icons in `icons/` |
+| Export catalog | `bun run export` | `npm run export` | Compiles `dist/catalog.json`, `dist/appstream.xml.gz`, and `web/` bundles |
+| Sync backlog | `bun run sync` | `npm run sync` | Updates differential backlog from upstream and Flathub |
+| Import PLA batch | `bun run import` | `npm run import` | Imports manifests and icons from `Portable-Linux-Apps` |
+| Regenerate schema | `bun run generate-schema` | `npm run generate-schema` | Re-compiles `schema/app-manifest.json` from Zod |
+| List missing screenshots | `bun run screenshots:list` | `npm run screenshots:list` | Updates `screenshots-needed.txt` for GUI apps using `banner.png` |
+| Serve web portal | `bun run serve` | `npm run serve` | Serves `web/` locally and generates missing bundles first |
 
 ---
 
@@ -219,27 +221,27 @@ Running `npm run export` or `bun run export` generates downstream artifacts in `
 
 ### 5.1 JSON Catalog (`dist/catalog.json`)
 A unified dictionary mapping application slugs to their full metadata manifests. Designed for consumption by modern package managers such as:
-- [AppHub](https://github.com/pkgforge-dev/apphub)
+- [AppHub](https://github.com/xlc-dev/apphub)
 - [AppManager (`am`)](https://github.com/ivan-hc/AM)
 - [Soar](https://github.com/pkgforge/soar)
 
 ### 5.2 AppStream Collection XML (`dist/appstream.xml.gz`)
-A standard Freedesktop AppStream 1.0 XML catalog collection compressed with Gzip. Follows standard `<components version="1.0" origin="anylinux">` structure containing `<component type="desktop">` entries for desktop environments, GNOME Software, KDE Discover, and `appstreamcli`.
+A standard Freedesktop AppStream 1.0 XML catalog collection compressed with Gzip. Follows standard `<components version="0.14" origin="anylinux-metadata">` structure containing `<component type="desktop">` entries for desktop environments, GNOME Software, KDE Discover, and `appstreamcli`.
 
 ---
 
 ## 6. Web Portal (`web/`)
 
 The repository includes a static web portal located in `web/`:
-- Zero external runtime dependencies; can be served by any static web server (e.g. `python3 -m http.server 8000` from `web/`).
+- Zero external runtime dependencies; after exporting generated bundles (`web/catalog.json` and `web/catalog-data.js`), it can be served by any static web server.
 - Automatically deployed to GitHub Pages via `.github/workflows/deploy-pages.yml`.
 - Allows users to browse the catalog, inspect application metadata and sandbox permissions, view the pending backlog, and validate manifest JSON payloads client-side.
 
-To test the web portal locally:
+To test the web portal locally (automatically exports missing bundles first):
 ```bash
-python3 -m http.server 8000 --directory web
+bun run serve   # or npm run serve
 ```
-Then navigate to `http://localhost:8000` in your web browser.
+Then navigate to `http://localhost:3000` in your web browser.
 
 ---
 
@@ -251,3 +253,4 @@ The project utilizes automated GitHub Actions workflows:
 2. **`sync-upstream.yml`**: Daily scheduled cron job. Runs `scripts/sync-upstream.ts` to diff against `pkgforge-dev/Anylinux-AppImages` and Flathub. Opens an automated update PR when backlog changes occur.
 3. **`issue-to-pr.yml`**: Triggers when a contributor submits the GitHub Issue Form (`add-app.yml`). Automatically converts the form inputs into a verified manifest and creates a pull request.
 4. **`deploy-pages.yml`**: Triggers on pushes to `main`. Builds catalog artifacts and deploys the static web portal and compiled catalog to GitHub Pages.
+5. **`capture-screenshots.yml`**: Manual `workflow_dispatch` workflow. Captures screenshots for GUI apps listed in `screenshots-needed.txt` using Xvfb and files issues with candidate images.
