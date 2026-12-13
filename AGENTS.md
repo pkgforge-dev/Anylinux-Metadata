@@ -18,15 +18,20 @@ Operational rules and schema invariants for AI agents working in `Anylinux-Metad
 
 Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts):
 
+- **Manifest File**: Regular file at `apps/<slug>.json`, `<= 64 KiB`. Note that `Anylinux-Metadata` permits `$schema` for editor tooling, whereas AppHub's strict ingestion schema rejects `$schema` unless omitted or stripped on import.
 - **Slug & File**: `apps/<slug>.json` matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - **App ID (`appstream.metadata.id`)**: Globally unique reverse-DNS identifier (e.g. `io.github.<owner>.<repo>` or `org.<domain>.<app>`), converting hyphens in segments to underscores. Suffix with `_<slug>` if needed for uniqueness.
 - **Summary (`appstream.metadata.summary`)**: Under 200 characters, **must not end with a period (`.`)**.
 - **Description (`appstream.metadata.description`)**: AST array of `paragraph` (`content: [{ type: "text" | "emphasis" | "code", value }]`) and `unordered-list` / `ordered-list` (`items: [[...]]`) blocks. No raw HTML or bare strings.
-- **License (`appstream.metadata.projectLicense`)**: Valid SPDX expression (`spdx-expression-parse`), e.g. `MIT`, `GPL-3.0-or-later`, `MIT OR Apache-2.0`. Use `LicenseRef-Proprietary` for proprietary or unlicensed software.
+- **License (`appstream.metadata.projectLicense`)**: Valid SPDX expression (`spdx-expression-parse`), e.g. `MIT`, `GPL-3.0-or-later`, `MIT OR Apache-2.0`. Use `LicenseRef-Proprietary` for proprietary or unlicensed software. Upstream `LicenseRef-...=<eula-url>` values are accepted by stripping the `=URL` suffix before validation.
 - **Categories (`appstream.metadata.categories`)**: Registered Freedesktop categories from [`schema/category-registry.ts`](schema/category-registry.ts), including at least one main category (`AudioVideo`, `Audio`, `Video`, `Development`, `Education`, `HealthFitness`, `Game`, `Graphics`, `Network`, `Office`, `Science`, `Settings`, `System`, `Utility`).
-- **Icon (`icons/<slug>.png`)**: Valid square PNG (`>= 128x128`), referenced at `https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/<slug>.png`.
-- **Screenshots (`appstream.media.screenshots`)**: `1` to `5` items with `{ caption, source }` (HTTPS URL). Use real upstream screenshots when available; fall back to `https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png` only when none exist.
-- **Sandbox (`sandbox`)**: Minimal permissions using [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts):
+- **Translations (`translations`, `captionTranslations`)**: Optional per-locale translations (`appstream.metadata.translations`) and screenshot caption translations (`captionTranslations`).
+- **Date & Attribution (`addedAt`, `submittedBy`)**: `addedAt` must be a valid ISO calendar date (`YYYY-MM-DD`). Optional `submittedBy` records `{ name, url? }` (HTTPS URL without credentials or custom ports).
+- **Icon (`icons/<slug>.png`)**: Valid, non-animated square PNG (`128x128` to `1024x1024` pixels, `<= 1 MiB`), referenced at `https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/<slug>.png`. SVG and GIF icons are rejected by AppHub.
+- **Screenshots (`appstream.media.screenshots`)**: `1` to `5` items with `{ caption, captionTranslations?, source }` (HTTPS URL without credentials or custom ports). Must resolve to non-animated raster images (PNG, JPEG, WebP, or AVIF; SVG and GIF are rejected by AppHub), fitting within `1 MiB` total normalized WebP media per app in AppHub. Use real upstream screenshots when available; fall back to `https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png` only when none exist.
+- **Origin (`origin`)**: `{ type: "third-party" }` or `{ type: "upstream", evidence: { method: "upstream-repository" | "upstream-link", url } }`. Use `"upstream"` whenever the upstream project publishes or links to the exact AppImage source.
+- **Release Source & Assets (`releaseSource`, `assets`)**: `github`, `gitlab`, or `codeberg` (`{ type, repository, tags? }`, where optional `tags` is a glob over release tag names such as `"desktop-v*"`) or `feed` (`{ type: "feed", url }` pointing to an AppHub JSON release feed). AppHub defaults untagged `.AppImage` assets to `x86_64` when no explicit `x86_64` build exists; add `assets` (`{ "<arch>": "<glob>.AppImage" }`) only when filenames are ambiguous. AppHub caps releases at 10 files, 2 GiB per file, and 4 GiB per release.
+- **Sandbox (`sandbox`)**: Minimal deny-all baseline permissions using [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts) (start from `none` / `isolated` / `false` / empty arrays and grant only required access; standard desktop portals are baseline integration in AppHub and do not need per-app declaration):
   - `network`: `"none" | "full"`
   - `display`: `"none" | "wayland" | "x11" | "wayland-or-x11"`
   - `audio`: `"none" | "full"`
@@ -40,7 +45,7 @@ Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`
 
 1. Check `status.json` (`pending`) to verify the app is unmapped and not on Flathub.
 2. Gather metadata, license, icon, and screenshots from upstream repo, `Portable-Linux-Apps.github.io`, or `soarpkgs`.
-3. Save a clean square PNG (`>= 128x128`) to `icons/<slug>.png`.
+3. Save a clean, non-animated square PNG (`128x128` to `1024x1024`) to `icons/<slug>.png`.
 4. Write `apps/<slug>.json` with `$schema: "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/schema/app-manifest.json"`.
 5. Run verification, status sync, and catalog export:
    ```bash

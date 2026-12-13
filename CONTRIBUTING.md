@@ -30,7 +30,7 @@ For contributors using Git:
      "appstream": { ... }
    }
    ```
-4. Place a clean 128x128 or 256x256 PNG or SVG icon at `icons/<slug>.png`.
+4. Place a clean, non-animated square PNG icon (`128x128` to `1024x1024`) at `icons/<slug>.png`.
 5. Validate the manifest locally:
    ```bash
    bun run validate
@@ -67,16 +67,26 @@ Submissions must conform to the Freedesktop AppStream 1.0 standard and project g
 
 ### License (`metadata.projectLicense`)
 - Must be a valid [SPDX 2.0+ license identifier](https://spdx.org/licenses/) (e.g. `MIT`, `GPL-3.0-or-later`, `Apache-2.0`, `BSD-2-Clause`, `LGPL-3.0-only`).
-- Proprietary or unlisted licenses must be explicitly declared where applicable.
+- Use `LicenseRef-Proprietary` for proprietary software; upstream `LicenseRef-...=<url>` EULA links are also accepted.
 
 ### Categories (`metadata.categories`)
 - Must contain at least one registered Freedesktop Main Category:
-  - `AudioVideo`, `Development`, `Education`, `Game`, `Graphics`, `Network`, `Office`, `Science`, `Settings`, `System`, `Utility`.
-- Relevant subcategories may be included (e.g. `TerminalEmulator`, `Emulator`, `Chat`, `Viewer`).
+  - `AudioVideo`, `Audio`, `Video`, `Development`, `Education`, `HealthFitness`, `Game`, `Graphics`, `Network`, `Office`, `Science`, `Settings`, `System`, `Utility`.
+- Relevant subcategories from `schema/category-registry.ts` may be included (e.g. `TerminalEmulator`, `Emulator`, `Chat`, `Viewer`).
 
 ### Media Assets
-- **Icon**: PNG (minimum 128x128 resolution) or vector SVG. Must be placed in `icons/<slug>.png` and referenced via its canonical repository URL.
-- **Screenshots**: Between 1 and 5 screenshots with descriptive captions and direct HTTPS image sources.
+- **Icon**: Non-animated square PNG (`128x128` to `1024x1024` pixels, `<= 1 MiB`). Must be placed at `icons/<slug>.png` and referenced via its canonical repository URL. SVG and GIF icons are rejected by AppHub.
+- **Screenshots**: Between 1 and 5 non-animated raster images (PNG, JPEG, WebP, or AVIF; SVG and GIF are rejected by AppHub) with descriptive captions and direct HTTPS image sources without credentials or custom ports. Total normalized media per app in AppHub must fit within `1 MiB`.
+
+### Origin, Attribution, and Release Source
+- **Origin (`origin`)**: Set `origin.type` to `"third-party"` unless the upstream project publishes or links to the exact AppImage source. Upstream listings require `evidence: { method: "upstream-repository" | "upstream-link", url }`.
+- **Attribution (`submittedBy`)**: Optional `{ name, url? }` recording the listing submitter.
+- **Release Source (`releaseSource`)**: Supports `github`, `gitlab`, `codeberg` (with optional `tags` glob to select one release channel, such as `"desktop-v*"`), or `feed` (HTTPS AppHub JSON release feed).
+- **Assets (`assets`)**: Optional filename-only `.AppImage` glob overrides per architecture. AppHub treats a single untagged `.AppImage` filename as `x86_64` by default, so omit `assets` unless filenames are ambiguous.
+
+### Sandbox Policy (`sandbox`)
+- Start from deny-all defaults (`network: "none"`, `display: "none"`, `audio: "none"`, `processes: "isolated"`, `ipc: false`, and empty `filesystem`, `devices`, and D-Bus rules) and grant only the host access the application requires.
+- Standard desktop portals are baseline integration in AppHub and do not need per-app D-Bus rules.
 
 ---
 

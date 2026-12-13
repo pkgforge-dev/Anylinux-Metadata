@@ -21,7 +21,7 @@ Links: [Web Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/) | [Status
 | Path | Purpose |
 | :--- | :--- |
 | `apps/` | Application manifests (`apps/<slug>.json`) |
-| `icons/` | Square PNG/SVG icons (`128x128` minimum) |
+| `icons/` | Square non-animated PNG icons (`128x128` to `1024x1024`) |
 | `schema/` | Zod schemas, sandbox v1 spec, and generated `app-manifest.json` |
 | `scripts/` | Validation, sync, import, enrichment, and export scripts |
 | `tests/` | Automated test suite |

@@ -101,7 +101,7 @@ body:
     id: icon_url
     attributes:
       label: "Icon URL"
-      description: "Direct HTTPS link to PNG (128x128 or higher) or SVG"
+      description: "Direct HTTPS link to a non-animated square PNG (128x128 to 1024x1024)"
       placeholder: "https://example.org/icon.png"
     validations:
       required: true
