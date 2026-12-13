@@ -169,4 +169,96 @@ describe("Schema Validation Tests", () => {
     assert.equal(applicationSlugSchema.safeParse("App_Name").success, false);
     assert.equal(applicationSlugSchema.safeParse("invalid slug").success, false);
   });
+
+  test("Supports apphub tags, submittedBy, translations, upstream origin, and EULA license refs", () => {
+    const base = {
+      appstream: {
+        type: "manual" as const,
+        metadata: {
+          id: "io.github.example.app",
+          name: "Example",
+          summary: "Valid summary",
+          description: [
+            {
+              type: "paragraph" as const,
+              content: [{ type: "text" as const, value: "Valid description." }],
+            },
+          ],
+          projectLicense: `LicenseRef-proprietary=https://example.com/${"a".repeat(120)}`,
+          developer: { name: "Dev" },
+          homepage: "https://example.com",
+          categories: ["Utility"],
+          translations: {
+            nl: {
+              summary: "Geldige samenvatting",
+            },
+          },
+        },
+        media: {
+          icon: "https://example.com/icon.png",
+          screenshots: [
+            {
+              caption: "Main window",
+              captionTranslations: { nl: "Hoofdvenster" },
+              source: "https://example.com/ss.png",
+            },
+          ],
+        },
+      },
+      addedAt: "2026-09-16",
+      submittedBy: { name: "Contributor", url: "https://github.com/contributor" },
+      origin: {
+        type: "upstream" as const,
+        evidence: {
+          method: "upstream-repository" as const,
+          url: "https://github.com/example/app/releases",
+        },
+      },
+      releaseSource: {
+        type: "github" as const,
+        repository: "example/app",
+        tags: "desktop-v*",
+      },
+      sandbox: {
+        network: "none" as const,
+        display: "none" as const,
+        audio: "none" as const,
+        processes: "isolated" as const,
+        ipc: false,
+        filesystem: [],
+        devices: [],
+        sessionBus: { access: "none" as const, rules: [] },
+        systemBus: { access: "none" as const, rules: [] },
+      },
+    };
+
+    assert.equal(appManifestSchema.safeParse(base).success, true);
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...base,
+        releaseSource: { type: "feed", url: "https://example.com/releases.json", tags: "v*" },
+      }).success,
+      false
+    );
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...base,
+        addedAt: "2026-02-31",
+      }).success,
+      false
+    );
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...base,
+        appstream: {
+          ...base.appstream,
+          metadata: {
+            ...base.appstream.metadata,
+            homepage: "https://user:pass@example.com:8443/app",
+          },
+        },
+      }).success,
+      false
+    );
+  });
 });

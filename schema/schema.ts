@@ -3,9 +3,18 @@ import parseSpdxExpression from "spdx-expression-parse";
 import { mainCategories, registeredCategories } from "./category-registry.ts";
 import { sandboxV1Schema } from "./sandbox-v1.ts";
 
-export const httpsUrlSchema = z.string().url().refine((value) => new URL(value).protocol === "https:", {
-  message: "Must be a valid HTTPS URL",
-});
+export const httpsUrlSchema = z
+  .string()
+  .url()
+  .refine(
+    (value) => {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password && !url.port;
+    },
+    {
+      message: "Must be a valid HTTPS URL without credentials or custom port",
+    }
+  );
 
 export const applicationSlugSchema = z
   .string()
@@ -24,23 +33,28 @@ const assetPattern = z
     "Must be a filename pattern ending in .AppImage"
   );
 
+const releaseTagPattern = z.string().min(1).max(200);
+
 export const releaseSourceSchema = z.discriminatedUnion("type", [
   z
     .object({
       type: z.literal("github"),
       repository: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, "Must be owner/repo"),
+      tags: releaseTagPattern.optional(),
     })
     .strict(),
   z
     .object({
       type: z.literal("gitlab"),
       repository: z.string().regex(/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+$/),
+      tags: releaseTagPattern.optional(),
     })
     .strict(),
   z
     .object({
       type: z.literal("codeberg"),
       repository: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
+      tags: releaseTagPattern.optional(),
     })
     .strict(),
   z
@@ -79,6 +93,11 @@ function isSpdxExpression(value: string) {
   }
 }
 
+function withoutLicenseLink(value: string) {
+  const separator = value.indexOf("=");
+  return value.startsWith("LicenseRef-") && separator > 0 ? value.slice(0, separator) : value;
+}
+
 export const descriptionTextSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), value: z.string().min(1).max(10_000) }).strict(),
   z.object({ type: z.literal("emphasis"), value: z.string().min(1).max(10_000) }).strict(),
@@ -100,12 +119,15 @@ export const descriptionBlockSchema = z.discriminatedUnion("type", [
     .strict(),
 ]);
 
-export const developerSchema = z
+/** Schema for a person or organization attribution record. */
+export const personSchema = z
   .object({
     name: z.string().min(1).max(100),
     url: httpsUrlSchema.optional(),
   })
   .strict();
+
+export const developerSchema = personSchema;
 
 export const projectLinkTypeSchema = z.enum([
   "bugtracker",
@@ -133,6 +155,30 @@ export const mimeTypeSchema = z
   .string()
   .regex(/^[a-z0-9][a-z0-9!#$&^_.+-]*\/[a-z0-9][a-z0-9!#$&^_.+-]*$/i, "Must be a valid MIME type");
 
+const localeTagSchema = z.string().regex(/^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$/);
+
+const captionTranslationsSchema = z.record(localeTagSchema, z.string().min(1).max(200));
+
+const appstreamTranslationSchema = z
+  .object({
+    name: z.string().min(1).max(100).optional(),
+    summary: z.string().min(1).max(200).optional(),
+    description: z.array(descriptionBlockSchema).min(1).max(100).optional(),
+    developerName: z.string().min(1).max(100).optional(),
+    keywords: z.array(z.string().min(1).max(100)).max(50).optional(),
+    contentRating: z
+      .object({
+        label: z.string().min(1).max(100).optional(),
+        warnings: z.array(z.string().min(1).max(500)).max(50).optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+  .refine((translation) => Object.values(translation).some((value) => value !== undefined), {
+    message: "Translation must not be empty",
+  });
+
 export const appstreamMetadataSchema = z
   .object({
     id: z
@@ -154,9 +200,11 @@ export const appstreamMetadataSchema = z
     projectLicense: z
       .string()
       .min(1)
-      .max(100)
-      .refine(isSpdxExpression, "Must be a valid SPDX license expression (e.g. MIT, GPL-3.0-or-later, Apache-2.0)"),
-    developer: developerSchema,
+      .refine((value) => {
+        const normalized = withoutLicenseLink(value);
+        return normalized.length >= 1 && normalized.length <= 100 && isSpdxExpression(normalized);
+      }, "Must be a valid SPDX license expression (e.g. MIT, GPL-3.0-or-later, Apache-2.0)"),
+    developer: personSchema,
     homepage: httpsUrlSchema,
     repository: httpsUrlSchema.optional(),
     links: z.record(projectLinkTypeSchema, httpsUrlSchema).optional(),
@@ -186,6 +234,7 @@ export const appstreamMetadataSchema = z
         "MIME types must be unique"
       )
       .optional(),
+    translations: z.record(localeTagSchema, appstreamTranslationSchema).optional(),
   })
   .strict();
 
@@ -197,6 +246,7 @@ export const upstreamMediaSchema = z
         z
           .object({
             caption: z.string().min(1).max(200),
+            captionTranslations: captionTranslationsSchema.optional(),
             source: httpsUrlSchema,
           })
           .strict()
@@ -216,7 +266,8 @@ export const appManifestSchema = z
         media: upstreamMediaSchema,
       })
       .strict(),
-    addedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Must be ISO date YYYY-MM-DD"),
+    addedAt: z.string().date("Must be ISO date YYYY-MM-DD"),
+    submittedBy: personSchema.optional(),
     origin: originSchema,
     releaseSource: releaseSourceSchema,
     sandbox: sandboxV1Schema,
