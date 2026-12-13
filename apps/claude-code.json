@@ -105,11 +105,16 @@
   },
   "sandbox": {
     "network": "full",
-    "display": "wayland-or-x11",
+    "display": "none",
     "audio": "none",
-    "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
+    "processes": "full",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
     "devices": [],
     "sessionBus": {
       "access": "none",

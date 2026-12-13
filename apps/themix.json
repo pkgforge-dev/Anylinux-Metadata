@@ -107,13 +107,20 @@
     "repository": "pkgforge-dev/Themix-GUI-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

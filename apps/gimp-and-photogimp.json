@@ -98,11 +98,11 @@
     "repository": "pkgforge-dev/GIMP-and-PhotoGIMP-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
     "devices": [
       "gpu",

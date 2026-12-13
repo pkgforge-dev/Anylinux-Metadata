@@ -102,13 +102,15 @@
     "repository": "pkgforge-dev/DiffPDF-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

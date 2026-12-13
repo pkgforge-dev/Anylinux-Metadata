@@ -64,9 +64,9 @@
       "projectLicense": "GPL-3.0-or-later",
       "developer": {
         "name": "Antigravity Developers",
-        "url": "https://antigravity.google/download https://antigravity.google"
+        "url": "https://antigravity.google/download"
       },
-      "homepage": "https://antigravity.google/download https://antigravity.google",
+      "homepage": "https://antigravity.google/download",
       "repository": "https://github.com/pkgforge-dev/Antigravity-AppImage",
       "keywords": [
         "ai",
@@ -107,10 +107,17 @@
     "network": "full",
     "display": "wayland-or-x11",
     "audio": "none",
-    "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "processes": "full",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

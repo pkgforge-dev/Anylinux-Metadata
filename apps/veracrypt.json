@@ -103,13 +103,25 @@
     "repository": "pkgforge-dev/VeraCrypt-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
-    "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "processes": "full",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "fuse"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

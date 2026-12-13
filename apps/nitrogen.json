@@ -104,13 +104,20 @@
     "repository": "pkgforge-dev/Nitrogen-AppImage"
   },
   "sandbox": {
-    "network": "full",
-    "display": "wayland-or-x11",
+    "network": "none",
+    "display": "x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "pictures",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

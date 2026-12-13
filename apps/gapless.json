@@ -109,13 +109,20 @@
     "repository": "pkgforge-dev/Gapless-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
-    "audio": "none",
+    "audio": "full",
     "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

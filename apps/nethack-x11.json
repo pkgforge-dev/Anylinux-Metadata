@@ -99,7 +99,7 @@
     "display": "x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [
       {
         "location": "home",

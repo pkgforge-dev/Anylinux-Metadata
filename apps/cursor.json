@@ -107,10 +107,17 @@
     "network": "full",
     "display": "wayland-or-x11",
     "audio": "none",
-    "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "processes": "full",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

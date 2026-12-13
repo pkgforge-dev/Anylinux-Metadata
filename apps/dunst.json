@@ -102,16 +102,23 @@
     "repository": "pkgforge-dev/dunst-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

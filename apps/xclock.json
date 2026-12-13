@@ -96,11 +96,11 @@
     "repository": "pkgforge-dev/xclock-AppImage"
   },
   "sandbox": {
-    "network": "full",
-    "display": "wayland-or-x11",
+    "network": "none",
+    "display": "x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
     "devices": [],
     "sessionBus": {

@@ -113,11 +113,15 @@
     "display": "wayland-or-x11",
     "audio": "full",
     "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "videos",
+        "access": "read-only"
+      }
+    ],
     "devices": [
-      "gpu",
-      "input"
+      "gpu"
     ],
     "sessionBus": {
       "access": "none",

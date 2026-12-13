@@ -86,13 +86,15 @@
     "repository": "pkgforge-dev/12to11-AppImage"
   },
   "sandbox": {
-    "network": "full",
-    "display": "wayland-or-x11",
+    "network": "none",
+    "display": "x11",
     "audio": "none",
-    "processes": "isolated",
-    "ipc": true,
+    "processes": "full",
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

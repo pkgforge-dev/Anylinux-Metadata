@@ -12,7 +12,7 @@
           "content": [
             {
               "type": "text",
-              "value": "ITR 2026 is the official software provided by the Brazilian Federal Revenue Service (Receita Federal) designed for the preparation, validation, and electronic submission of the Declaração do Imposto sobre a Propriedade Territorial Rural (DITR)."
+              "value": "ITR 2026 is the official software provided by the Brazilian Federal Revenue Service (Receita Federal) designed for the preparation, validation, and electronic submission of the Declara\u00e7\u00e3o do Imposto sobre a Propriedade Territorial Rural (DITR)."
             }
           ]
         },
@@ -106,9 +106,16 @@
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
-    "filesystem": [],
-    "devices": [],
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "documents",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

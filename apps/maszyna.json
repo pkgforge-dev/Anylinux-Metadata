@@ -94,11 +94,11 @@
     "repository": "pkgforge-dev/MaSzyna-AppImage"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "full",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [
       {
         "location": "home",

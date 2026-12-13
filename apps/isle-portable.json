@@ -102,13 +102,16 @@
     "repository": "pkgforge-dev/isle-portable-AppImage-Enhanced"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
-    "audio": "none",
+    "audio": "full",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu",
+      "input"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

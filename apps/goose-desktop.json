@@ -100,7 +100,7 @@
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "full",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [
       {
         "location": "home",

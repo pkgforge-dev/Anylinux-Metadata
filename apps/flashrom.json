@@ -103,13 +103,15 @@
     "repository": "pkgforge-dev/Flashrom-AppImage"
   },
   "sandbox": {
-    "network": "full",
-    "display": "wayland-or-x11",
+    "network": "none",
+    "display": "none",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "usb"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

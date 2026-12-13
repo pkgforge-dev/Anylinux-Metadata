@@ -100,7 +100,7 @@
     "display": "none",
     "audio": "none",
     "processes": "full",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [
       {
         "location": "home",

@@ -103,11 +103,11 @@
     "repository": "pkgforge-dev/2ship2harkinian-AppImage-Enhanced"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "full",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
     "devices": [
       "gpu",

@@ -97,11 +97,11 @@
     "repository": "pkgforge-dev/NSCB-Desktop-AppImage-Enhanced"
   },
   "sandbox": {
-    "network": "full",
+    "network": "none",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [
       {
         "location": "home",

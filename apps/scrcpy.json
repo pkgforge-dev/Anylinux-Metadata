@@ -112,11 +112,14 @@
   "sandbox": {
     "network": "full",
     "display": "wayland-or-x11",
-    "audio": "none",
+    "audio": "full",
     "processes": "isolated",
-    "ipc": true,
+    "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu",
+      "usb"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []
