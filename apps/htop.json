@@ -4,65 +4,15 @@
     "metadata": {
       "id": "io.github.htop_dev.htop",
       "name": "htop",
-      "summary": "View and manage system processes interactively in the terminal",
+      "summary": "Interactive process viewer",
       "description": [
         {
           "type": "paragraph",
           "content": [
             {
               "type": "text",
-              "value": "htop is a cross-platform, ncurses-based interactive process viewer written in C. It provides a real-time, dynamic overview of active system processes alongside core system metrics such as CPU consumption, memory usage, load averages, and swap space."
+              "value": "htop is an interactive process viewer for Unix systems. It shows system resource use and lets users inspect, filter, sort, and manage running processes from a terminal."
             }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "value": "Unlike traditional system monitors, htop offers a user-friendly text interface with vertical and horizontal scrolling to inspect complete command lines, accompanied by an interactive setup menu to customize displayed meters and columns."
-            }
-          ]
-        },
-        {
-          "type": "unordered-list",
-          "items": [
-            [
-              {
-                "type": "text",
-                "value": "Vertical and horizontal list scrolling to inspect complete command lines"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "value": "System-wide resource tracking for CPU cores, memory, load average, and swap usage"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "value": "Hierarchical tree view toggle to visualize parent-child process relationships"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "value": "Interactive process search and real-time filtering"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "value": "Convenient process management such as killing and renicing tasks directly without manual PID entry"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "value": "Configurable display meters and sortable columns through a graphical setup screen"
-              }
-            ]
           ]
         }
       ],
@@ -74,33 +24,28 @@
       "homepage": "https://htop.dev/",
       "repository": "https://github.com/htop-dev/htop",
       "keywords": [
-        "process",
+        "processes",
         "monitor",
         "terminal",
-        "ncurses",
-        "taskmanager",
-        "system",
-        "cpu",
-        "memory",
-        "treeview"
+        "system"
       ],
       "categories": [
         "System",
-        "Utility",
-        "Viewer"
+        "Monitor",
+        "ConsoleOnly"
       ]
     },
     "media": {
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/htop.png",
       "screenshots": [
         {
-          "caption": "htop interactive process viewer showing CPU meters, memory metrics, and running tasks",
-          "source": "https://raw.githubusercontent.com/htop-dev/htop/main/docs/images/screenshot.png?raw=true"
+          "caption": "Process list and system meters",
+          "source": "https://raw.githubusercontent.com/htop-dev/htop/main/docs/images/screenshot.png"
         }
       ]
     }
   },
-  "addedAt": "2026-09-16",
+  "addedAt": "2026-08-20",
   "origin": {
     "type": "third-party"
   },

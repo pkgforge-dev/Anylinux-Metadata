@@ -108,11 +108,9 @@
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
-    "ipc": false,
+    "ipc": true,
     "filesystem": [],
-    "devices": [
-      "gpu"
-    ],
+    "devices": [],
     "sessionBus": {
       "access": "none",
       "rules": []
