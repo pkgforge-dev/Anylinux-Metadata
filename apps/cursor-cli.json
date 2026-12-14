@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/cursor-cli.png",
       "screenshots": [
         {
-          "caption": "cursor-cli interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Cursor CLI agent help output showing usage syntax, prompt argument, authentication, output format, and mode options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cursor-cli/help.webp"
         }
       ]
     }

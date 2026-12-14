@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/dingusppc.png",
       "screenshots": [
         {
-          "caption": "DingusPPC interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "DingusPPC CLI help output showing testing build header, subcommands, keyboard, working directory, and BootROM options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/dingusppc/help.webp"
         }
       ]
     }

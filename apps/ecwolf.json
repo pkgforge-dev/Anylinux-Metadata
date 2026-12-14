@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ecwolf.png",
       "screenshots": [
         {
-          "caption": "ECWolf interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ECWolf 1.4.2 CLI help output listing config, save directory, game data, level warp, skill, and resolution options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/ecwolf/help.webp"
         }
       ]
     }

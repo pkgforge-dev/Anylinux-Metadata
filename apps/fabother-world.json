@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/fabother-world.png",
       "screenshots": [
         {
-          "caption": "Fabother World interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Fabother World (Raw) interpreter CLI help output showing datapath and savepath options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/fabother-world/help.webp"
         }
       ]
     }

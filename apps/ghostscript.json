@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ghostscript.png",
       "screenshots": [
         {
-          "caption": "Ghostscript interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "GPL Ghostscript 10.08.0 CLI help output showing switches, input formats, and available output devices",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/ghostscript/help.webp"
         }
       ]
     }

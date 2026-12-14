@@ -77,8 +77,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/commander-genius.png",
       "screenshots": [
         {
-          "caption": "commander-genius interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Commander Genius startup screen displaying the No games detected notice with instructions to add or download games",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/commander-genius/first-run.webp"
         }
       ]
     }

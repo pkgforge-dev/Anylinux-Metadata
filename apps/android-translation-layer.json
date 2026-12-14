@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/android-translation-layer.png",
       "screenshots": [
         {
-          "caption": "android-translation-layer interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Android Translation Layer CLI help output listing activity launch, window size, desktop install, and JVM options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/android-translation-layer/help.webp"
         }
       ]
     }

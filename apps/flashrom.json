@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/flashrom.png",
       "screenshots": [
         {
-          "caption": "flashrom interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "flashrom v1.8.0 CLI help output listing read, write, verify, erase, programmer, chip, and ROM layout options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/flashrom/help.webp"
         }
       ]
     }

@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/dwarf-fortress-legacy.png",
       "screenshots": [
         {
-          "caption": "Dwarf Fortress (Legacy) interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Dwarf Fortress Legacy window showing the ASCII fortress gate intro animation",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/dwarf-fortress-legacy/intro-screen.webp"
         }
       ]
     }

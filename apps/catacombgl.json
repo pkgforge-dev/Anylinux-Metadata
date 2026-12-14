@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/catacombgl.png",
       "screenshots": [
         {
-          "caption": "CatacombGL interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "CatacombGL 0.5.7 Beta launcher window displaying Catacomb Games Library entries, shareware list, and directory browser",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/catacombgl/main-menu.webp"
         }
       ]
     }

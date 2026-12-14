@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/adobe-flash-player.png",
       "screenshots": [
         {
-          "caption": "adobe-flash-player interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Adobe Flash Player 32 standalone window showing File, View, Control, Bookmarks, and Help menus alongside URL bar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/adobe-flash-player/main-window.webp"
         }
       ]
     }

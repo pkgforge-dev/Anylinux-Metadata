@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gamescope.png",
       "screenshots": [
         {
-          "caption": "Gamescope interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "gamescope 3.17.0 CLI help output listing output resolution, nested dimensions, upscaler filters, and backend options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gamescope/help.webp"
         }
       ]
     }

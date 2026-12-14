@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/epsxe.png",
       "screenshots": [
         {
-          "caption": "ePSXe interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ePSXe 2.0.5 emulator window showing File, Run, Config, Options, and Help menus above the splash artwork",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/epsxe/main-window.webp"
         }
       ]
     }

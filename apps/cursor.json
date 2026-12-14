@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/cursor.png",
       "screenshots": [
         {
-          "caption": "cursor interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Cursor desktop IDE welcome window displaying the logo, tagline, and Log In and Sign Up buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/cursor/welcome.webp"
         }
       ]
     }

@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/alacritty.png",
       "screenshots": [
         {
-          "caption": "alacritty interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Alacritty GPU-accelerated terminal emulator window displaying a bash shell prompt",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/alacritty/terminal.webp"
         }
       ]
     }
