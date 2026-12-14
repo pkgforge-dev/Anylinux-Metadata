@@ -1,11 +1,11 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-13*
+*Last synchronized: 2026-12-14*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `534` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
-| **Flathub Covered** | `263` | Handled directly by Flathub AppStream |
+| **Total AnyLinux AppImages** | `535` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Flathub Covered** | `264` | Handled directly by Flathub AppStream |
 | **Target Database Apps** | `271` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `262` (`97%`) | Fully validated and ready |
 | **Pending Backlog** | `9` | Pending manifest creation or verification |

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-13T18:47:09.914Z",
-  "totalAnylinuxApps": 534,
-  "flathubCoveredCount": 263,
+  "updatedAt": "2026-12-14T20:20:49.772Z",
+  "totalAnylinuxApps": 535,
+  "flathubCoveredCount": 264,
   "targetCount": 271,
   "completedCount": 262,
   "pendingCount": 9,
@@ -1853,6 +1853,7 @@
     "Taisei Project",
     "Tauon",
     "Telegram",
+    "Thunderbird",
     "Tokodon",
     "transmission-qt",
     "TreeSheets",
