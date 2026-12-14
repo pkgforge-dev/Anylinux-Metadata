@@ -85,6 +85,7 @@ Submissions must conform to the Freedesktop AppStream 1.0 standard and project g
 
 ### Sandbox Policy (`sandbox`)
 - Start from deny-all defaults (`network: "none"`, `display: "none"`, `audio: "none"`, `processes: "isolated"`, `ipc: false`, and empty `filesystem`, `devices`, and D-Bus rules) and grant only the host access the application requires.
+- `filesystem` rules accept named XDG locations (`home`, `desktop`, `documents`, `downloads`, `music`, `pictures`, `public-share`, `templates`, `videos`, `removable-media`) or normalized `~/` or `/` folder paths (up to 50 unique rules).
 - Standard desktop portals are baseline integration in AppHub and do not need per-app D-Bus rules.
 
 ---

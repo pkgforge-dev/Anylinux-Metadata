@@ -37,7 +37,7 @@ Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`
   - `audio`: `"none" | "full"`
   - `processes`: `"isolated" | "full"`
   - `ipc`: `boolean`
-  - `filesystem`: `{ location: "home" | "desktop" | "documents" | "downloads" | "music" | "pictures" | "public-share" | "templates" | "videos" | "removable-media", access: "read-only" | "read-write" }[]`
+  - `filesystem`: up to 50 unique `{ location, access: "read-only" | "read-write" }` rules, where `location` is a named XDG location (`"home" | "desktop" | "documents" | "downloads" | "music" | "pictures" | "public-share" | "templates" | "videos" | "removable-media"`) or a normalized `~/` or `/` folder path (no `.`/`..` segments, repeated/trailing slashes, or control characters, max 4096 characters)
   - `devices`: `("gpu" | "input" | "camera" | "usb" | "serial" | "optical" | "fuse" | "kvm")[]`
   - `sessionBus` / `systemBus`: `{ access: "none" | "filtered" | "full", rules: [{ name, access: "see" | "talk" | "own" }] }` (`rules` must be `[]` unless `access === "filtered"`).
 

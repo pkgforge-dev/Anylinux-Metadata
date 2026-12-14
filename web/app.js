@@ -1402,6 +1402,38 @@
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
   }
   
+  const NAMED_FILESYSTEM_LOCATIONS = new Set([
+    'home',
+    'desktop',
+    'documents',
+    'downloads',
+    'music',
+    'pictures',
+    'public-share',
+    'templates',
+    'videos',
+    'removable-media',
+  ]);
+  const MAXIMUM_FILESYSTEM_RULES = 50;
+  const MAXIMUM_LOCATION_LENGTH = 4096;
+  
+  function isValidFilesystemLocation(value) {
+    if (typeof value !== 'string' || value.length === 0) return false;
+    if (NAMED_FILESYSTEM_LOCATIONS.has(value)) return true;
+    if (value.length > MAXIMUM_LOCATION_LENGTH) return false;
+    for (let i = 0; i < value.length; i++) {
+      const code = value.charCodeAt(i);
+      if (code < 0x20 || code === 0x7f) return false;
+    }
+    const rest = value.startsWith('~/')
+      ? value.slice(2)
+      : value.startsWith('/') && !value.startsWith('//')
+        ? value.slice(1)
+        : null;
+    if (rest === null) return false;
+    return rest.split('/').every((seg) => seg !== '' && seg !== '.' && seg !== '..');
+  }
+  
   function hasUnsupportedImageExt(urlString) {
     try {
       const pathname = new URL(urlString).pathname.toLowerCase();
@@ -1541,7 +1573,39 @@
         if (typeof sandbox[key] !== 'string') errors.push({ path: `sandbox.${key}`, msg: `sandbox.${key} is required` });
       }
       if (typeof sandbox.ipc !== 'boolean') errors.push({ path: 'sandbox.ipc', msg: 'sandbox.ipc must be a boolean' });
-      if (!Array.isArray(sandbox.filesystem)) errors.push({ path: 'sandbox.filesystem', msg: 'sandbox.filesystem must be an array' });
+      if (!Array.isArray(sandbox.filesystem)) {
+        errors.push({ path: 'sandbox.filesystem', msg: 'sandbox.filesystem must be an array' });
+      } else {
+        if (sandbox.filesystem.length > MAXIMUM_FILESYSTEM_RULES) {
+          errors.push({ path: 'sandbox.filesystem', msg: `sandbox.filesystem allows at most ${MAXIMUM_FILESYSTEM_RULES} rules` });
+        }
+        const seenLocations = new Set();
+        sandbox.filesystem.forEach((rule, idx) => {
+          if (!rule || typeof rule !== 'object') {
+            errors.push({ path: `sandbox.filesystem[${idx}]`, msg: 'Filesystem rule must be an object' });
+            return;
+          }
+          if (!isValidFilesystemLocation(rule.location)) {
+            errors.push({
+              path: `sandbox.filesystem[${idx}].location`,
+              msg: 'Location must be a named XDG location or normalized ~/ or / folder path',
+            });
+          } else if (seenLocations.has(rule.location)) {
+            errors.push({
+              path: `sandbox.filesystem[${idx}].location`,
+              msg: `Duplicate filesystem location "${rule.location}"`,
+            });
+          } else {
+            seenLocations.add(rule.location);
+          }
+          if (rule.access !== 'read-only' && rule.access !== 'read-write') {
+            errors.push({
+              path: `sandbox.filesystem[${idx}].access`,
+              msg: 'Filesystem access must be "read-only" or "read-write"',
+            });
+          }
+        });
+      }
       if (!Array.isArray(sandbox.devices)) errors.push({ path: 'sandbox.devices', msg: 'sandbox.devices must be an array' });
     }
   

@@ -128,7 +128,7 @@ Every manifest must adhere to these rules:
 6. **Main Categories**: At least one main category (`AudioVideo`, `Audio`, `Video`, `Development`, `Education`, `HealthFitness`, `Game`, `Graphics`, `Network`, `Office`, `Science`, `Settings`, `System`, `Utility`).
 7. **Canonical Icon & Screenshots**: Icon must be a non-animated square PNG (`128x128` to `1024x1024`) in `icons/<slug>.png` referenced via `https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/<slug>.png`. Provide `1` to `5` non-animated raster screenshots (PNG/JPEG/WebP/AVIF; SVG and GIF are rejected by AppHub).
 8. **Origin & Release Source**: Use `origin.type: "upstream"` with `evidence` (`upstream-repository` or `upstream-link`) when upstream publishes or links to the AppImage, or `"third-party"` otherwise. `releaseSource` accepts `github`, `gitlab`, `codeberg` (with optional `tags` glob), or `feed`; optional `assets` overrides ambiguous `.AppImage` filenames and optional `submittedBy` credits the submitter.
-9. **Sandbox Profile**: Start from deny-all defaults (`none`, `isolated`, `false`, empty arrays) and declare only required network, display, audio, process, IPC, filesystem, device, and D-Bus permissions.
+9. **Sandbox Profile**: Start from deny-all defaults (`none`, `isolated`, `false`, empty arrays) and declare only required network, display, audio, process, IPC, filesystem (named XDG locations or normalized `~/` or `/` folder paths, up to 50 unique rules), device, and D-Bus permissions.
 
 ### 4.2 Creating a New Manifest
 

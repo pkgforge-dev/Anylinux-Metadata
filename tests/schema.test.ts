@@ -1,5 +1,6 @@
 import { describe, it as test } from "node:test";
 import assert from "node:assert/strict";
+import { maximumFilesystemRules, sandboxV1Schema } from "../schema/sandbox-v1.ts";
 import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
 import { parseIssueBody } from "../scripts/parse-issue.ts";
 import { hasUnsupportedImageExtension, inspectPng, inspectWebp } from "../scripts/validate.ts";
@@ -338,5 +339,62 @@ describe("Schema Validation Tests", () => {
     assert.equal(manifest.sandbox.audio, "none");
     assert.equal(manifest.sandbox.processes, "isolated");
     assert.equal(manifest.sandbox.ipc, false);
+  });
+
+  test("Validates sandbox v1 explicit folder paths and rule cap", () => {
+    const baseSandbox = {
+      network: "none",
+      display: "none",
+      audio: "none",
+      processes: "isolated",
+      ipc: false,
+      devices: [],
+      sessionBus: { access: "none", rules: [] },
+      systemBus: { access: "none", rules: [] },
+    };
+
+    const withFilesystem = (filesystem: Array<{ location: string; access: string; [key: string]: unknown }>) =>
+      sandboxV1Schema.safeParse({ ...baseSandbox, filesystem }).success;
+
+    for (const location of ["downloads", "~/Games", "/opt/data", "~/a/b", "/srv/app data"]) {
+      assert.equal(withFilesystem([{ location, access: "read-only" }]), true, location);
+    }
+
+    for (const location of [
+      "~",
+      "~user/Games",
+      "Games",
+      "./Games",
+      "//opt/data",
+      "/opt/../etc",
+      "/opt/./data",
+      "~/Games/",
+      "/opt/",
+      "/",
+      "~/",
+      "/opt//data",
+      "/opt/\u0000data",
+      `/${"a".repeat(4096)}`,
+    ]) {
+      assert.equal(withFilesystem([{ location, access: "read-write" }]), false, location);
+    }
+
+    assert.equal(
+      withFilesystem([
+        { location: "~/Games", access: "read-only" },
+        { location: "~/Games", access: "read-write" },
+      ]),
+      false
+    );
+
+    const maxRules = Array.from({ length: maximumFilesystemRules }, (_, index) => ({
+      location: `~/folder-${index}`,
+      access: "read-only",
+    }));
+    assert.equal(withFilesystem(maxRules), true);
+    assert.equal(
+      withFilesystem([...maxRules, { location: "~/folder-overflow", access: "read-only" }]),
+      false
+    );
   });
 });
