@@ -91,8 +91,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/lba2-classic-community.png",
       "screenshots": [
         {
-          "caption": "Little Big Adventure 2 Classic Community interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Little Big Adventure 2: Classic CLI help output listing resolution, language, audio, and game-dir options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/lba2-classic-community/help.webp"
         }
       ]
     }

@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/yamagi-quake-ii.png",
       "screenshots": [
         {
-          "caption": "yamagi-quake-ii interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Yamagi Quake II v8.70 CLI help output listing commandline arguments, datadir, portable mode, and video cvars",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/yamagi-quake-ii/help.webp"
         }
       ]
     }
