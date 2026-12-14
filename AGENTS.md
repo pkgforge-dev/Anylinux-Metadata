@@ -4,10 +4,9 @@ Operational rules and schema invariants for AI agents working in `Anylinux-Metad
 
 ## 1. Core Constraints
 
-1. **ASCII & Clean Formatting**: Zero emojis and zero ASCII/unicode box-drawing glyphs anywhere (manifests, docs, comments, logs, web UI). Use Markdown tables or Mermaid for diagrams.
-2. **Dual Runtime Compatibility**: All scripts and tests must work on both **Bun** (v1.1+) and **Node.js** (v20+ with `tsx`). Never use Bun-only `import.meta.dir`; use `import.meta.dirname ?? dirname(fileURLToPath(import.meta.url))`.
-3. **No Hardcoded Local Paths**: Support environment variable overrides and HTTPS fallbacks instead of machine-specific filesystem paths.
-4. **Validation Gate**: Never finish changes without passing `npm run validate` and `npm test` (or `bun` equivalents).
+1. **Dual Runtime Compatibility**: All scripts and tests must work on both **Bun** (v1.1+) and **Node.js** (v20+ with `tsx`). Never use Bun-only `import.meta.dir`; use `import.meta.dirname ?? dirname(fileURLToPath(import.meta.url))`.
+2. **No Hardcoded Local Paths**: Support environment variable overrides and HTTPS fallbacks instead of machine-specific filesystem paths.
+3. **Validation Gate**: Never finish changes without passing `npm run validate` and `npm test` (or `bun` equivalents).
 
 ## 2. Scope
 
