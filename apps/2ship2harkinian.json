@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/2ship2harkinian.png",
       "screenshots": [
         {
-          "caption": "2 Ship 2 Harkinian OpenGL window showing the No O2R Files prompt asking whether to generate one",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/2ship2harkinian/o2r-prompt.webp"
+          "caption": "2 Ship 2 Harkinian interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

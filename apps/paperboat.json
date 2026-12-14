@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/paperboat.png",
       "screenshots": [
         {
-          "caption": "PaperBoat OpenGL window showing the No O2R Files prompt asking whether to generate one now",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/paperboat/o2r-prompt.webp"
+          "caption": "PaperBoat interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

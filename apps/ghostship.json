@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ghostship.png",
       "screenshots": [
         {
-          "caption": "Ghostship Vulkan window showing the No O2R Files dialog prompting to generate game assets",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/ghostship/o2r-prompt.webp"
+          "caption": "Ghostship interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

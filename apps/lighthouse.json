@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/lighthouse.png",
       "screenshots": [
         {
-          "caption": "Lighthouse OpenGL window displaying the No O2R Files prompt asking whether to generate one",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/lighthouse/o2r-prompt.webp"
+          "caption": "Lighthouse interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }

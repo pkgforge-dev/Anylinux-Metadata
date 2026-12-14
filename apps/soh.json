@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/soh.png",
       "screenshots": [
         {
-          "caption": "Ship of Harkinian OpenGL window displaying the No O2R Files prompt to generate game assets",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/soh/o2r-prompt.webp"
+          "caption": "Ship of Harkinian interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }
