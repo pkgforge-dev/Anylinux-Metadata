@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/foobillard.png",
       "screenshots": [
         {
-          "caption": "Foobillard++ 3D OpenGL billiards scene displaying the pool table, racked balls, flaming 8-ball logo, and HUD controls",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/foobillard/main-menu.webp"
+          "caption": "FooBillard++ interface screenshot 1",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
         }
       ]
     }
