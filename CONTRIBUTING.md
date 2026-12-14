@@ -75,7 +75,7 @@ Submissions must conform to the Freedesktop AppStream 1.0 standard and project g
 
 ### Media Assets
 - **Icon**: Non-animated square PNG (`128x128` to `1024x1024` pixels, `<= 1 MiB`). Must be placed at `icons/<slug>.png` and referenced via its canonical repository URL. SVG and GIF icons are rejected by AppHub.
-- **Screenshots**: Between 1 and 5 non-animated raster images (PNG, JPEG, WebP, or AVIF; SVG and GIF are rejected by AppHub) with descriptive captions and direct HTTPS image sources without credentials or custom ports. Total normalized media per app in AppHub must fit within `1 MiB`.
+- **Screenshots**: Between 1 and 5 non-animated raster images (PNG, JPEG, WebP, or AVIF; SVG and GIF are rejected by AppHub) with descriptive captions and direct HTTPS image sources without credentials or custom ports. Total normalized media per app in AppHub must fit within `1 MiB`. Provide real upstream or captured screenshots whenever possible. AppHub's automated AnyLinux sync skips applications that still rely on the `Anylinux-AppImages` placeholder banner (`banner.png`).
 
 ### Origin, Attribution, and Release Source
 - **Origin (`origin`)**: Set `origin.type` to `"third-party"` unless the upstream project publishes or links to the exact AppImage source. Upstream listings require `evidence: { method: "upstream-repository" | "upstream-link", url }`.
