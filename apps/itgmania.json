@@ -82,8 +82,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/itgmania.png",
       "screenshots": [
         {
-          "caption": "ITGmania interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ITGmania title screen running Simply Love theme with version info, dance arrows, and gameplay menu",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/itgmania/main-menu.webp"
         }
       ]
     }

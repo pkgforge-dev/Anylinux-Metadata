@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gnome-pomodoro.png",
       "screenshots": [
         {
-          "caption": "GNOME Pomodoro interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "GNOME Pomodoro window showing Timer and Stats tabs, circular 24:58 countdown, and pause and skip buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gnome-pomodoro/timer.webp"
         }
       ]
     }

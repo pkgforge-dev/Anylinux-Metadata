@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/quickshell.png",
       "screenshots": [
         {
-          "caption": "Quickshell interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Quickshell CLI help output showing command options, config selection rules, and usage examples",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/quickshell/help.webp"
         }
       ]
     }

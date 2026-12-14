@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/isle-portable.png",
       "screenshots": [
         {
-          "caption": "ISLE Portable interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ISLE Portable configuration window showing game paths, transition dropdown, audio toggles, and launch buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/isle-portable/settings.webp"
         }
       ]
     }

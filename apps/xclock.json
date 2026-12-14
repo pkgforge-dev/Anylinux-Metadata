@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xclock.png",
       "screenshots": [
         {
-          "caption": "xclock interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "xclock window displaying an analog clock face with black tick marks and hands on a white background",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xclock/clock-window.webp"
         }
       ]
     }

@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/rsdkv3.png",
       "screenshots": [
         {
-          "caption": "RSDKv3 interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "RSDKv3 terminal usage instructions explaining where to place Data.rsdk or extracted Data assets",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/rsdkv3/help.webp"
         }
       ]
     }

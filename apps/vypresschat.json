@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/vypresschat.png",
       "screenshots": [
         {
-          "caption": "Vypress Chat interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Vypress Chat 2.1.9 window showing #Main and Board tabs, channel log with trial notice, message input box, nickname field, and online users list",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/vypresschat/main-window.webp"
         }
       ]
     }

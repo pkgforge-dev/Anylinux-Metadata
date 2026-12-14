@@ -93,8 +93,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/tachoparser.png",
       "screenshots": [
         {
-          "caption": "tachoparser interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "tachoparser file chooser dialog showing Places sidebar, directory breadcrumbs, search bar, and Open and Cancel buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/tachoparser/file-chooser.webp"
         }
       ]
     }

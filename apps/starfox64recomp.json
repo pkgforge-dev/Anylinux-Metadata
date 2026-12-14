@@ -70,8 +70,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/starfox64recomp.png",
       "screenshots": [
         {
-          "caption": "Star Fox 64 Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Star Fox 64 Recompiled main menu with ROM selection, control setup, settings, mods, and exit options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/starfox64recomp/main-menu.webp"
         }
       ]
     }

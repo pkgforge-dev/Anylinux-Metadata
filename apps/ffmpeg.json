@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ffmpeg.png",
       "screenshots": [
         {
-          "caption": "ffmpeg interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ffmpeg n9.1 CLI help output showing build configuration flags, library versions, and usage syntax",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/ffmpeg/help.webp"
         }
       ]
     }

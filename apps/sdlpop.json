@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sdlpop.png",
       "screenshots": [
         {
-          "caption": "SDLPoP interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "SDLPoP v1.24 RC startup screen displaying gameplay shortcuts, customization info, and continue prompt",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sdlpop/startup-screen.webp"
         }
       ]
     }

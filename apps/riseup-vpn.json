@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/riseup-vpn.png",
       "screenshots": [
         {
-          "caption": "RiseupVPN interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "RiseupVPN startup window displaying the black crow emblem and loading progress bar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/riseup-vpn/startup.webp"
         }
       ]
     }

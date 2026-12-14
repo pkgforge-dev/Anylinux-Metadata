@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/img2pdf.png",
       "screenshots": [
         {
-          "caption": "img2pdf interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "img2pdf GUI window showing image preview area, output options, page size controls, and Save PDF button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/img2pdf/main-window.webp"
         }
       ]
     }

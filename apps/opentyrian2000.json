@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/opentyrian2000.png",
       "screenshots": [
         {
-          "caption": "OpenTyrian2000 interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "OpenTyrian2000 game window displaying the snowfall screen and Activate Christmas Yes or No prompt",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/opentyrian2000/christmas-prompt.webp"
         }
       ]
     }

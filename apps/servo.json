@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/servo.png",
       "screenshots": [
         {
-          "caption": "Servo interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Servo browser window rendering the servo.org homepage with navigation bar, tabs, and project overview",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/servo/main-window.webp"
         }
       ]
     }

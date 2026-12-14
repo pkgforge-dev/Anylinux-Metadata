@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/stoat.png",
       "screenshots": [
         {
-          "caption": "Stoat interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Stoat login screen displaying email and password fields, account creation button, and mobile app QR code",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/stoat/login.webp"
         }
       ]
     }

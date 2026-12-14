@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/hp-15c.png",
       "screenshots": [
         {
-          "caption": "HP-15C Simulator interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "HP-15C Simulator window showing brushed-metal RPN calculator interface, LCD readout, and function keys",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/hp-15c/calculator.webp"
         }
       ]
     }

@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/spaghettikart.png",
       "screenshots": [
         {
-          "caption": "SpaghettiKart interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "SpaghettiKart OpenGL window with the No O2R Files dialog prompting to generate asset files",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/spaghettikart/o2r-prompt.webp"
         }
       ]
     }

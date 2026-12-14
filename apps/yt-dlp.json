@@ -84,8 +84,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/yt-dlp.png",
       "screenshots": [
         {
-          "caption": "yt-dlp interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "yt-dlp CLI help output showing usage syntax and General Options including version, update, error handling, and extractor listing",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/yt-dlp/help.webp"
         }
       ]
     }

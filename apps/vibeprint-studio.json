@@ -89,8 +89,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/vibeprint-studio.png",
       "screenshots": [
         {
-          "caption": "Vibeprint Studio interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Vibeprint Studio workspace showing folder browser, ruled A4 print preview canvas, and Printer Settings panel with color and processing controls",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/vibeprint-studio/workspace.webp"
         }
       ]
     }

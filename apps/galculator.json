@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/galculator.png",
       "screenshots": [
         {
-          "caption": "Galculator scientific and algebraic calculator interface",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Galculator dark-themed window showing menu bar, numeric display, and calculator keypad",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/galculator/main-window.webp"
         }
       ]
     }

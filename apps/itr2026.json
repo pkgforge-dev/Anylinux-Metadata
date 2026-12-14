@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/itr2026.png",
       "screenshots": [
         {
-          "caption": "ITR 2026 interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ITR 2026 main window showing navigation sidebar, toolbar, and rural property tax declaration welcome screen",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/itr2026/main-window.webp"
         }
       ]
     }

@@ -81,8 +81,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sacdextractgui.png",
       "screenshots": [
         {
-          "caption": "SACDExtractGUI interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "SACDExtractGUI main window showing input source settings, DSD processing formats, output path, and log panel",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sacdextractgui/main-window.webp"
         }
       ]
     }

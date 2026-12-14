@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sonic-robo-blast-2.png",
       "screenshots": [
         {
-          "caption": "Sonic Robo Blast 2 screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Sonic Robo Blast 2 title screen featuring Sonic, Tails, and Knuckles behind the game logo",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sonic-robo-blast-2/title-screen.webp"
         }
       ]
     }

@@ -70,8 +70,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/mariokart64recomp.png",
       "screenshots": [
         {
-          "caption": "Mario Kart 64 Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Mario Kart 64 Recompiled main menu with Select ROM, Setup controls, Settings, Mods, and Exit options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/mariokart64recomp/main-menu.webp"
         }
       ]
     }

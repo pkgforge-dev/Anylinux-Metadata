@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/diffpdf.png",
       "screenshots": [
         {
-          "caption": "DiffPDF interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "DiffPDF main window showing side-by-side File #1 and File #2 panes, Controls, and Actions panels",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/diffpdf/main-window.webp"
         }
       ]
     }

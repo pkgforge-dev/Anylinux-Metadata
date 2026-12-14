@@ -91,8 +91,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/qemu.png",
       "screenshots": [
         {
-          "caption": "QEMU interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "QEMU window showing Machine and View menus above SeaBIOS and iPXE network boot output",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/qemu/main-window.webp"
         }
       ]
     }

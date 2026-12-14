@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/maniadrive.png",
       "screenshots": [
         {
-          "caption": "ManiaDrive interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ManiaDrive main menu screen displaying game logo and Story, Internet Tracks, LAN Multiplayer, and Options buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/maniadrive/main-menu.webp"
         }
       ]
     }

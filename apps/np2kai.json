@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/np2kai.png",
       "screenshots": [
         {
-          "caption": "Neko Project II Kai interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Neko Project II Kai emulator window (wx NP21kai) showing Emulate, FDD, HDD, CD, Display, Input, and Other menus",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/np2kai/main-window.webp"
         }
       ]
     }

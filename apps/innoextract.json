@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/innoextract.png",
       "screenshots": [
         {
-          "caption": "innoextract interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "innoextract CLI help output showing generic options, installer extraction actions, and modifiers",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/innoextract/help.webp"
         }
       ]
     }

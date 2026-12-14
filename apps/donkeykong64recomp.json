@@ -91,8 +91,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/donkeykong64recomp.png",
       "screenshots": [
         {
-          "caption": "Donkey Kong 64 Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Donkey Kong 64 Recompiled title screen showing DK64 Rekongpiled logo, silhouette artwork, and Load ROM menu",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/donkeykong64recomp/title-screen.webp"
         }
       ]
     }

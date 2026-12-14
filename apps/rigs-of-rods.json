@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/rigs-of-rods.png",
       "screenshots": [
         {
-          "caption": "Rigs of Rods interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Rigs of Rods main menu over a 3D off-road scene with a rock crawler buggy, pickup truck, and game mode options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/rigs-of-rods/main-menu.webp"
         }
       ]
     }

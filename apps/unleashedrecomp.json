@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/unleashedrecomp.png",
       "screenshots": [
         {
-          "caption": "Unleashed Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Unleashed Recompiled v1.0.3 installer screen showing Sonic artwork, language selection grid, and NEXT button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/unleashedrecomp/installer.webp"
         }
       ]
     }

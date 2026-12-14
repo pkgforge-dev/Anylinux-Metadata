@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/duckstation-gpl.png",
       "screenshots": [
         {
-          "caption": "DuckStation-GPL screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "DuckStation-GPL setup wizard showing language and theme selectors alongside configuration steps",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/duckstation-gpl/setup-wizard.webp"
         }
       ]
     }

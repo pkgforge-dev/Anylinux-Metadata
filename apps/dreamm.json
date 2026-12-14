@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/dreamm.png",
       "screenshots": [
         {
-          "caption": "DREAMM interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "DREAMM Version 4.0 main window showing game artwork borders and Welcome dialog with Set Install Folder button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/dreamm/welcome.webp"
         }
       ]
     }

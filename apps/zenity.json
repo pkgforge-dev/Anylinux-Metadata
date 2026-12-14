@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/zenity.png",
       "screenshots": [
         {
-          "caption": "zenity interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "zenity GTK3 dialog window showing a lightbulb icon, Zenity GTK3 dialog utility message, and OK button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/zenity/dialog.webp"
         }
       ]
     }

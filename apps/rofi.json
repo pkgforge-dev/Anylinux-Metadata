@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/rofi.png",
       "screenshots": [
         {
-          "caption": "rofi interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "rofi application launcher in drun mode displaying the filter prompt, match counter, and desktop app list",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/rofi/drun-menu.webp"
         }
       ]
     }

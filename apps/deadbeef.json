@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/deadbeef.png",
       "screenshots": [
         {
-          "caption": "DeaDBeeF interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "DeaDBeeF audio player window showing menu bar, playback controls, seek bar, and Default playlist columns",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/deadbeef/main-window.webp"
         }
       ]
     }

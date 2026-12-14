@@ -93,8 +93,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gapless.png",
       "screenshots": [
         {
-          "caption": "gapless interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Main window of gapless music player showing library navigation icons, turntable graphic, and playback controls",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gapless/main-window.webp"
         }
       ]
     }

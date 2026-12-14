@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/kronos.png",
       "screenshots": [
         {
-          "caption": "Kronos interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Kronos v2.7.0 main emulator window showing menu bar, quick-action toolbar, and display viewport",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/kronos/main-window.webp"
         }
       ]
     }

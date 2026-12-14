@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/openclaw.png",
       "screenshots": [
         {
-          "caption": "OpenClaw interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "OpenClaw game window (Captain Claw) displaying the CLAW title logo and main menu options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/openclaw/main-menu.webp"
         }
       ]
     }

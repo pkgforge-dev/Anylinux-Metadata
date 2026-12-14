@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/nitrogen.png",
       "screenshots": [
         {
-          "caption": "Nitrogen interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Nitrogen wallpaper browser window showing empty directory view, Automatic layout selector, color picker, Preferences, and Apply",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/nitrogen/main-window.webp"
         }
       ]
     }

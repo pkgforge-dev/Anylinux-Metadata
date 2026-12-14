@@ -87,8 +87,12 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gram.png",
       "screenshots": [
         {
-          "caption": "Gram screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Gram editor workspace showing Welcome and untitled tabs, line-numbered pane, and status bar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gram/editor.webp"
+        },
+        {
+          "caption": "Gram onboarding tab showing theme presets, Base Keymap options, Import Settings, and Vim or Helix mode toggles",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gram/onboarding.webp"
         }
       ]
     }

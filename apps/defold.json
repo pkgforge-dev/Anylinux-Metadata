@@ -78,8 +78,12 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/defold.png",
       "screenshots": [
         {
-          "caption": "Defold interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Defold 1.12.4 Recent Projects launcher showing project categories, Open From Disk, and Create New Project",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/defold/recent-projects.webp"
+        },
+        {
+          "caption": "Defold 1.12.4 splash screen showing engine version, corporate partner logos, and Duo Zombies artwork",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/defold/splash.webp"
         }
       ]
     }

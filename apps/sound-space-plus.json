@@ -84,8 +84,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sound-space-plus.png",
       "screenshots": [
         {
-          "caption": "Sound Space Plus interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Sound Space Plus (Rhythia) window showing the Replays recording prompt over a 3D backdrop",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sound-space-plus/replays-prompt.webp"
         }
       ]
     }

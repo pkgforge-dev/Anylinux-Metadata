@@ -81,8 +81,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/deepin-calculator.png",
       "screenshots": [
         {
-          "caption": "Deepin Calculator screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Deepin Calculator window showing expression history area, memory buttons, and standard numeric keypad",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/deepin-calculator/standard-mode.webp"
         }
       ]
     }

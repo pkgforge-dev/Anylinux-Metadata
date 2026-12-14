@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/shadow-of-the-wyrm.png",
       "screenshots": [
         {
-          "caption": "Shadow of the Wyrm interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Shadow of the Wyrm main menu displaying the Emily Dickinson quote and New Game, Load Game, and Help options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/shadow-of-the-wyrm/main-menu.webp"
         }
       ]
     }

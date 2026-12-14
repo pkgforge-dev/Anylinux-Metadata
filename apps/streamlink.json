@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/streamlink.png",
       "screenshots": [
         {
-          "caption": "streamlink interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "streamlink CLI help output explaining positional URL and STREAM arguments and general options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/streamlink/help.webp"
         }
       ]
     }

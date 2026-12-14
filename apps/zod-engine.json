@@ -84,8 +84,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/zod-engine.png",
       "screenshots": [
         {
-          "caption": "Zod Engine interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Zod Engine launcher window showing Preset Settings, Connection Settings, AI Players checkboxes, Engine Settings, and Launch Game section",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/zod-engine/launcher.webp"
         }
       ]
     }

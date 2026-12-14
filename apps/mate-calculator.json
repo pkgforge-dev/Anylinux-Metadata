@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/mate-calculator.png",
       "screenshots": [
         {
-          "caption": "MATE Calculator screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "MATE Calculator window displaying menu bar, expression field, numeric keypad, and arithmetic buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/mate-calculator/main-window.webp"
         }
       ]
     }

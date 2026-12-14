@@ -81,8 +81,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/qarma.png",
       "screenshots": [
         {
-          "caption": "Qarma interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Qarma dialog window displaying a lightbulb icon, Zenity replacement message, and OK button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/qarma/dialog.webp"
         }
       ]
     }

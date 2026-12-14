@@ -92,8 +92,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/snowboardkids2recomp.png",
       "screenshots": [
         {
-          "caption": "Snowboard Kids 2 Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Snowboard Kids 2 Recompiled title screen with ROM selector, controls, settings, mods, and exit options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/snowboardkids2recomp/main-menu.webp"
         }
       ]
     }

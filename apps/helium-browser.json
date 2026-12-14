@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/helium-browser.png",
       "screenshots": [
         {
-          "caption": "Helium Browser interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Helium Browser dark window showing New Tab page, address bar, extension icons, and Add shortcut tile",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/helium-browser/new-tab.webp"
         }
       ]
     }

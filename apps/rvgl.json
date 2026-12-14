@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/rvgl.png",
       "screenshots": [
         {
-          "caption": "RVGL interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "RVGL Launcher Game tab showing install type options, game data path, and preset selection controls",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/rvgl/launcher.webp"
         }
       ]
     }

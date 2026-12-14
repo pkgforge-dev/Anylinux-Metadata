@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/touchhle.png",
       "screenshots": [
         {
-          "caption": "touchHLE interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "touchHLE v0.3.0 window showing missing apps directory notice over an UNOFFICIAL watermark with File manager, Quick options, and info buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/touchhle/main-window.webp"
         }
       ]
     }

@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/starship.png",
       "screenshots": [
         {
-          "caption": "starship interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Starship asset extraction dialog prompting for a Star Fox 64 US 1.0 or 1.1 ROM",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/starship/asset-extraction.webp"
         }
       ]
     }

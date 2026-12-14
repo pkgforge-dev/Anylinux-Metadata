@@ -95,8 +95,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/ocrmypdf.png",
       "screenshots": [
         {
-          "caption": "ocrmypdf interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "ocrmypdf CLI help output showing PDF/A, OCR engine, rasterizer, and Tesseract options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/ocrmypdf/help.webp"
         }
       ]
     }

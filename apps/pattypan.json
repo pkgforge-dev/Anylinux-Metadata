@@ -72,8 +72,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/pattypan.png",
       "screenshots": [
         {
-          "caption": "Pattypan interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Pattypan main window (v. 26.02) showing Generate Spreadsheet and Validate & Upload options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/pattypan/main-window.webp"
         }
       ]
     }

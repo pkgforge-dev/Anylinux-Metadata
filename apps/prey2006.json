@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/prey2006.png",
       "screenshots": [
         {
-          "caption": "Prey (2006) interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Prey (2006) CLI help output showing commandline arguments, +map and +connect commands, and fs_basepath cvars",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/prey2006/help.webp"
         }
       ]
     }

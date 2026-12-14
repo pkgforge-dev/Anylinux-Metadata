@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xeyes.png",
       "screenshots": [
         {
-          "caption": "xeyes interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "xeyes window displaying a pair of cartoon eyes tracking down and to the left",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xeyes/main-window.webp"
         }
       ]
     }

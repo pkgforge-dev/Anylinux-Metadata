@@ -81,8 +81,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/oxicord.png",
       "screenshots": [
         {
-          "caption": "Oxicord interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Oxicord terminal login screen showing the masked Discord token input, Remember token toggle, and keybindings",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/oxicord/login.webp"
         }
       ]
     }

@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/goose-desktop.png",
       "screenshots": [
         {
-          "caption": "goose Desktop interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Welcome window of goose Desktop showing Use a Local Model and Connect to a Provider options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/goose-desktop/welcome.webp"
         }
       ]
     }

@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/syncthing.png",
       "screenshots": [
         {
-          "caption": "Syncthing interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Syncthing CLI help output listing global configuration flags and subcommands such as serve, cli, and browser",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/syncthing/help.webp"
         }
       ]
     }

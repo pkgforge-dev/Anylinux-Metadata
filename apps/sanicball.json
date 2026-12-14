@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sanicball.png",
       "screenshots": [
         {
-          "caption": "Sanicball interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Sanicball first-launch prompt asking the player to enter a nickname for online races",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sanicball/nickname-prompt.webp"
         }
       ]
     }

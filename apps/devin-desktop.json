@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/devin-desktop.png",
       "screenshots": [
         {
-          "caption": "Devin Desktop interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Devin Desktop welcome window showing Sign up and Log in buttons with Cognition branding",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/devin-desktop/welcome.webp"
         }
       ]
     }

@@ -78,8 +78,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/libation.png",
       "screenshots": [
         {
-          "caption": "Libation interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Libation first-run welcome window showing New User and Returning User buttons with theme selector",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/libation/welcome.webp"
         }
       ]
     }

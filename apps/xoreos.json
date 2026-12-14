@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xoreos.png",
       "screenshots": [
         {
-          "caption": "xoreos interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "xoreos CLI help output showing usage syntax and options for config, game path, display, audio, language, and debug logging",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xoreos/help.webp"
         }
       ]
     }

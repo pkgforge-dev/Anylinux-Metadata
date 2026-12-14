@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/whatsdesk.png",
       "screenshots": [
         {
-          "caption": "WhatsDesk interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "WhatsDesk desktop window showing Tools and View menus and the WhatsApp Web QR code login screen with pairing steps",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/whatsdesk/login.webp"
         }
       ]
     }

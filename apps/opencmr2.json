@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/opencmr2.png",
       "screenshots": [
         {
-          "caption": "OpenCMR2 interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "OpenCMR2 Game setup dialog prompting to select a Colin McRae Rally 2.0 folder with Exit and Select folder buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/opencmr2/game-setup.webp"
         }
       ]
     }

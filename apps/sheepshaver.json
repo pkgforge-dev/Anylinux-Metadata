@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sheepshaver.png",
       "screenshots": [
         {
-          "caption": "sheepshaver interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "SheepShaver Settings window displaying disk volumes, shared folder path, boot device, and configuration tabs",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sheepshaver/settings.webp"
         }
       ]
     }

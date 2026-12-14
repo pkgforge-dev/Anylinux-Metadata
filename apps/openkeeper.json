@@ -77,8 +77,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/openkeeper.png",
       "screenshots": [
         {
-          "caption": "OpenKeeper interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "OpenKeeper setup dialog prompting for the Dungeon Keeper II installation folder and Make HD textures option",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/openkeeper/setup-dialog.webp"
         }
       ]
     }

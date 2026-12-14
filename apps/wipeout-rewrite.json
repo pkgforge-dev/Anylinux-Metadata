@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/wipeout-rewrite.png",
       "screenshots": [
         {
-          "caption": "WipEout Rewrite interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "WipEout Rewrite window displaying the swirling dark 3D intro tunnel scene with a glowing central emblem",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/wipeout-rewrite/intro-screen.webp"
         }
       ]
     }

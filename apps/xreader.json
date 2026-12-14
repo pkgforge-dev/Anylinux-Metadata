@@ -78,8 +78,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xreader.png",
       "screenshots": [
         {
-          "caption": "Xreader screenshot",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Xreader Document Viewer window showing menu bar, page navigation controls, sidebar toggle, print button, and zoom toolbar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xreader/main-window.webp"
         }
       ]
     }

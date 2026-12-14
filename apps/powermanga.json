@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/powermanga.png",
       "screenshots": [
         {
-          "caption": "Powermanga interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Powermanga SDL game window displaying the opening starfield intro screen with PRESENTE text",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/powermanga/intro-screen.webp"
         }
       ]
     }

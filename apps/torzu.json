@@ -80,8 +80,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/torzu.png",
       "screenshots": [
         {
-          "caption": "Torzu interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Torzu main emulator window showing menu bar, game list columns, filter bar, Vulkan status bar, and missing encryption keys dialog",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/torzu/main-window.webp"
         }
       ]
     }

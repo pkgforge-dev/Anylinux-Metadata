@@ -90,8 +90,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/piglit.png",
       "screenshots": [
         {
-          "caption": "piglit interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "piglit CLI help output listing print-cmd, run, resume, and summary subcommands",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/piglit/help.webp"
         }
       ]
     }

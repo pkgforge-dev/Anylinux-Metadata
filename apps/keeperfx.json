@@ -78,8 +78,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/keeperfx.png",
       "screenshots": [
         {
-          "caption": "KeeperFX interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "KeeperFX setup dialog prompting for original Dungeon Keeper directory with Browse and Copy buttons",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/keeperfx/setup-dialog.webp"
         }
       ]
     }

@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xenia-canary.png",
       "screenshots": [
         {
-          "caption": "Xenia Canary interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Xenia Canary window showing File, Profile, CPU, GPU, Display, HID, XMP, and Help menus over an empty viewport",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xenia-canary/main-window.webp"
         }
       ]
     }

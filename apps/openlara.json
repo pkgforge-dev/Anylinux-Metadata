@@ -73,8 +73,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/openlara.png",
       "screenshots": [
         {
-          "caption": "OpenLara interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "OpenLara CLI help output showing options for data directory, level file loading, and help",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/openlara/help.webp"
         }
       ]
     }

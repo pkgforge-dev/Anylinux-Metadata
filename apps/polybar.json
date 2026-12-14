@@ -88,8 +88,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/polybar.png",
       "screenshots": [
         {
-          "caption": "polybar interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "polybar status bar showing active workspace, disk usage, volume, keyboard layout, RAM, CPU, network interfaces, and clock",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/polybar/status-bar.webp"
         }
       ]
     }

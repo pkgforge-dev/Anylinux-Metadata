@@ -93,8 +93,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/shiru.png",
       "screenshots": [
         {
-          "caption": "Shiru interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Shiru home screen displaying a featured anime banner, genre carousels, and navigation sidebar",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/shiru/home.webp"
         }
       ]
     }

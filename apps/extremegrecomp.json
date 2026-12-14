@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/extremegrecomp.png",
       "screenshots": [
         {
-          "caption": "Extreme-G Recompiled interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Extreme-G Recompiled v1.0.0 title menu showing Load ROM, Controls, Settings, Mods, and Exit options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/extremegrecomp/title-screen.webp"
         }
       ]
     }

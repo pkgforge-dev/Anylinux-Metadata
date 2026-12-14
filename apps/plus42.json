@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/plus42.png",
       "screenshots": [
         {
-          "caption": "Plus42 interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Plus42 Decimal RPN scientific calculator window showing the 4-line stack display and full keypad",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/plus42/calculator.webp"
         }
       ]
     }

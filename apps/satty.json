@@ -93,8 +93,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/satty.png",
       "screenshots": [
         {
-          "caption": "Satty interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Satty screenshot annotation window showing drawing toolbars, color palette, stroke sizing, and captured canvas",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/satty/main-window.webp"
         }
       ]
     }

@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/sonic-mania-decompilation.png",
       "screenshots": [
         {
-          "caption": "Sonic Mania Decompilation interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Sonic Mania Decompilation RSDKv5U window showing the Mod loading done startup banner",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/sonic-mania-decompilation/startup-banner.webp"
         }
       ]
     }

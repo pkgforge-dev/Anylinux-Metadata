@@ -84,8 +84,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/quantumlauncher.png",
       "screenshots": [
         {
-          "caption": "QuantumLauncher interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "QuantumLauncher welcome screen displaying the application logo, tagline, and Get Started button",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/quantumlauncher/welcome.webp"
         }
       ]
     }

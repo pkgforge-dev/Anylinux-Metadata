@@ -86,8 +86,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/xsnow.png",
       "screenshots": [
         {
-          "caption": "Xsnow interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Xsnow desktop scene with falling snow, moon, trees, reindeer, and polar bears behind the Welcome at xsnow settings window",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/xsnow/desktop-scene.webp"
         }
       ]
     }

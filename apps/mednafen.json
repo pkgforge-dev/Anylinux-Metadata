@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/mednafen.png",
       "screenshots": [
         {
-          "caption": "Mednafen interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Mednafen CLI startup and help output showing build details, supported emulation modules, and usage options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/mednafen/help.webp"
         }
       ]
     }

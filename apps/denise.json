@@ -85,8 +85,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/denise.png",
       "screenshots": [
         {
-          "caption": "Denise interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Denise 2.9 emulator window showing toolbar menu and Commodore 64 BASIC V2 ready prompt",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/denise/c64-basic.webp"
         }
       ]
     }

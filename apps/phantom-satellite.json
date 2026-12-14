@@ -87,8 +87,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/phantom-satellite.png",
       "screenshots": [
         {
-          "caption": "Phantom Satellite interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "Phantom Satellite browser window showing menus, URL bar, DuckDuckGo search, tabs, and Default Browser prompt",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/phantom-satellite/main-window.webp"
         }
       ]
     }

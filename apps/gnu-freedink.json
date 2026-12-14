@@ -77,8 +77,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gnu-freedink.png",
       "screenshots": [
         {
-          "caption": "GNU FreeDink interface screenshot 1",
-          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/assets/banner.png"
+          "caption": "GNU FreeDink v1.09 title screen showing Dink SmallWood logo with Start, Continue, and Quit options",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/gnu-freedink/title-screen.webp"
         }
       ]
     }
