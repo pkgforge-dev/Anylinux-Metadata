@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "MIT",
       "developer": {
         "name": "iloader Developers",
         "url": "https://github.com/nab138/iloader"

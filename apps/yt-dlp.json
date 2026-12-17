@@ -57,7 +57,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "Unlicense",
       "developer": {
         "name": "yt-dlp Developers",
         "url": "https://github.com/yt-dlp/yt-dlp"
