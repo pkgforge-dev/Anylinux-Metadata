@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "AGPL-3.0-or-later",
+      "projectLicense": "AGPL-3.0-only",
       "developer": {
         "name": "Revolt Platforms Ltd",
         "url": "https://stoat.chat"

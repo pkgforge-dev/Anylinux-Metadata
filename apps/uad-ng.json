@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "GPL-3.0-only",
       "developer": {
         "name": "Universal Android Debloater NG Developers",
         "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"

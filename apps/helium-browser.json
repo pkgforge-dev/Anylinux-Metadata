@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "GPL-3.0-only",
       "developer": {
         "name": "imputnet",
         "url": "https://imput.net"
