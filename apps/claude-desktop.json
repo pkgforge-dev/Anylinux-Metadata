@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "LicenseRef-Proprietary",
       "developer": {
         "name": "claude-desktop Developers",
         "url": "https://claude.com/"

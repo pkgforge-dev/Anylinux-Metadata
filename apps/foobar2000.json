@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "projectLicense": "GPL-3.0-or-later",
+      "projectLicense": "LicenseRef-Proprietary",
       "developer": {
         "name": "foobar2000 Developers",
         "url": "https://github.com/mmtrt/foobar2000_AppImage"
