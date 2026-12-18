@@ -102,7 +102,7 @@
     "repository": "pkgforge-dev/FilmCraft-AppImage"
   },
   "sandbox": {
-    "network": "none",
+    "network": "full",
     "display": "wayland-or-x11",
     "audio": "full",
     "processes": "isolated",

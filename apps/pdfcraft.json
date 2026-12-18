@@ -100,7 +100,7 @@
     "repository": "pkgforge-dev/PdfCraft-AppImage"
   },
   "sandbox": {
-    "network": "none",
+    "network": "full",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",

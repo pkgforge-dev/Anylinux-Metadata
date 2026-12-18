@@ -105,7 +105,8 @@
     "filesystem": [],
     "devices": [
       "gpu",
-      "input"
+      "input",
+      "usb"
     ],
     "sessionBus": {
       "access": "none",

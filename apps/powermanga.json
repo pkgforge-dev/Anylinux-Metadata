@@ -101,7 +101,7 @@
   },
   "sandbox": {
     "network": "none",
-    "display": "wayland-or-x11",
+    "display": "x11",
     "audio": "full",
     "processes": "isolated",
     "ipc": false,

@@ -103,9 +103,9 @@
     "repository": "pkgforge-dev/EffectCraft-AppImage"
   },
   "sandbox": {
-    "network": "none",
+    "network": "full",
     "display": "wayland-or-x11",
-    "audio": "none",
+    "audio": "full",
     "processes": "isolated",
     "ipc": false,
     "filesystem": [

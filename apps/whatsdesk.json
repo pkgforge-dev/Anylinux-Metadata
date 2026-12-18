@@ -101,7 +101,8 @@
     "ipc": false,
     "filesystem": [],
     "devices": [
-      "gpu"
+      "gpu",
+      "camera"
     ],
     "sessionBus": {
       "access": "none",

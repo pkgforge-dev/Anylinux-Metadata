@@ -119,7 +119,8 @@
       }
     ],
     "devices": [
-      "gpu"
+      "gpu",
+      "kvm"
     ],
     "sessionBus": {
       "access": "none",

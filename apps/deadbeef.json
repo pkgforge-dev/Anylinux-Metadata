@@ -114,7 +114,8 @@
       }
     ],
     "devices": [
-      "gpu"
+      "gpu",
+      "optical"
     ],
     "sessionBus": {
       "access": "none",

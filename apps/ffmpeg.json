@@ -108,7 +108,9 @@
     "processes": "isolated",
     "ipc": false,
     "filesystem": [],
-    "devices": [],
+    "devices": [
+      "gpu"
+    ],
     "sessionBus": {
       "access": "none",
       "rules": []

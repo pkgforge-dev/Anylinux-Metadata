@@ -109,7 +109,8 @@
     "ipc": false,
     "filesystem": [],
     "devices": [
-      "usb"
+      "usb",
+      "serial"
     ],
     "sessionBus": {
       "access": "none",
