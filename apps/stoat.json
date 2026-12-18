@@ -131,12 +131,34 @@
       "camera"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.ScreenSaver",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.portal.Desktop",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.StatusNotifierWatcher",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

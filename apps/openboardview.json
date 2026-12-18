@@ -130,8 +130,17 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.gnome.evince.Daemon",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.evince.Window",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

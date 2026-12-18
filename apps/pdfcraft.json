@@ -119,8 +119,13 @@
       "rules": []
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Avahi",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

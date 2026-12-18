@@ -111,8 +111,13 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.mate.Calculator",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

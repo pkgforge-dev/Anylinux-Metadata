@@ -116,8 +116,17 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.lxqt.QTerminal",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

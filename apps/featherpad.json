@@ -121,8 +121,13 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.featherpad.FeatherPad",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

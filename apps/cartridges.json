@@ -108,8 +108,13 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "page.kramo.Cartridges",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

@@ -121,8 +121,25 @@
       "rules": []
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.bluez",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.NetworkManager",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.UPower",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

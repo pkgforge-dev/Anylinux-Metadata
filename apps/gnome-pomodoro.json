@@ -116,6 +116,10 @@
         {
           "name": "org.freedesktop.Notifications",
           "access": "talk"
+        },
+        {
+          "name": "org.gnome.Pomodoro",
+          "access": "own"
         }
       ]
     },

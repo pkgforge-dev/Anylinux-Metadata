@@ -116,8 +116,21 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.xfce.Catfish",
+          "access": "own"
+        },
+        {
+          "name": "org.xfce.FileManager",
+          "access": "talk"
+        },
+        {
+          "name": "org.xfce.Thunar",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",
