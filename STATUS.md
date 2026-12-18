@@ -6,16 +6,16 @@
 | :--- | :--- | :--- |
 | **Total AnyLinux AppImages** | `535` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `264` | Handled directly by Flathub AppStream |
-| **Target Database Apps** | `271` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `262` (`97%`) | Fully validated and ready |
+| **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
+| **Target Database Apps** | `243` | Exclusive non-Flathub apps requiring metadata |
+| **Completed Manifests** | `234` (`96%`) | Fully validated and ready |
 | **Pending Backlog** | `9` | Pending manifest creation or verification |
 
-## Completed Applications (262)
+## Completed Applications (234)
 
 | Application | Manifest | Release Source |
 | :--- | :--- | :--- |
 | **12to11** | [`apps/12to11.json`](apps/12to11.json) | [`pkgforge-dev/12to11-AppImage`](https://github.com/pkgforge-dev/12to11-AppImage) |
-| **2ship2harkinian** | [`apps/2ship2harkinian.json`](apps/2ship2harkinian.json) | [`pkgforge-dev/2ship2harkinian-AppImage-Enhanced`](https://github.com/pkgforge-dev/2ship2harkinian-AppImage-Enhanced) |
 | **Abaddon** | [`apps/abaddon.json`](apps/abaddon.json) | [`pkgforge-dev/Abaddon-AppImage`](https://github.com/pkgforge-dev/Abaddon-AppImage) |
 | **Adobe Flash Player** | [`apps/adobe-flash-player.json`](apps/adobe-flash-player.json) | [`pkgforge-dev/Adobe-Flash-Player-AppImage`](https://github.com/pkgforge-dev/Adobe-Flash-Player-AppImage) |
 | **alacritty** | [`apps/alacritty.json`](apps/alacritty.json) | [`pkgforge-dev/alacritty-AppImage`](https://github.com/pkgforge-dev/alacritty-AppImage) |
@@ -23,7 +23,6 @@
 | **Android Translation Layer** | [`apps/android-translation-layer.json`](apps/android-translation-layer.json) | [`pkgforge-dev/android_translation_layer-AppImage`](https://github.com/pkgforge-dev/android_translation_layer-AppImage) |
 | **Antigravity** | [`apps/antigravity.json`](apps/antigravity.json) | [`pkgforge-dev/Antigravity-AppImage`](https://github.com/pkgforge-dev/Antigravity-AppImage) |
 | **Antigravity IDE** | [`apps/antigravity-ide.json`](apps/antigravity-ide.json) | [`pkgforge-dev/Antigravity-IDE-AppImage`](https://github.com/pkgforge-dev/Antigravity-IDE-AppImage) |
-| **Arx Libertatis** | [`apps/arx-libertatis.json`](apps/arx-libertatis.json) | [`pkgforge-dev/Arx-Libertatis-AppImage`](https://github.com/pkgforge-dev/Arx-Libertatis-AppImage) |
 | **Asphyxia CORE** | [`apps/asphyxia-core.json`](apps/asphyxia-core.json) | [`pkgforge-dev/Asphyxia-CORE-AppImage`](https://github.com/pkgforge-dev/Asphyxia-CORE-AppImage) |
 | **Awakened POE Trade** | [`apps/awakened-poe-trade.json`](apps/awakened-poe-trade.json) | [`pkgforge-dev/Awakened-POE-Trade-AppImage-Enhanced`](https://github.com/pkgforge-dev/Awakened-POE-Trade-AppImage-Enhanced) |
 | **BanjoRecomp** | [`apps/banjorecomp.json`](apps/banjorecomp.json) | [`pkgforge-dev/BanjoRecomp-AppImage`](https://github.com/pkgforge-dev/BanjoRecomp-AppImage) |
@@ -34,7 +33,6 @@
 | **Brave Origin** | [`apps/brave-origin.json`](apps/brave-origin.json) | [`pkgforge-dev/Brave-Origin-AppImage`](https://github.com/pkgforge-dev/Brave-Origin-AppImage) |
 | **Bulky** | [`apps/bulky.json`](apps/bulky.json) | [`pkgforge-dev/Bulky-AppImage`](https://github.com/pkgforge-dev/Bulky-AppImage) |
 | **Candle** | [`apps/candle.json`](apps/candle.json) | [`pkgforge-dev/Candle-AppImage`](https://github.com/pkgforge-dev/Candle-AppImage) |
-| **Cannonball** | [`apps/cannonball.json`](apps/cannonball.json) | [`pkgforge-dev/Cannonball-AppImage`](https://github.com/pkgforge-dev/Cannonball-AppImage) |
 | **Cartridges** | [`apps/cartridges.json`](apps/cartridges.json) | [`pkgforge-dev/Cartridges-AppImage`](https://github.com/pkgforge-dev/Cartridges-AppImage) |
 | **Cataclysm-TLG** | [`apps/cataclysm-tlg.json`](apps/cataclysm-tlg.json) | [`pkgforge-dev/Cataclysm-TLG-AppImage`](https://github.com/pkgforge-dev/Cataclysm-TLG-AppImage) |
 | **CatacombGL** | [`apps/catacombgl.json`](apps/catacombgl.json) | [`pkgforge-dev/CatacombGL-AppImage`](https://github.com/pkgforge-dev/CatacombGL-AppImage) |
@@ -48,23 +46,18 @@
 | **Clock Signal** | [`apps/clock-signal.json`](apps/clock-signal.json) | [`pkgforge-dev/CLK-AppImage`](https://github.com/pkgforge-dev/CLK-AppImage) |
 | **ClownMDEmu** | [`apps/clownmdemu.json`](apps/clownmdemu.json) | [`pkgforge-dev/ClownMDEmu-AppImage-Enhanced`](https://github.com/pkgforge-dev/ClownMDEmu-AppImage-Enhanced) |
 | **Commander-Genius** | [`apps/commander-genius.json`](apps/commander-genius.json) | [`pkgforge-dev/Commander-Genius-AppImage`](https://github.com/pkgforge-dev/Commander-Genius-AppImage) |
-| **Crispy Doom** | [`apps/crispy-doom.json`](apps/crispy-doom.json) | [`pkgforge-dev/Crispy-Doom-AppImage`](https://github.com/pkgforge-dev/Crispy-Doom-AppImage) |
 | **Cromite** | [`apps/cromite.json`](apps/cromite.json) | [`pkgforge-dev/Cromite-AppImage`](https://github.com/pkgforge-dev/Cromite-AppImage) |
 | **Cuberite** | [`apps/cuberite.json`](apps/cuberite.json) | [`pkgforge-dev/Cuberite-AppImage`](https://github.com/pkgforge-dev/Cuberite-AppImage) |
 | **Cubyz** | [`apps/cubyz.json`](apps/cubyz.json) | [`pkgforge-dev/Cubyz-AppImage`](https://github.com/pkgforge-dev/Cubyz-AppImage) |
 | **Cursor** | [`apps/cursor.json`](apps/cursor.json) | [`pkgforge-dev/Cursor-AppImage-enhanced`](https://github.com/pkgforge-dev/Cursor-AppImage-enhanced) |
 | **cursor-cli** | [`apps/cursor-cli.json`](apps/cursor-cli.json) | [`pkgforge-dev/cursor-cli-AppImage`](https://github.com/pkgforge-dev/cursor-cli-AppImage) |
-| **D1X-Rebirth** | [`apps/d1x-rebirth.json`](apps/d1x-rebirth.json) | [`pkgforge-dev/D1X-Rebirth-AppImage`](https://github.com/pkgforge-dev/D1X-Rebirth-AppImage) |
-| **D2X-Rebirth** | [`apps/d2x-rebirth.json`](apps/d2x-rebirth.json) | [`pkgforge-dev/D2X-Rebirth-AppImage`](https://github.com/pkgforge-dev/D2X-Rebirth-AppImage) |
 | **Daggerfall-Unity** | [`apps/daggerfall-unity.json`](apps/daggerfall-unity.json) | [`pkgforge-dev/Daggerfall-Unity-AppImage`](https://github.com/pkgforge-dev/Daggerfall-Unity-AppImage) |
-| **DarkPlaces** | [`apps/darkplaces.json`](apps/darkplaces.json) | [`pkgforge-dev/DarkPlaces-AppImage`](https://github.com/pkgforge-dev/DarkPlaces-AppImage) |
 | **DeaDBeeF** | [`apps/deadbeef.json`](apps/deadbeef.json) | [`pkgforge-dev/DeaDBeeF-AppImage`](https://github.com/pkgforge-dev/DeaDBeeF-AppImage) |
 | **DeckCraft** | [`apps/deckcraft.json`](apps/deckcraft.json) | [`pkgforge-dev/DeckCraft-AppImage`](https://github.com/pkgforge-dev/DeckCraft-AppImage) |
 | **Deepin Calculator** | [`apps/deepin-calculator.json`](apps/deepin-calculator.json) | [`pkgforge-dev/Deepin-Calculator-AppImage`](https://github.com/pkgforge-dev/Deepin-Calculator-AppImage) |
 | **Defold** | [`apps/defold.json`](apps/defold.json) | [`pkgforge-dev/Defold-AppImage`](https://github.com/pkgforge-dev/Defold-AppImage) |
 | **Denise** | [`apps/denise.json`](apps/denise.json) | [`pkgforge-dev/Denise-AppImage`](https://github.com/pkgforge-dev/Denise-AppImage) |
 | **DesignCraft** | [`apps/designcraft.json`](apps/designcraft.json) | [`pkgforge-dev/DesignCraft-AppImage`](https://github.com/pkgforge-dev/DesignCraft-AppImage) |
-| **dethrace** | [`apps/dethrace.json`](apps/dethrace.json) | [`pkgforge-dev/dethrace-AppImage`](https://github.com/pkgforge-dev/dethrace-AppImage) |
 | **Devin Desktop** | [`apps/devin-desktop.json`](apps/devin-desktop.json) | [`pkgforge-dev/Devin-Desktop-AppImage`](https://github.com/pkgforge-dev/Devin-Desktop-AppImage) |
 | **DiffPDF** | [`apps/diffpdf.json`](apps/diffpdf.json) | [`pkgforge-dev/DiffPDF-AppImage`](https://github.com/pkgforge-dev/DiffPDF-AppImage) |
 | **Dillo** | [`apps/dillo.json`](apps/dillo.json) | [`pkgforge-dev/Dillo-AppImage`](https://github.com/pkgforge-dev/Dillo-AppImage) |
@@ -72,10 +65,8 @@
 | **Distrobox** | [`apps/distrobox.json`](apps/distrobox.json) | [`pkgforge-dev/Distrobox-AppImage`](https://github.com/pkgforge-dev/Distrobox-AppImage) |
 | **DNZHRecomp** | [`apps/dnzhrecomp.json`](apps/dnzhrecomp.json) | [`pkgforge-dev/DNZHRecomp-AppImage`](https://github.com/pkgforge-dev/DNZHRecomp-AppImage) |
 | **DonkeyKong64Recomp** | [`apps/donkeykong64recomp.json`](apps/donkeykong64recomp.json) | [`pkgforge-dev/DonkeyKong64Recomp-AppImage`](https://github.com/pkgforge-dev/DonkeyKong64Recomp-AppImage) |
-| **DOOM64EXUltra** | [`apps/doom64exultra.json`](apps/doom64exultra.json) | [`pkgforge-dev/DOOM64EXUltra-AppImage`](https://github.com/pkgforge-dev/DOOM64EXUltra-AppImage) |
 | **Dorion** | [`apps/dorion.json`](apps/dorion.json) | [`pkgforge-dev/Dorion-AppImage-Enhanced`](https://github.com/pkgforge-dev/Dorion-AppImage-Enhanced) |
 | **DOSBox Pure Unleashed** | [`apps/dosbox-pure-unleashed.json`](apps/dosbox-pure-unleashed.json) | [`pkgforge-dev/DOSBox-Pure-Unleashed-AppImage`](https://github.com/pkgforge-dev/DOSBox-Pure-Unleashed-AppImage) |
-| **dRally** | [`apps/drally.json`](apps/drally.json) | [`pkgforge-dev/dRally-AppImage`](https://github.com/pkgforge-dev/dRally-AppImage) |
 | **DREAMM** | [`apps/dreamm.json`](apps/dreamm.json) | [`pkgforge-dev/DREAMM-AppImage`](https://github.com/pkgforge-dev/DREAMM-AppImage) |
 | **DuckStation-GPL** | [`apps/duckstation-gpl.json`](apps/duckstation-gpl.json) | [`pkgforge-dev/DuckStation-GPL-AppImage-Enhanced`](https://github.com/pkgforge-dev/DuckStation-GPL-AppImage-Enhanced) |
 | **dunst** | [`apps/dunst.json`](apps/dunst.json) | [`pkgforge-dev/dunst-AppImage`](https://github.com/pkgforge-dev/dunst-AppImage) |
@@ -91,9 +82,7 @@
 | **FilmCraft** | [`apps/filmcraft.json`](apps/filmcraft.json) | [`pkgforge-dev/FilmCraft-AppImage`](https://github.com/pkgforge-dev/FilmCraft-AppImage) |
 | **Firefox-PowerPC64** | [`apps/firefox-powerpc64.json`](apps/firefox-powerpc64.json) | [`pkgforge-dev/Firefox-PowerPC64-AppImage`](https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage) |
 | **Flashrom** | [`apps/flashrom.json`](apps/flashrom.json) | [`pkgforge-dev/Flashrom-AppImage`](https://github.com/pkgforge-dev/Flashrom-AppImage) |
-| **FlatCAM** | [`apps/flatcam.json`](apps/flatcam.json) | [`pkgforge-dev/FlatCAM-AppImage`](https://github.com/pkgforge-dev/FlatCAM-AppImage) |
 | **foobar2000** | [`apps/foobar2000.json`](apps/foobar2000.json) | [`pkgforge-dev/foobar2000-AppImage`](https://github.com/pkgforge-dev/foobar2000-AppImage) |
-| **Foobillard++** | [`apps/foobillard.json`](apps/foobillard.json) | [`pkgforge-dev/Foobillardpp-AppImage`](https://github.com/pkgforge-dev/Foobillardpp-AppImage) |
 | **Galculator** | [`apps/galculator.json`](apps/galculator.json) | [`pkgforge-dev/Galculator-AppImage`](https://github.com/pkgforge-dev/Galculator-AppImage) |
 | **gamescope** | [`apps/gamescope.json`](apps/gamescope.json) | [`pkgforge-dev/gamescope-AppImage`](https://github.com/pkgforge-dev/gamescope-AppImage) |
 | **Gapless** | [`apps/gapless.json`](apps/gapless.json) | [`pkgforge-dev/Gapless-AppImage`](https://github.com/pkgforge-dev/Gapless-AppImage) |
@@ -104,7 +93,6 @@
 | **Gearsystem** | [`apps/gearsystem.json`](apps/gearsystem.json) | [`pkgforge-dev/Gearsystem-AppImage`](https://github.com/pkgforge-dev/Gearsystem-AppImage) |
 | **Geartowns** | [`apps/geartowns.json`](apps/geartowns.json) | [`pkgforge-dev/Geartowns-AppImage`](https://github.com/pkgforge-dev/Geartowns-AppImage) |
 | **Ghostscript** | [`apps/ghostscript.json`](apps/ghostscript.json) | [`pkgforge-dev/Ghostscript-AppImage`](https://github.com/pkgforge-dev/Ghostscript-AppImage) |
-| **Ghostship** | [`apps/ghostship.json`](apps/ghostship.json) | [`pkgforge-dev/Ghostship-AppImage-Enhanced`](https://github.com/pkgforge-dev/Ghostship-AppImage-Enhanced) |
 | **Ghostty** | [`apps/ghostty.json`](apps/ghostty.json) | [`pkgforge-dev/ghostty-appimage`](https://github.com/pkgforge-dev/ghostty-appimage) |
 | **GIMP-and-PhotoGIMP** | [`apps/gimp-and-photogimp.json`](apps/gimp-and-photogimp.json) | [`pkgforge-dev/GIMP-and-PhotoGIMP-AppImage`](https://github.com/pkgforge-dev/GIMP-and-PhotoGIMP-AppImage) |
 | **GitHub Desktop Plus** | [`apps/github-desktop-plus.json`](apps/github-desktop-plus.json) | [`pkgforge-dev/GitHub-Desktop-Plus-AppImage-Enhanced`](https://github.com/pkgforge-dev/GitHub-Desktop-Plus-AppImage-Enhanced) |
@@ -134,17 +122,13 @@
 | **Ladybird** | [`apps/ladybird.json`](apps/ladybird.json) | [`pkgforge-dev/ladybird-appimage`](https://github.com/pkgforge-dev/ladybird-appimage) |
 | **Libation** | [`apps/libation.json`](apps/libation.json) | [`pkgforge-dev/Libation-AppImage`](https://github.com/pkgforge-dev/Libation-AppImage) |
 | **LightCraft** | [`apps/lightcraft.json`](apps/lightcraft.json) | [`pkgforge-dev/LightCraft-AppImage`](https://github.com/pkgforge-dev/LightCraft-AppImage) |
-| **Lighthouse** | [`apps/lighthouse.json`](apps/lighthouse.json) | [`pkgforge-dev/Lighthouse-AppImage-Enhanced`](https://github.com/pkgforge-dev/Lighthouse-AppImage-Enhanced) |
 | **LinuxToys** | [`apps/linuxtoys.json`](apps/linuxtoys.json) | [`pkgforge-dev/LinuxToys-AppImage`](https://github.com/pkgforge-dev/LinuxToys-AppImage) |
 | **ManiaDrive** | [`apps/maniadrive.json`](apps/maniadrive.json) | [`pkgforge-dev/ManiaDrive-AppImage`](https://github.com/pkgforge-dev/ManiaDrive-AppImage) |
 | **MarioKart64Recomp** | [`apps/mariokart64recomp.json`](apps/mariokart64recomp.json) | [`pkgforge-dev/MarioKart64Recomp-AppImage`](https://github.com/pkgforge-dev/MarioKart64Recomp-AppImage) |
-| **MaSzyna** | [`apps/maszyna.json`](apps/maszyna.json) | [`pkgforge-dev/MaSzyna-AppImage`](https://github.com/pkgforge-dev/MaSzyna-AppImage) |
 | **MATE Calculator** | [`apps/mate-calculator.json`](apps/mate-calculator.json) | [`pkgforge-dev/MATE-Calculator-AppImage`](https://github.com/pkgforge-dev/MATE-Calculator-AppImage) |
 | **Mednafen** | [`apps/mednafen.json`](apps/mednafen.json) | [`pkgforge-dev/mednafen-appimage`](https://github.com/pkgforge-dev/mednafen-appimage) |
 | **MegaMan64Recomp** | [`apps/megaman64recomp.json`](apps/megaman64recomp.json) | [`pkgforge-dev/MegaMan64Recomp-AppImage`](https://github.com/pkgforge-dev/MegaMan64Recomp-AppImage) |
 | **MESA** | [`apps/mesa.json`](apps/mesa.json) | [`pkgforge-dev/MESA-AppImage`](https://github.com/pkgforge-dev/MESA-AppImage) |
-| **Mini-vMac** | [`apps/mini-vmac.json`](apps/mini-vmac.json) | [`pkgforge-dev/Mini-vMac-AppImage`](https://github.com/pkgforge-dev/Mini-vMac-AppImage) |
-| **Myth II** | [`apps/myth-ii.json`](apps/myth-ii.json) | [`pkgforge-dev/Myth-II-AppImage`](https://github.com/pkgforge-dev/Myth-II-AppImage) |
 | **NBlood** | [`apps/nblood.json`](apps/nblood.json) | [`pkgforge-dev/NBlood-AppImage`](https://github.com/pkgforge-dev/NBlood-AppImage) |
 | **NetHack-X11** | [`apps/nethack-x11.json`](apps/nethack-x11.json) | [`pkgforge-dev/NetHack-X11-AppImage`](https://github.com/pkgforge-dev/NetHack-X11-AppImage) |
 | **NFSIISE** | [`apps/nfsiise.json`](apps/nfsiise.json) | [`pkgforge-dev/NFSIISE-AppImage`](https://github.com/pkgforge-dev/NFSIISE-AppImage) |
@@ -171,16 +155,12 @@
 | **OpenSWE1R** | [`apps/openswe1r.json`](apps/openswe1r.json) | [`pkgforge-dev/OpenSWE1R-AppImage`](https://github.com/pkgforge-dev/OpenSWE1R-AppImage) |
 | **OpenTESArena** | [`apps/opentesarena.json`](apps/opentesarena.json) | [`pkgforge-dev/OpenTESArena-AppImage`](https://github.com/pkgforge-dev/OpenTESArena-AppImage) |
 | **OpenTyrian2000** | [`apps/opentyrian2000.json`](apps/opentyrian2000.json) | [`pkgforge-dev/OpenTyrian2000-AppImage`](https://github.com/pkgforge-dev/OpenTyrian2000-AppImage) |
-| **OpenUnleashed** | [`apps/openunleashed.json`](apps/openunleashed.json) | [`pkgforge-dev/OpenUnleashed-AppImage`](https://github.com/pkgforge-dev/OpenUnleashed-AppImage) |
-| **OpenXRay** | [`apps/openxray.json`](apps/openxray.json) | [`pkgforge-dev/OpenXRay-AppImage`](https://github.com/pkgforge-dev/OpenXRay-AppImage) |
 | **Oxicord** | [`apps/oxicord.json`](apps/oxicord.json) | [`pkgforge-dev/Oxicord-AppImage`](https://github.com/pkgforge-dev/Oxicord-AppImage) |
-| **Paperboat** | [`apps/paperboat.json`](apps/paperboat.json) | [`pkgforge-dev/Paperboat-AppImage-Enhanced`](https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced) |
 | **Patchy** | [`apps/patchy.json`](apps/patchy.json) | [`pkgforge-dev/Patchy-AppImage`](https://github.com/pkgforge-dev/Patchy-AppImage) |
 | **Pattypan** | [`apps/pattypan.json`](apps/pattypan.json) | [`pkgforge-dev/Pattypan-AppImage`](https://github.com/pkgforge-dev/Pattypan-AppImage) |
 | **PCExhumed** | [`apps/pcexhumed.json`](apps/pcexhumed.json) | [`pkgforge-dev/PCExhumed-AppImage`](https://github.com/pkgforge-dev/PCExhumed-AppImage) |
 | **PCSX-Redux** | [`apps/pcsx-redux.json`](apps/pcsx-redux.json) | [`pkgforge-dev/PCSX-Redux-AppImage-Enhanced`](https://github.com/pkgforge-dev/PCSX-Redux-AppImage-Enhanced) |
 | **PdfCraft** | [`apps/pdfcraft.json`](apps/pdfcraft.json) | [`pkgforge-dev/PdfCraft-AppImage`](https://github.com/pkgforge-dev/PdfCraft-AppImage) |
-| **Perfect Dark** | [`apps/perfect-dark.json`](apps/perfect-dark.json) | [`pkgforge-dev/Perfect-Dark-AppImage`](https://github.com/pkgforge-dev/Perfect-Dark-AppImage) |
 | **Phantom-Satellite** | [`apps/phantom-satellite.json`](apps/phantom-satellite.json) | [`pkgforge-dev/Phantom-Satellite-AppImage`](https://github.com/pkgforge-dev/Phantom-Satellite-AppImage) |
 | **phoenix-x-server** | [`apps/phoenix-x-server.json`](apps/phoenix-x-server.json) | [`pkgforge-dev/phoenix-x-server-AppImage`](https://github.com/pkgforge-dev/phoenix-x-server-AppImage) |
 | **PhotoCraft** | [`apps/photocraft.json`](apps/photocraft.json) | [`pkgforge-dev/PhotoCraft-AppImage`](https://github.com/pkgforge-dev/PhotoCraft-AppImage) |
@@ -189,7 +169,6 @@
 | **playerctl** | [`apps/playerctl.json`](apps/playerctl.json) | [`pkgforge-dev/playerctl-AppImage`](https://github.com/pkgforge-dev/playerctl-AppImage) |
 | **Plus42** | [`apps/plus42.json`](apps/plus42.json) | [`pkgforge-dev/Plus42-AppImage`](https://github.com/pkgforge-dev/Plus42-AppImage) |
 | **polybar** | [`apps/polybar.json`](apps/polybar.json) | [`pkgforge-dev/polybar-AppImage`](https://github.com/pkgforge-dev/polybar-AppImage) |
-| **POSTAL** | [`apps/postal.json`](apps/postal.json) | [`pkgforge-dev/POSTAL-AppImage`](https://github.com/pkgforge-dev/POSTAL-AppImage) |
 | **Powermanga** | [`apps/powermanga.json`](apps/powermanga.json) | [`pkgforge-dev/Powermanga-AppImage`](https://github.com/pkgforge-dev/Powermanga-AppImage) |
 | **Prey2006** | [`apps/prey2006.json`](apps/prey2006.json) | [`pkgforge-dev/Prey2006-AppImage`](https://github.com/pkgforge-dev/Prey2006-AppImage) |
 | **qarma** | [`apps/qarma.json`](apps/qarma.json) | [`pkgforge-dev/qarma-AppImage`](https://github.com/pkgforge-dev/qarma-AppImage) |
@@ -218,16 +197,13 @@
 | **Shadow of the Wyrm** | [`apps/shadow-of-the-wyrm.json`](apps/shadow-of-the-wyrm.json) | [`pkgforge-dev/Shadow-of-the-Wyrm-AppImage`](https://github.com/pkgforge-dev/Shadow-of-the-Wyrm-AppImage) |
 | **SheepShaver** | [`apps/sheepshaver.json`](apps/sheepshaver.json) | [`pkgforge-dev/SheepShaver-AppImage`](https://github.com/pkgforge-dev/SheepShaver-AppImage) |
 | **Shiru** | [`apps/shiru.json`](apps/shiru.json) | [`pkgforge-dev/Shiru-AppImage`](https://github.com/pkgforge-dev/Shiru-AppImage) |
-| **Shockolate** | [`apps/shockolate.json`](apps/shockolate.json) | [`pkgforge-dev/Shockolate-AppImage`](https://github.com/pkgforge-dev/Shockolate-AppImage) |
 | **Simitone** | [`apps/simitone.json`](apps/simitone.json) | [`pkgforge-dev/Simitone-AppImage`](https://github.com/pkgforge-dev/Simitone-AppImage) |
 | **SkyEmu** | [`apps/skyemu.json`](apps/skyemu.json) | [`pkgforge-dev/SkyEmu-AppImage`](https://github.com/pkgforge-dev/SkyEmu-AppImage) |
 | **SnowboardKids2Recomp** | [`apps/snowboardkids2recomp.json`](apps/snowboardkids2recomp.json) | [`pkgforge-dev/SnowboardKids2Recomp-AppImage`](https://github.com/pkgforge-dev/SnowboardKids2Recomp-AppImage) |
-| **soh** | [`apps/soh.json`](apps/soh.json) | [`pkgforge-dev/soh-AppImage-Enhanced`](https://github.com/pkgforge-dev/soh-AppImage-Enhanced) |
 | **Sonic-Mania-Decompilation** | [`apps/sonic-mania-decompilation.json`](apps/sonic-mania-decompilation.json) | [`pkgforge-dev/Sonic-Mania-Decompilation-AppImage`](https://github.com/pkgforge-dev/Sonic-Mania-Decompilation-AppImage) |
 | **Sonic Robo Blast 2** | [`apps/sonic-robo-blast-2.json`](apps/sonic-robo-blast-2.json) | [`pkgforge-dev/SRB2-AppImage`](https://github.com/pkgforge-dev/SRB2-AppImage) |
 | **SoundCraft** | [`apps/soundcraft.json`](apps/soundcraft.json) | [`pkgforge-dev/SoundCraft-AppImage`](https://github.com/pkgforge-dev/SoundCraft-AppImage) |
 | **sound-space-plus** | [`apps/sound-space-plus.json`](apps/sound-space-plus.json) | [`pkgforge-dev/sound-space-plus-AppImage`](https://github.com/pkgforge-dev/sound-space-plus-AppImage) |
-| **SpaghettiKart** | [`apps/spaghettikart.json`](apps/spaghettikart.json) | [`pkgforge-dev/SpaghettiKart-AppImage-Enhanced`](https://github.com/pkgforge-dev/SpaghettiKart-AppImage-Enhanced) |
 | **st** | [`apps/st.json`](apps/st.json) | [`pkgforge-dev/st-AppImage`](https://github.com/pkgforge-dev/st-AppImage) |
 | **Starfox64Recomp** | [`apps/starfox64recomp.json`](apps/starfox64recomp.json) | [`pkgforge-dev/Starfox64Recomp-AppImage`](https://github.com/pkgforge-dev/Starfox64Recomp-AppImage) |
 | **Starship** | [`apps/starship.json`](apps/starship.json) | [`pkgforge-dev/Starship-AppImage-Enhanced`](https://github.com/pkgforge-dev/Starship-AppImage-Enhanced) |
@@ -236,9 +212,7 @@
 | **Super Mario War** | [`apps/super-mario-war.json`](apps/super-mario-war.json) | [`pkgforge-dev/Supermariowar-AppImage`](https://github.com/pkgforge-dev/Supermariowar-AppImage) |
 | **Syncthing** | [`apps/syncthing.json`](apps/syncthing.json) | [`pkgforge-dev/Syncthing-AppImage`](https://github.com/pkgforge-dev/Syncthing-AppImage) |
 | **tachoparser** | [`apps/tachoparser.json`](apps/tachoparser.json) | [`pkgforge-dev/tachoparser-AppImage`](https://github.com/pkgforge-dev/tachoparser-AppImage) |
-| **Taradino** | [`apps/taradino.json`](apps/taradino.json) | [`pkgforge-dev/Taradino-AppImage`](https://github.com/pkgforge-dev/Taradino-AppImage) |
 | **Themix** | [`apps/themix.json`](apps/themix.json) | [`pkgforge-dev/Themix-GUI-AppImage`](https://github.com/pkgforge-dev/Themix-GUI-AppImage) |
-| **Tibia** | [`apps/tibia.json`](apps/tibia.json) | [`pkgforge-dev/Tibia-AppImage`](https://github.com/pkgforge-dev/Tibia-AppImage) |
 | **Torzu** | [`apps/torzu.json`](apps/torzu.json) | [`pkgforge-dev/Torzu-AppImage`](https://github.com/pkgforge-dev/Torzu-AppImage) |
 | **TouchHLE** | [`apps/touchhle.json`](apps/touchhle.json) | [`pkgforge-dev/TouchHLE-AppImage`](https://github.com/pkgforge-dev/TouchHLE-AppImage) |
 | **uad-ng** | [`apps/uad-ng.json`](apps/uad-ng.json) | [`pkgforge-dev/uad-ng-AppImage`](https://github.com/pkgforge-dev/uad-ng-AppImage) |
@@ -251,7 +225,6 @@
 | **WhatsDesk** | [`apps/whatsdesk.json`](apps/whatsdesk.json) | [`pkgforge-dev/WhatsDesk-AppImage`](https://github.com/pkgforge-dev/WhatsDesk-AppImage) |
 | **wipEout-Rewrite** | [`apps/wipeout-rewrite.json`](apps/wipeout-rewrite.json) | [`pkgforge-dev/wipEout-Rewrite-AppImage`](https://github.com/pkgforge-dev/wipEout-Rewrite-AppImage) |
 | **WordCraft** | [`apps/wordcraft.json`](apps/wordcraft.json) | [`pkgforge-dev/WordCraft-AppImage`](https://github.com/pkgforge-dev/WordCraft-AppImage) |
-| **Xash3D-FWGS** | [`apps/xash3d-fwgs.json`](apps/xash3d-fwgs.json) | [`pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced`](https://github.com/pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced) |
 | **xclock** | [`apps/xclock.json`](apps/xclock.json) | [`pkgforge-dev/xclock-AppImage`](https://github.com/pkgforge-dev/xclock-AppImage) |
 | **xed** | [`apps/xed.json`](apps/xed.json) | [`pkgforge-dev/Xed-AppImage`](https://github.com/pkgforge-dev/Xed-AppImage) |
 | **xenia-canary** | [`apps/xenia-canary.json`](apps/xenia-canary.json) | [`pkgforge-dev/xenia-canary-AppImage`](https://github.com/pkgforge-dev/xenia-canary-AppImage) |
@@ -292,3 +265,39 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **Luma** | `luma` | [`frida/luma`](https://github.com/frida/luma) |
 | **QDash** | `qdash` | [`https://git.crueter.xyz/QFRC/QDash`](https://git.crueter.xyz/QFRC/QDash) |
 | **ScarletNX** | `scarletnx` | [`scarletnx/ScarletNX`](https://github.com/scarletnx/ScarletNX) |
+
+## Blacklisted Applications (28)
+
+Manifests parked in [`blacklist/`](blacklist/) are excluded from the exported catalog and pending backlog.
+
+| Application | Manifest | Release Source |
+| :--- | :--- | :--- |
+| **2ship2harkinian** | [`blacklist/2ship2harkinian.json`](blacklist/2ship2harkinian.json) | [`pkgforge-dev/2ship2harkinian-AppImage-Enhanced`](https://github.com/pkgforge-dev/2ship2harkinian-AppImage-Enhanced) |
+| **Arx Libertatis** | [`blacklist/arx-libertatis.json`](blacklist/arx-libertatis.json) | [`pkgforge-dev/Arx-Libertatis-AppImage`](https://github.com/pkgforge-dev/Arx-Libertatis-AppImage) |
+| **Cannonball** | [`blacklist/cannonball.json`](blacklist/cannonball.json) | [`pkgforge-dev/Cannonball-AppImage`](https://github.com/pkgforge-dev/Cannonball-AppImage) |
+| **Crispy Doom** | [`blacklist/crispy-doom.json`](blacklist/crispy-doom.json) | [`pkgforge-dev/Crispy-Doom-AppImage`](https://github.com/pkgforge-dev/Crispy-Doom-AppImage) |
+| **D1X-Rebirth** | [`blacklist/d1x-rebirth.json`](blacklist/d1x-rebirth.json) | [`pkgforge-dev/D1X-Rebirth-AppImage`](https://github.com/pkgforge-dev/D1X-Rebirth-AppImage) |
+| **D2X-Rebirth** | [`blacklist/d2x-rebirth.json`](blacklist/d2x-rebirth.json) | [`pkgforge-dev/D2X-Rebirth-AppImage`](https://github.com/pkgforge-dev/D2X-Rebirth-AppImage) |
+| **DarkPlaces** | [`blacklist/darkplaces.json`](blacklist/darkplaces.json) | [`pkgforge-dev/DarkPlaces-AppImage`](https://github.com/pkgforge-dev/DarkPlaces-AppImage) |
+| **dethrace** | [`blacklist/dethrace.json`](blacklist/dethrace.json) | [`pkgforge-dev/dethrace-AppImage`](https://github.com/pkgforge-dev/dethrace-AppImage) |
+| **DOOM64EXUltra** | [`blacklist/doom64exultra.json`](blacklist/doom64exultra.json) | [`pkgforge-dev/DOOM64EXUltra-AppImage`](https://github.com/pkgforge-dev/DOOM64EXUltra-AppImage) |
+| **dRally** | [`blacklist/drally.json`](blacklist/drally.json) | [`pkgforge-dev/dRally-AppImage`](https://github.com/pkgforge-dev/dRally-AppImage) |
+| **FlatCAM** | [`blacklist/flatcam.json`](blacklist/flatcam.json) | [`pkgforge-dev/FlatCAM-AppImage`](https://github.com/pkgforge-dev/FlatCAM-AppImage) |
+| **Foobillard++** | [`blacklist/foobillard.json`](blacklist/foobillard.json) | [`pkgforge-dev/Foobillardpp-AppImage`](https://github.com/pkgforge-dev/Foobillardpp-AppImage) |
+| **Ghostship** | [`blacklist/ghostship.json`](blacklist/ghostship.json) | [`pkgforge-dev/Ghostship-AppImage-Enhanced`](https://github.com/pkgforge-dev/Ghostship-AppImage-Enhanced) |
+| **Lighthouse** | [`blacklist/lighthouse.json`](blacklist/lighthouse.json) | [`pkgforge-dev/Lighthouse-AppImage-Enhanced`](https://github.com/pkgforge-dev/Lighthouse-AppImage-Enhanced) |
+| **MaSzyna** | [`blacklist/maszyna.json`](blacklist/maszyna.json) | [`pkgforge-dev/MaSzyna-AppImage`](https://github.com/pkgforge-dev/MaSzyna-AppImage) |
+| **Mini-vMac** | [`blacklist/mini-vmac.json`](blacklist/mini-vmac.json) | [`pkgforge-dev/Mini-vMac-AppImage`](https://github.com/pkgforge-dev/Mini-vMac-AppImage) |
+| **Myth II** | [`blacklist/myth-ii.json`](blacklist/myth-ii.json) | [`pkgforge-dev/Myth-II-AppImage`](https://github.com/pkgforge-dev/Myth-II-AppImage) |
+| **OpenUnleashed** | [`blacklist/openunleashed.json`](blacklist/openunleashed.json) | [`pkgforge-dev/OpenUnleashed-AppImage`](https://github.com/pkgforge-dev/OpenUnleashed-AppImage) |
+| **OpenXRay** | [`blacklist/openxray.json`](blacklist/openxray.json) | [`pkgforge-dev/OpenXRay-AppImage`](https://github.com/pkgforge-dev/OpenXRay-AppImage) |
+| **Paperboat** | [`blacklist/paperboat.json`](blacklist/paperboat.json) | [`pkgforge-dev/Paperboat-AppImage-Enhanced`](https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced) |
+| **Perfect Dark** | [`blacklist/perfect-dark.json`](blacklist/perfect-dark.json) | [`pkgforge-dev/Perfect-Dark-AppImage`](https://github.com/pkgforge-dev/Perfect-Dark-AppImage) |
+| **POSTAL** | [`blacklist/postal.json`](blacklist/postal.json) | [`pkgforge-dev/POSTAL-AppImage`](https://github.com/pkgforge-dev/POSTAL-AppImage) |
+| **Shockolate** | [`blacklist/shockolate.json`](blacklist/shockolate.json) | [`pkgforge-dev/Shockolate-AppImage`](https://github.com/pkgforge-dev/Shockolate-AppImage) |
+| **soh** | [`blacklist/soh.json`](blacklist/soh.json) | [`pkgforge-dev/soh-AppImage-Enhanced`](https://github.com/pkgforge-dev/soh-AppImage-Enhanced) |
+| **SpaghettiKart** | [`blacklist/spaghettikart.json`](blacklist/spaghettikart.json) | [`pkgforge-dev/SpaghettiKart-AppImage-Enhanced`](https://github.com/pkgforge-dev/SpaghettiKart-AppImage-Enhanced) |
+| **Taradino** | [`blacklist/taradino.json`](blacklist/taradino.json) | [`pkgforge-dev/Taradino-AppImage`](https://github.com/pkgforge-dev/Taradino-AppImage) |
+| **Tibia** | [`blacklist/tibia.json`](blacklist/tibia.json) | [`pkgforge-dev/Tibia-AppImage`](https://github.com/pkgforge-dev/Tibia-AppImage) |
+| **Xash3D-FWGS** | [`blacklist/xash3d-fwgs.json`](blacklist/xash3d-fwgs.json) | [`pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced`](https://github.com/pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced) |
+

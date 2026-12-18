@@ -1,23 +1,18 @@
 {
-  "updatedAt": "2026-12-18T10:15:59.945Z",
+  "updatedAt": "2026-12-18T01:57:25.330Z",
   "totalAnylinuxApps": 535,
   "flathubCoveredCount": 264,
-  "targetCount": 271,
-  "completedCount": 262,
+  "blacklistedCount": 28,
+  "targetCount": 243,
+  "completedCount": 234,
   "pendingCount": 9,
-  "progressPercent": 97,
+  "progressPercent": 96,
   "completed": [
     {
       "name": "12to11",
       "url": "https://github.com/pkgforge-dev/12to11-AppImage",
       "repo": "pkgforge-dev/12to11-AppImage",
       "slug": "12to11"
-    },
-    {
-      "name": "2ship2harkinian",
-      "url": "https://github.com/pkgforge-dev/2ship2harkinian-AppImage-Enhanced",
-      "repo": "pkgforge-dev/2ship2harkinian-AppImage-Enhanced",
-      "slug": "2ship2harkinian"
     },
     {
       "name": "Abaddon",
@@ -60,12 +55,6 @@
       "url": "https://github.com/pkgforge-dev/Antigravity-IDE-AppImage",
       "repo": "pkgforge-dev/Antigravity-IDE-AppImage",
       "slug": "antigravity-ide"
-    },
-    {
-      "name": "Arx Libertatis",
-      "url": "https://github.com/pkgforge-dev/Arx-Libertatis-AppImage",
-      "repo": "pkgforge-dev/Arx-Libertatis-AppImage",
-      "slug": "arx-libertatis"
     },
     {
       "name": "Asphyxia CORE",
@@ -126,12 +115,6 @@
       "url": "https://github.com/pkgforge-dev/Candle-AppImage",
       "repo": "pkgforge-dev/Candle-AppImage",
       "slug": "candle"
-    },
-    {
-      "name": "Cannonball",
-      "url": "https://github.com/pkgforge-dev/Cannonball-AppImage",
-      "repo": "pkgforge-dev/Cannonball-AppImage",
-      "slug": "cannonball"
     },
     {
       "name": "Cartridges",
@@ -212,12 +195,6 @@
       "slug": "commander-genius"
     },
     {
-      "name": "Crispy Doom",
-      "url": "https://github.com/pkgforge-dev/Crispy-Doom-AppImage",
-      "repo": "pkgforge-dev/Crispy-Doom-AppImage",
-      "slug": "crispy-doom"
-    },
-    {
       "name": "Cromite",
       "url": "https://github.com/pkgforge-dev/Cromite-AppImage",
       "repo": "pkgforge-dev/Cromite-AppImage",
@@ -248,28 +225,10 @@
       "slug": "cursor-cli"
     },
     {
-      "name": "D1X-Rebirth",
-      "url": "https://github.com/pkgforge-dev/D1X-Rebirth-AppImage",
-      "repo": "pkgforge-dev/D1X-Rebirth-AppImage",
-      "slug": "d1x-rebirth"
-    },
-    {
-      "name": "D2X-Rebirth",
-      "url": "https://github.com/pkgforge-dev/D2X-Rebirth-AppImage",
-      "repo": "pkgforge-dev/D2X-Rebirth-AppImage",
-      "slug": "d2x-rebirth"
-    },
-    {
       "name": "Daggerfall-Unity",
       "url": "https://github.com/pkgforge-dev/Daggerfall-Unity-AppImage",
       "repo": "pkgforge-dev/Daggerfall-Unity-AppImage",
       "slug": "daggerfall-unity"
-    },
-    {
-      "name": "DarkPlaces",
-      "url": "https://github.com/pkgforge-dev/DarkPlaces-AppImage",
-      "repo": "pkgforge-dev/DarkPlaces-AppImage",
-      "slug": "darkplaces"
     },
     {
       "name": "DeaDBeeF",
@@ -306,12 +265,6 @@
       "url": "https://github.com/pkgforge-dev/DesignCraft-AppImage",
       "repo": "pkgforge-dev/DesignCraft-AppImage",
       "slug": "designcraft"
-    },
-    {
-      "name": "dethrace",
-      "url": "https://github.com/pkgforge-dev/dethrace-AppImage",
-      "repo": "pkgforge-dev/dethrace-AppImage",
-      "slug": "dethrace"
     },
     {
       "name": "Devin Desktop",
@@ -356,12 +309,6 @@
       "slug": "donkeykong64recomp"
     },
     {
-      "name": "DOOM64EXUltra",
-      "url": "https://github.com/pkgforge-dev/DOOM64EXUltra-AppImage",
-      "repo": "pkgforge-dev/DOOM64EXUltra-AppImage",
-      "slug": "doom64exultra"
-    },
-    {
       "name": "Dorion",
       "url": "https://github.com/pkgforge-dev/Dorion-AppImage-Enhanced",
       "repo": "pkgforge-dev/Dorion-AppImage-Enhanced",
@@ -372,12 +319,6 @@
       "url": "https://github.com/pkgforge-dev/DOSBox-Pure-Unleashed-AppImage",
       "repo": "pkgforge-dev/DOSBox-Pure-Unleashed-AppImage",
       "slug": "dosbox-pure-unleashed"
-    },
-    {
-      "name": "dRally",
-      "url": "https://github.com/pkgforge-dev/dRally-AppImage",
-      "repo": "pkgforge-dev/dRally-AppImage",
-      "slug": "drally"
     },
     {
       "name": "DREAMM",
@@ -470,22 +411,10 @@
       "slug": "flashrom"
     },
     {
-      "name": "FlatCAM",
-      "url": "https://github.com/pkgforge-dev/FlatCAM-AppImage",
-      "repo": "pkgforge-dev/FlatCAM-AppImage",
-      "slug": "flatcam"
-    },
-    {
       "name": "foobar2000",
       "url": "https://github.com/pkgforge-dev/foobar2000-AppImage",
       "repo": "pkgforge-dev/foobar2000-AppImage",
       "slug": "foobar2000"
-    },
-    {
-      "name": "Foobillard++",
-      "url": "https://github.com/pkgforge-dev/Foobillardpp-AppImage",
-      "repo": "pkgforge-dev/Foobillardpp-AppImage",
-      "slug": "foobillard"
     },
     {
       "name": "Galculator",
@@ -546,12 +475,6 @@
       "url": "https://github.com/pkgforge-dev/Ghostscript-AppImage",
       "repo": "pkgforge-dev/Ghostscript-AppImage",
       "slug": "ghostscript"
-    },
-    {
-      "name": "Ghostship",
-      "url": "https://github.com/pkgforge-dev/Ghostship-AppImage-Enhanced",
-      "repo": "pkgforge-dev/Ghostship-AppImage-Enhanced",
-      "slug": "ghostship"
     },
     {
       "name": "Ghostty",
@@ -728,12 +651,6 @@
       "slug": "lightcraft"
     },
     {
-      "name": "Lighthouse",
-      "url": "https://github.com/pkgforge-dev/Lighthouse-AppImage-Enhanced",
-      "repo": "pkgforge-dev/Lighthouse-AppImage-Enhanced",
-      "slug": "lighthouse"
-    },
-    {
       "name": "LinuxToys",
       "url": "https://github.com/pkgforge-dev/LinuxToys-AppImage",
       "repo": "pkgforge-dev/LinuxToys-AppImage",
@@ -750,12 +667,6 @@
       "url": "https://github.com/pkgforge-dev/MarioKart64Recomp-AppImage",
       "repo": "pkgforge-dev/MarioKart64Recomp-AppImage",
       "slug": "mariokart64recomp"
-    },
-    {
-      "name": "MaSzyna",
-      "url": "https://github.com/pkgforge-dev/MaSzyna-AppImage",
-      "repo": "pkgforge-dev/MaSzyna-AppImage",
-      "slug": "maszyna"
     },
     {
       "name": "MATE Calculator",
@@ -780,18 +691,6 @@
       "url": "https://github.com/pkgforge-dev/MESA-AppImage",
       "repo": "pkgforge-dev/MESA-AppImage",
       "slug": "mesa"
-    },
-    {
-      "name": "Mini-vMac",
-      "url": "https://github.com/pkgforge-dev/Mini-vMac-AppImage",
-      "repo": "pkgforge-dev/Mini-vMac-AppImage",
-      "slug": "mini-vmac"
-    },
-    {
-      "name": "Myth II",
-      "url": "https://github.com/pkgforge-dev/Myth-II-AppImage",
-      "repo": "pkgforge-dev/Myth-II-AppImage",
-      "slug": "myth-ii"
     },
     {
       "name": "NBlood",
@@ -950,28 +849,10 @@
       "slug": "opentyrian2000"
     },
     {
-      "name": "OpenUnleashed",
-      "url": "https://github.com/pkgforge-dev/OpenUnleashed-AppImage",
-      "repo": "pkgforge-dev/OpenUnleashed-AppImage",
-      "slug": "openunleashed"
-    },
-    {
-      "name": "OpenXRay",
-      "url": "https://github.com/pkgforge-dev/OpenXRay-AppImage",
-      "repo": "pkgforge-dev/OpenXRay-AppImage",
-      "slug": "openxray"
-    },
-    {
       "name": "Oxicord",
       "url": "https://github.com/pkgforge-dev/Oxicord-AppImage",
       "repo": "pkgforge-dev/Oxicord-AppImage",
       "slug": "oxicord"
-    },
-    {
-      "name": "Paperboat",
-      "url": "https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced",
-      "repo": "pkgforge-dev/Paperboat-AppImage-Enhanced",
-      "slug": "paperboat"
     },
     {
       "name": "Patchy",
@@ -1002,12 +883,6 @@
       "url": "https://github.com/pkgforge-dev/PdfCraft-AppImage",
       "repo": "pkgforge-dev/PdfCraft-AppImage",
       "slug": "pdfcraft"
-    },
-    {
-      "name": "Perfect Dark",
-      "url": "https://github.com/pkgforge-dev/Perfect-Dark-AppImage",
-      "repo": "pkgforge-dev/Perfect-Dark-AppImage",
-      "slug": "perfect-dark"
     },
     {
       "name": "Phantom-Satellite",
@@ -1056,12 +931,6 @@
       "url": "https://github.com/pkgforge-dev/polybar-AppImage",
       "repo": "pkgforge-dev/polybar-AppImage",
       "slug": "polybar"
-    },
-    {
-      "name": "POSTAL",
-      "url": "https://github.com/pkgforge-dev/POSTAL-AppImage",
-      "repo": "pkgforge-dev/POSTAL-AppImage",
-      "slug": "postal"
     },
     {
       "name": "Powermanga",
@@ -1232,12 +1101,6 @@
       "slug": "shiru"
     },
     {
-      "name": "Shockolate",
-      "url": "https://github.com/pkgforge-dev/Shockolate-AppImage",
-      "repo": "pkgforge-dev/Shockolate-AppImage",
-      "slug": "shockolate"
-    },
-    {
       "name": "Simitone",
       "url": "https://github.com/pkgforge-dev/Simitone-AppImage",
       "repo": "pkgforge-dev/Simitone-AppImage",
@@ -1254,12 +1117,6 @@
       "url": "https://github.com/pkgforge-dev/SnowboardKids2Recomp-AppImage",
       "repo": "pkgforge-dev/SnowboardKids2Recomp-AppImage",
       "slug": "snowboardkids2recomp"
-    },
-    {
-      "name": "soh",
-      "url": "https://github.com/pkgforge-dev/soh-AppImage-Enhanced",
-      "repo": "pkgforge-dev/soh-AppImage-Enhanced",
-      "slug": "soh"
     },
     {
       "name": "Sonic-Mania-Decompilation",
@@ -1284,12 +1141,6 @@
       "url": "https://github.com/pkgforge-dev/sound-space-plus-AppImage",
       "repo": "pkgforge-dev/sound-space-plus-AppImage",
       "slug": "sound-space-plus"
-    },
-    {
-      "name": "SpaghettiKart",
-      "url": "https://github.com/pkgforge-dev/SpaghettiKart-AppImage-Enhanced",
-      "repo": "pkgforge-dev/SpaghettiKart-AppImage-Enhanced",
-      "slug": "spaghettikart"
     },
     {
       "name": "st",
@@ -1340,22 +1191,10 @@
       "slug": "tachoparser"
     },
     {
-      "name": "Taradino",
-      "url": "https://github.com/pkgforge-dev/Taradino-AppImage",
-      "repo": "pkgforge-dev/Taradino-AppImage",
-      "slug": "taradino"
-    },
-    {
       "name": "Themix",
       "url": "https://github.com/pkgforge-dev/Themix-GUI-AppImage",
       "repo": "pkgforge-dev/Themix-GUI-AppImage",
       "slug": "themix"
-    },
-    {
-      "name": "Tibia",
-      "url": "https://github.com/pkgforge-dev/Tibia-AppImage",
-      "repo": "pkgforge-dev/Tibia-AppImage",
-      "slug": "tibia"
     },
     {
       "name": "Torzu",
@@ -1428,12 +1267,6 @@
       "url": "https://github.com/pkgforge-dev/WordCraft-AppImage",
       "repo": "pkgforge-dev/WordCraft-AppImage",
       "slug": "wordcraft"
-    },
-    {
-      "name": "Xash3D-FWGS",
-      "url": "https://github.com/pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
-      "repo": "pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
-      "slug": "xash3d-fwgs"
     },
     {
       "name": "xclock",
@@ -1634,6 +1467,176 @@
       "url": "https://github.com/scarletnx/ScarletNX",
       "repo": "scarletnx/ScarletNX",
       "slug": "scarletnx"
+    }
+  ],
+  "blacklisted": [
+    {
+      "name": "2ship2harkinian",
+      "url": "https://github.com/pkgforge-dev/2ship2harkinian-AppImage-Enhanced",
+      "repo": "pkgforge-dev/2ship2harkinian-AppImage-Enhanced",
+      "slug": "2ship2harkinian"
+    },
+    {
+      "name": "Arx Libertatis",
+      "url": "https://github.com/pkgforge-dev/Arx-Libertatis-AppImage",
+      "repo": "pkgforge-dev/Arx-Libertatis-AppImage",
+      "slug": "arx-libertatis"
+    },
+    {
+      "name": "Cannonball",
+      "url": "https://github.com/pkgforge-dev/Cannonball-AppImage",
+      "repo": "pkgforge-dev/Cannonball-AppImage",
+      "slug": "cannonball"
+    },
+    {
+      "name": "Crispy Doom",
+      "url": "https://github.com/pkgforge-dev/Crispy-Doom-AppImage",
+      "repo": "pkgforge-dev/Crispy-Doom-AppImage",
+      "slug": "crispy-doom"
+    },
+    {
+      "name": "D1X-Rebirth",
+      "url": "https://github.com/pkgforge-dev/D1X-Rebirth-AppImage",
+      "repo": "pkgforge-dev/D1X-Rebirth-AppImage",
+      "slug": "d1x-rebirth"
+    },
+    {
+      "name": "D2X-Rebirth",
+      "url": "https://github.com/pkgforge-dev/D2X-Rebirth-AppImage",
+      "repo": "pkgforge-dev/D2X-Rebirth-AppImage",
+      "slug": "d2x-rebirth"
+    },
+    {
+      "name": "DarkPlaces",
+      "url": "https://github.com/pkgforge-dev/DarkPlaces-AppImage",
+      "repo": "pkgforge-dev/DarkPlaces-AppImage",
+      "slug": "darkplaces"
+    },
+    {
+      "name": "dethrace",
+      "url": "https://github.com/pkgforge-dev/dethrace-AppImage",
+      "repo": "pkgforge-dev/dethrace-AppImage",
+      "slug": "dethrace"
+    },
+    {
+      "name": "DOOM64EXUltra",
+      "url": "https://github.com/pkgforge-dev/DOOM64EXUltra-AppImage",
+      "repo": "pkgforge-dev/DOOM64EXUltra-AppImage",
+      "slug": "doom64exultra"
+    },
+    {
+      "name": "dRally",
+      "url": "https://github.com/pkgforge-dev/dRally-AppImage",
+      "repo": "pkgforge-dev/dRally-AppImage",
+      "slug": "drally"
+    },
+    {
+      "name": "FlatCAM",
+      "url": "https://github.com/pkgforge-dev/FlatCAM-AppImage",
+      "repo": "pkgforge-dev/FlatCAM-AppImage",
+      "slug": "flatcam"
+    },
+    {
+      "name": "Foobillard++",
+      "url": "https://github.com/pkgforge-dev/Foobillardpp-AppImage",
+      "repo": "pkgforge-dev/Foobillardpp-AppImage",
+      "slug": "foobillard"
+    },
+    {
+      "name": "Ghostship",
+      "url": "https://github.com/pkgforge-dev/Ghostship-AppImage-Enhanced",
+      "repo": "pkgforge-dev/Ghostship-AppImage-Enhanced",
+      "slug": "ghostship"
+    },
+    {
+      "name": "Lighthouse",
+      "url": "https://github.com/pkgforge-dev/Lighthouse-AppImage-Enhanced",
+      "repo": "pkgforge-dev/Lighthouse-AppImage-Enhanced",
+      "slug": "lighthouse"
+    },
+    {
+      "name": "MaSzyna",
+      "url": "https://github.com/pkgforge-dev/MaSzyna-AppImage",
+      "repo": "pkgforge-dev/MaSzyna-AppImage",
+      "slug": "maszyna"
+    },
+    {
+      "name": "Mini-vMac",
+      "url": "https://github.com/pkgforge-dev/Mini-vMac-AppImage",
+      "repo": "pkgforge-dev/Mini-vMac-AppImage",
+      "slug": "mini-vmac"
+    },
+    {
+      "name": "Myth II",
+      "url": "https://github.com/pkgforge-dev/Myth-II-AppImage",
+      "repo": "pkgforge-dev/Myth-II-AppImage",
+      "slug": "myth-ii"
+    },
+    {
+      "name": "OpenUnleashed",
+      "url": "https://github.com/pkgforge-dev/OpenUnleashed-AppImage",
+      "repo": "pkgforge-dev/OpenUnleashed-AppImage",
+      "slug": "openunleashed"
+    },
+    {
+      "name": "OpenXRay",
+      "url": "https://github.com/pkgforge-dev/OpenXRay-AppImage",
+      "repo": "pkgforge-dev/OpenXRay-AppImage",
+      "slug": "openxray"
+    },
+    {
+      "name": "Paperboat",
+      "url": "https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced",
+      "repo": "pkgforge-dev/Paperboat-AppImage-Enhanced",
+      "slug": "paperboat"
+    },
+    {
+      "name": "Perfect Dark",
+      "url": "https://github.com/pkgforge-dev/Perfect-Dark-AppImage",
+      "repo": "pkgforge-dev/Perfect-Dark-AppImage",
+      "slug": "perfect-dark"
+    },
+    {
+      "name": "POSTAL",
+      "url": "https://github.com/pkgforge-dev/POSTAL-AppImage",
+      "repo": "pkgforge-dev/POSTAL-AppImage",
+      "slug": "postal"
+    },
+    {
+      "name": "Shockolate",
+      "url": "https://github.com/pkgforge-dev/Shockolate-AppImage",
+      "repo": "pkgforge-dev/Shockolate-AppImage",
+      "slug": "shockolate"
+    },
+    {
+      "name": "soh",
+      "url": "https://github.com/pkgforge-dev/soh-AppImage-Enhanced",
+      "repo": "pkgforge-dev/soh-AppImage-Enhanced",
+      "slug": "soh"
+    },
+    {
+      "name": "SpaghettiKart",
+      "url": "https://github.com/pkgforge-dev/SpaghettiKart-AppImage-Enhanced",
+      "repo": "pkgforge-dev/SpaghettiKart-AppImage-Enhanced",
+      "slug": "spaghettikart"
+    },
+    {
+      "name": "Taradino",
+      "url": "https://github.com/pkgforge-dev/Taradino-AppImage",
+      "repo": "pkgforge-dev/Taradino-AppImage",
+      "slug": "taradino"
+    },
+    {
+      "name": "Tibia",
+      "url": "https://github.com/pkgforge-dev/Tibia-AppImage",
+      "repo": "pkgforge-dev/Tibia-AppImage",
+      "slug": "tibia"
+    },
+    {
+      "name": "Xash3D-FWGS",
+      "url": "https://github.com/pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
+      "repo": "pkgforge-dev/Xash3D-FWGS-AppImage-Enhanced",
+      "slug": "xash3d-fwgs"
     }
   ],
   "flathubCovered": [
