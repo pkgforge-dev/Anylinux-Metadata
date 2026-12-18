@@ -116,13 +116,31 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "documents",
+        "access": "read-only"
+      },
+      {
+        "location": "downloads",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.gnome.evince.Daemon",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.evince.Window",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

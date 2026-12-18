@@ -106,8 +106,17 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.deepin.calculator",
+          "access": "own"
+        },
+        {
+          "name": "org.deepin.dde.Timedate1",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

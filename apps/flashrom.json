@@ -107,9 +107,15 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      }
+    ],
     "devices": [
-      "usb"
+      "usb",
+      "serial"
     ],
     "sessionBus": {
       "access": "none",

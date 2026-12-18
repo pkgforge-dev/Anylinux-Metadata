@@ -109,12 +109,22 @@
       "camera"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

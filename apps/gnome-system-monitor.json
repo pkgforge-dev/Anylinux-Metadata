@@ -108,8 +108,13 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.gnome.SystemMonitor",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

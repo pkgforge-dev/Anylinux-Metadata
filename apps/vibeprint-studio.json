@@ -109,7 +109,12 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "pictures",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],

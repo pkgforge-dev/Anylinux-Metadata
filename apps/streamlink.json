@@ -107,7 +107,16 @@
     "audio": "none",
     "processes": "full",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "videos",
+        "access": "read-write"
+      },
+      {
+        "location": "downloads",
+        "access": "read-write"
+      }
+    ],
     "devices": [],
     "sessionBus": {
       "access": "none",

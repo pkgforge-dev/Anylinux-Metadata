@@ -104,7 +104,7 @@
   },
   "sandbox": {
     "network": "none",
-    "display": "wayland-or-x11",
+    "display": "x11",
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
@@ -114,8 +114,13 @@
       "usb"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        }
+      ]
     },
     "systemBus": {
       "access": "none",

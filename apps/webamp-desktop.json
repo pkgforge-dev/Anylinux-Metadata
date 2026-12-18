@@ -104,7 +104,16 @@
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-only"
+      },
+      {
+        "location": "downloads",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],
@@ -113,8 +122,13 @@
       "rules": []
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

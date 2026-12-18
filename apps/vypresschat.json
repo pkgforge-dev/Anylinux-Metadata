@@ -96,7 +96,7 @@
   },
   "sandbox": {
     "network": "full",
-    "display": "wayland-or-x11",
+    "display": "x11",
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
@@ -109,8 +109,13 @@
       "rules": []
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

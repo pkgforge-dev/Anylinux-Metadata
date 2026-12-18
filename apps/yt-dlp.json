@@ -106,7 +106,7 @@
     "ipc": false,
     "filesystem": [
       {
-        "location": "downloads",
+        "location": "home",
         "access": "read-write"
       }
     ],

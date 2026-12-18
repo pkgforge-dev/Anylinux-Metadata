@@ -123,12 +123,26 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.github.neithern.g4music",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.github.neithern.g4music",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

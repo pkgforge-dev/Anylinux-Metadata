@@ -106,8 +106,17 @@
       "gpu"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.partitionmanager",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
       "access": "full",

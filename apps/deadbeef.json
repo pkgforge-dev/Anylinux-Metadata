@@ -114,15 +114,34 @@
       }
     ],
     "devices": [
-      "gpu"
+      "gpu",
+      "optical"
     ],
     "sessionBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "music.deadbeef.player",
+          "access": "own"
+        },
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.DeaDBeeF",
+          "access": "own"
+        }
+      ]
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.login1",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

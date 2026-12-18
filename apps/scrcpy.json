@@ -117,6 +117,8 @@
     "filesystem": [],
     "devices": [
       "gpu",
+      "input",
+      "camera",
       "usb"
     ],
     "sessionBus": {

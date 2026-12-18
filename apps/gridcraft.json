@@ -99,7 +99,7 @@
     "repository": "pkgforge-dev/GridCraft-AppImage"
   },
   "sandbox": {
-    "network": "none",
+    "network": "full",
     "display": "wayland-or-x11",
     "audio": "none",
     "processes": "isolated",
@@ -118,8 +118,13 @@
       "rules": []
     },
     "systemBus": {
-      "access": "none",
-      "rules": []
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.Avahi",
+          "access": "talk"
+        }
+      ]
     }
   }
 }

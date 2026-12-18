@@ -96,12 +96,21 @@
     "repository": "pkgforge-dev/SACDExtractGUI-AppImage"
   },
   "sandbox": {
-    "network": "none",
-    "display": "wayland-or-x11",
+    "network": "full",
+    "display": "x11",
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-write"
+      },
+      {
+        "location": "downloads",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],
