@@ -104,7 +104,16 @@
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-only"
+      },
+      {
+        "location": "downloads",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],

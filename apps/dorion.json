@@ -117,7 +117,12 @@
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "downloads",
+        "access": "read-write"
+      }
+    ],
     "devices": [
       "gpu",
       "camera"

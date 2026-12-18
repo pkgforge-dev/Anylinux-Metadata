@@ -99,12 +99,7 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [
-      {
-        "location": "home",
-        "access": "read-write"
-      }
-    ],
+    "filesystem": [],
     "devices": [],
     "sessionBus": {
       "access": "none",

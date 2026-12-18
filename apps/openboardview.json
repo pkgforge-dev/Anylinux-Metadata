@@ -116,7 +116,16 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "documents",
+        "access": "read-only"
+      },
+      {
+        "location": "downloads",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu"
     ],

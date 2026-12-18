@@ -106,7 +106,16 @@
     "audio": "none",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "downloads",
+        "access": "read-only"
+      },
+      {
+        "location": "/run/usbmuxd",
+        "access": "read-write"
+      }
+    ],
     "devices": [
       "gpu",
       "usb"

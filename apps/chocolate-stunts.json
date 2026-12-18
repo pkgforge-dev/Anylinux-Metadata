@@ -100,12 +100,7 @@
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [
-      {
-        "location": "home",
-        "access": "read-write"
-      }
-    ],
+    "filesystem": [],
     "devices": [
       "gpu",
       "input"

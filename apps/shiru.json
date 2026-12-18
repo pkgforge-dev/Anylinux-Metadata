@@ -115,8 +115,8 @@
     "ipc": false,
     "filesystem": [
       {
-        "location": "videos",
-        "access": "read-only"
+        "location": "downloads",
+        "access": "read-write"
       }
     ],
     "devices": [

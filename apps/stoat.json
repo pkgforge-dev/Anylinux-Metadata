@@ -112,7 +112,20 @@
     "audio": "full",
     "processes": "isolated",
     "ipc": false,
-    "filesystem": [],
+    "filesystem": [
+      {
+        "location": "downloads",
+        "access": "read-write"
+      },
+      {
+        "location": "pictures",
+        "access": "read-only"
+      },
+      {
+        "location": "videos",
+        "access": "read-only"
+      }
+    ],
     "devices": [
       "gpu",
       "camera"
