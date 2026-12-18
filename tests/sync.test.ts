@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   buildFlathubIndex,
   checkFlathubPresence,
+  classifyUpstreamApps,
   FLATHUB_ALIASES,
   type AppImageEntry,
 } from "../scripts/sync-upstream.ts";
@@ -143,5 +144,27 @@ describe("Flathub Detection Tests", () => {
         `Expected ${entry.name} to be non-Flathub`
       );
     }
+  });
+
+  test("Excludes blacklisted manifests from completed and pending lists", () => {
+    const sampleApps: AppImageEntry[] = [
+      { name: "LocalSend", url: "https://github.com/pkgforge-dev/localsend-AppImage", repo: "pkgforge-dev/localsend-AppImage", slug: "localsend" },
+      { name: "Alacritty", url: "https://github.com/pkgforge-dev/alacritty-AppImage", repo: "pkgforge-dev/alacritty-AppImage", slug: "alacritty" },
+      { name: "Postal", url: "https://github.com/pkgforge-dev/postal-AppImage", repo: "pkgforge-dev/postal-AppImage", slug: "postal" },
+      { name: "MissingApp", url: "https://github.com/pkgforge-dev/missing-AppImage", repo: "pkgforge-dev/missing-AppImage", slug: "missing-app" },
+    ];
+
+    const result = classifyUpstreamApps(
+      sampleApps,
+      index,
+      emptyKnown,
+      new Set(["alacritty"]),
+      new Set(["postal"])
+    );
+
+    assert.deepEqual(result.flathubCovered.map((a) => a.slug), ["localsend"]);
+    assert.deepEqual(result.blacklisted.map((a) => a.slug), ["postal"]);
+    assert.deepEqual(result.targetCompleted.map((a) => a.slug), ["alacritty"]);
+    assert.deepEqual(result.targetPending.map((a) => a.slug), ["missing-app"]);
   });
 });

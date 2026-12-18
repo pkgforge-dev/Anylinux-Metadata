@@ -51,7 +51,8 @@ flowchart LR
 ### Component Roles
 
 - **`apps/`**: The canonical dataset. Each file is named `<slug>.json` and contains Freedesktop AppStream 1.0 metadata, sandbox profiles, and release provenance.
-- **`icons/`**: Curated PNG icon assets corresponding 1:1 with applications in `apps/`.
+- **`blacklist/`**: Parked manifests (for example, apps awaiting real screenshots) excluded from `dist/` exports and pending backlog sync, while still validated against the schema and `icons/`.
+- **`icons/`**: Curated PNG icon assets referenced by `apps/` and `blacklist/` manifests.
 - **`schema/`**: Type definitions, Zod validation schemas, sandbox permission profiles, and the pre-compiled IDE JSON Schema (`app-manifest.json`).
 - **`scripts/`**: Automation tooling for synchronization, validation, ingestion, and downstream export.
 - **`web/`**: Zero-dependency browser-based catalog explorer, pending backlog viewer, and manifest validator.

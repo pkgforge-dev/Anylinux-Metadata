@@ -11,11 +11,11 @@ Operational rules and schema invariants for AI agents working in `Anylinux-Metad
 ## 2. Scope
 
 - Track applications from `pkgforge-dev/Anylinux-AppImages` that are **not** on Flathub.
-- `scripts/sync-upstream.ts` diffs AnyLinux AppImages against `https://flathub.org/api/v2/appstream` and writes `status.json` and `STATUS.md`.
+- `scripts/sync-upstream.ts` diffs AnyLinux AppImages against `https://flathub.org/api/v2/appstream`, excludes manifests parked in `blacklist/`, and writes `status.json` and `STATUS.md`.
 
 ## 3. Manifest & Asset Invariants
 
-Every `apps/<slug>.json` must pass [`schema/schema.ts`](schema/schema.ts) and [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts):
+Every `apps/<slug>.json` (and `blacklist/<slug>.json`) must pass [`schema/schema.ts`](schema/schema.ts) and [`schema/sandbox-v1.ts`](schema/sandbox-v1.ts):
 
 - **Manifest File**: Regular file at `apps/<slug>.json`, `<= 64 KiB`, with 1:1 strict AppHub schema parity (`$schema` and any other extra root keys must not be included). See upstream AppHub docs ([Catalog](https://github.com/xlc-dev/apphub/blob/main/docs/catalog.md), [Sandbox v1](https://github.com/xlc-dev/apphub/blob/main/docs/sandbox.md)).
 - **Slug & File**: `apps/<slug>.json` matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`.

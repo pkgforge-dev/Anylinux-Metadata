@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +70,7 @@ const localAnylinuxPath = process.env.ANYLINUX_DIR
 const remoteAnylinuxUrl = "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/README.md";
 const cacheDir = resolve(currentDir, "../.cache");
 const appsDir = resolve(currentDir, "../apps");
+const blacklistDir = resolve(currentDir, "../blacklist");
 const statusMdPath = resolve(currentDir, "../STATUS.md");
 const statusJsonPath = resolve(currentDir, "../status.json");
 
@@ -231,6 +232,48 @@ export function checkFlathubPresence(
   return false;
 }
 
+export interface ClassifiedUpstreamApps {
+  flathubCovered: AppImageEntry[];
+  blacklisted: AppImageEntry[];
+  targetCompleted: AppImageEntry[];
+  targetPending: AppImageEntry[];
+}
+
+/** Read application slugs from a directory of JSON manifests. */
+async function readManifestSlugs(dir: string): Promise<Set<string>> {
+  if (!existsSync(dir)) return new Set();
+  const files = await readdir(dir);
+  return new Set(files.filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")));
+}
+
+/** Partition upstream AnyLinux apps across Flathub coverage, blacklist, active catalog, and backlog. */
+export function classifyUpstreamApps(
+  apps: AppImageEntry[],
+  index: FlathubIndex,
+  knownFlathub: Set<string>,
+  existingSlugs: Set<string>,
+  blacklistedSlugs: Set<string> = new Set()
+): ClassifiedUpstreamApps {
+  const flathubCovered: AppImageEntry[] = [];
+  const blacklisted: AppImageEntry[] = [];
+  const targetCompleted: AppImageEntry[] = [];
+  const targetPending: AppImageEntry[] = [];
+
+  for (const app of apps) {
+    if (checkFlathubPresence(app, index, knownFlathub)) {
+      flathubCovered.push(app);
+    } else if (blacklistedSlugs.has(app.slug)) {
+      blacklisted.push(app);
+    } else if (existingSlugs.has(app.slug)) {
+      targetCompleted.push(app);
+    } else {
+      targetPending.push(app);
+    }
+  }
+
+  return { flathubCovered, blacklisted, targetCompleted, targetPending };
+}
+
 async function main() {
   console.log("Synchronizing AnyLinux-Metadata with upstream and Flathub...\n");
 
@@ -259,29 +302,18 @@ async function main() {
     } catch {}
   }
 
-  // Check existing apps in Anylinux-Metadata
-  const existingSlugs = new Set<string>();
-  const existingFiles = existsSync(appsDir)
-    ? (await import("node:fs/promises")).readdir(appsDir).then((f) => f.filter((x) => x.endsWith(".json")))
-    : Promise.resolve([]);
-  for (const f of await existingFiles) {
-    existingSlugs.add(f.replace(".json", ""));
-  }
+  const [existingSlugs, blacklistedSlugs] = await Promise.all([
+    readManifestSlugs(appsDir),
+    readManifestSlugs(blacklistDir),
+  ]);
 
-  const flathubCovered: AppImageEntry[] = [];
-  const targetCompleted: AppImageEntry[] = [];
-  const targetPending: AppImageEntry[] = [];
-
-  for (const app of apps) {
-    const onFlathub = checkFlathubPresence(app, index, knownFlathub);
-    if (onFlathub) {
-      flathubCovered.push(app);
-    } else if (existingSlugs.has(app.slug)) {
-      targetCompleted.push(app);
-    } else {
-      targetPending.push(app);
-    }
-  }
+  const { flathubCovered, blacklisted, targetCompleted, targetPending } = classifyUpstreamApps(
+    apps,
+    index,
+    knownFlathub,
+    existingSlugs,
+    blacklistedSlugs
+  );
 
   const targetTotal = targetCompleted.length + targetPending.length;
   const progressPercent = targetTotal > 0 ? Math.round((targetCompleted.length / targetTotal) * 100) : 0;
@@ -289,6 +321,7 @@ async function main() {
   console.log(`\nStatus Summary:`);
   console.log(`  Total AnyLinux AppImages: ${apps.length}`);
   console.log(`  Flathub Covered: ${flathubCovered.length}`);
+  console.log(`  Blacklisted (Excluded): ${blacklisted.length}`);
   console.log(`  Target Non-Flathub Apps: ${targetTotal}`);
   console.log(`  Completed in AnyLinux-Metadata: ${targetCompleted.length} (${progressPercent}%)`);
   console.log(`  Pending Backlog: ${targetPending.length}\n`);
@@ -298,12 +331,14 @@ async function main() {
     updatedAt: new Date().toISOString(),
     totalAnylinuxApps: apps.length,
     flathubCoveredCount: flathubCovered.length,
+    blacklistedCount: blacklisted.length,
     targetCount: targetTotal,
     completedCount: targetCompleted.length,
     pendingCount: targetPending.length,
     progressPercent,
     completed: targetCompleted,
     pending: targetPending,
+    blacklisted,
     flathubCovered: flathubCovered.map((a) => a.name),
   };
   await writeFile(statusJsonPath, JSON.stringify(statusData, null, 2) + "\n");
@@ -315,6 +350,7 @@ async function main() {
   md += `| :--- | :--- | :--- |\n`;
   md += `| **Total AnyLinux AppImages** | \`${apps.length}\` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |\n`;
   md += `| **Flathub Covered** | \`${flathubCovered.length}\` | Handled directly by Flathub AppStream |\n`;
+  md += `| **Blacklisted Manifests** | \`${blacklisted.length}\` | Excluded from catalog in \`blacklist/\` |\n`;
   md += `| **Target Database Apps** | \`${targetTotal}\` | Exclusive non-Flathub apps requiring metadata |\n`;
   md += `| **Completed Manifests** | \`${targetCompleted.length}\` (\`${progressPercent}%\`) | Fully validated and ready |\n`;
   md += `| **Pending Backlog** | \`${targetPending.length}\` | Pending manifest creation or verification |\n\n`;
@@ -340,6 +376,18 @@ async function main() {
   }
   if (targetPending.length > 100) {
     md += `\n*... and ${targetPending.length - 100} more applications.*\n`;
+  }
+  md += `\n`;
+
+  if (blacklisted.length > 0) {
+    md += `## Blacklisted Applications (${blacklisted.length})\n\n`;
+    md += `Manifests parked in [\`blacklist/\`](blacklist/) are excluded from the exported catalog and pending backlog.\n\n`;
+    md += `| Application | Manifest | Release Source |\n`;
+    md += `| :--- | :--- | :--- |\n`;
+    for (const a of blacklisted) {
+      md += `| **${a.name}** | [\`blacklist/${a.slug}.json\`](blacklist/${a.slug}.json) | [\`${a.repo}\`](${a.url}) |\n`;
+    }
+    md += `\n`;
   }
 
   await writeFile(statusMdPath, md);

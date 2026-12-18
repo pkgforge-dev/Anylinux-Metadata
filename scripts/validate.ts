@@ -7,6 +7,7 @@ import { appManifestSchema, applicationSlugSchema } from "../schema/schema.ts";
 const currentDir = import.meta.dirname ?? dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(currentDir, "..");
 const appsDir = resolve(repoRoot, "apps");
+const blacklistDir = resolve(repoRoot, "blacklist");
 const iconsDir = resolve(repoRoot, "icons");
 const screenshotsDir = resolve(repoRoot, "screenshots");
 
@@ -135,33 +136,39 @@ export function hasUnsupportedImageExtension(urlString: string): boolean {
   }
 }
 
-async function validateAll() {
-  if (!existsSync(appsDir)) {
-    console.log("No apps/ directory found. Run the importer to populate apps.");
-    return;
+interface ManifestDirSpec {
+  label: string;
+  dir: string;
+}
+
+/** Validate every manifest in one directory and track cross-directory slug and AppStream ID collisions. */
+async function validateManifestDir(
+  spec: ManifestDirSpec,
+  seenSlugs: Set<string>,
+  seenAppIds: Map<string, string>,
+): Promise<{ fileCount: number; errorCount: number }> {
+  if (!existsSync(spec.dir)) {
+    return { fileCount: 0, errorCount: 0 };
   }
 
-  const files = (await readdir(appsDir)).filter((f) => f.endsWith(".json")).sort();
-  console.log(`\nValidating ${files.length} application manifest(s) in apps/...\n`);
-
+  const files = (await readdir(spec.dir)).filter((f) => f.endsWith(".json")).sort();
   let errorCount = 0;
-  const seenSlugs = new Set<string>();
-  const seenAppIds = new Map<string, string>();
 
   for (const file of files) {
     const slug = basename(file, ".json");
-    const filePath = resolve(appsDir, file);
+    const displayPath = `${spec.label}/${file}`;
+    const filePath = resolve(spec.dir, file);
 
-    // 1. Slug format validation
+    // 1. Slug format validation and cross-directory uniqueness
     const slugCheck = applicationSlugSchema.safeParse(slug);
     if (!slugCheck.success) {
-      console.error(`FAIL [${file}]: Invalid filename slug "${slug}". Must be lowercase alphanumeric with hyphens.`);
+      console.error(`FAIL [${displayPath}]: Invalid filename slug "${slug}". Must be lowercase alphanumeric with hyphens.`);
       errorCount++;
       continue;
     }
 
     if (seenSlugs.has(slug)) {
-      console.error(`FAIL [${file}]: Duplicate slug "${slug}".`);
+      console.error(`FAIL [${displayPath}]: Duplicate slug "${slug}" already exists in another manifest directory.`);
       errorCount++;
     }
     seenSlugs.add(slug);
@@ -172,19 +179,19 @@ async function validateAll() {
     try {
       const stats = await lstat(filePath);
       if (!stats.isFile()) {
-        console.error(`FAIL [${file}]: Manifest must be a regular file.`);
+        console.error(`FAIL [${displayPath}]: Manifest must be a regular file.`);
         errorCount++;
         continue;
       }
       if (stats.size > MAX_MANIFEST_BYTES) {
-        console.error(`FAIL [${file}]: Manifest exceeds 64 KiB limit (${stats.size} bytes).`);
+        console.error(`FAIL [${displayPath}]: Manifest exceeds 64 KiB limit (${stats.size} bytes).`);
         errorCount++;
         continue;
       }
       content = await readFile(filePath, "utf8");
       json = JSON.parse(content);
     } catch (err: any) {
-      console.error(`FAIL [${file}]: Invalid JSON syntax - ${err.message}`);
+      console.error(`FAIL [${displayPath}]: Invalid JSON syntax: ${err.message}`);
       errorCount++;
       continue;
     }
@@ -192,7 +199,7 @@ async function validateAll() {
     // 3. Zod schema validation
     const result = appManifestSchema.safeParse(json);
     if (!result.success) {
-      console.error(`FAIL [${file}]: Schema validation failed:`);
+      console.error(`FAIL [${displayPath}]: Schema validation failed:`);
       for (const issue of result.error.issues) {
         const path = issue.path.join(".");
         console.error(`  - ${path || "root"}: ${issue.message}`);
@@ -204,18 +211,18 @@ async function validateAll() {
     const manifest = result.data;
     const appId = manifest.appstream.metadata.id;
 
-    // 4. Global AppStream ID uniqueness
+    // 4. Global AppStream ID uniqueness across apps/ and blacklist/
     if (seenAppIds.has(appId)) {
-      console.error(`FAIL [${file}]: Duplicate AppStream ID "${appId}" (already used in ${seenAppIds.get(appId)}).`);
+      console.error(`FAIL [${displayPath}]: Duplicate AppStream ID "${appId}" (already used in ${seenAppIds.get(appId)}).`);
       errorCount++;
     } else {
-      seenAppIds.set(appId, file);
+      seenAppIds.set(appId, displayPath);
     }
 
     // 5. Icon format and dimension checks aligned with apphub media rules
     const iconUrl = manifest.appstream.media.icon;
     if (hasUnsupportedImageExtension(iconUrl)) {
-      console.error(`FAIL [${file}]: Unsupported icon image format in URL "${iconUrl}" (must be raster PNG/JPEG/WebP/AVIF).`);
+      console.error(`FAIL [${displayPath}]: Unsupported icon image format in URL "${iconUrl}" (must be raster PNG/JPEG/WebP/AVIF).`);
       errorCount++;
     }
 
@@ -223,7 +230,7 @@ async function validateAll() {
       const iconFilename = iconUrl.split("/").pop();
       const iconPath = iconFilename ? resolve(iconsDir, iconFilename) : null;
       if (!iconFilename || !iconPath || !existsSync(iconPath)) {
-        console.error(`FAIL [${file}]: Referenced icon "${iconFilename}" not found in icons/ directory.`);
+        console.error(`FAIL [${displayPath}]: Referenced icon "${iconFilename}" not found in icons/ directory.`);
         errorCount++;
       } else {
         try {
@@ -239,7 +246,7 @@ async function validateAll() {
             throw new Error(`icon must be square and between ${MIN_ICON_SIZE} and ${MAX_ICON_SIZE} pixels (got ${width}x${height})`);
           }
         } catch (err: any) {
-          console.error(`FAIL [${file}]: Invalid icon "${iconFilename}" - ${err.message}`);
+          console.error(`FAIL [${displayPath}]: Invalid icon "${iconFilename}": ${err.message}`);
           errorCount++;
         }
       }
@@ -248,7 +255,7 @@ async function validateAll() {
     // 6. Screenshot format check for explicitly unsupported extensions and local repo assets
     for (const screenshot of manifest.appstream.media.screenshots) {
       if (hasUnsupportedImageExtension(screenshot.source)) {
-        console.error(`FAIL [${file}]: Unsupported screenshot format in "${screenshot.source}" (SVG/GIF are rejected by apphub).`);
+        console.error(`FAIL [${displayPath}]: Unsupported screenshot format in "${screenshot.source}" (SVG/GIF are rejected by apphub).`);
         errorCount++;
         continue;
       }
@@ -259,7 +266,7 @@ async function validateAll() {
         const relShot = screenshot.source.slice(idx + rawPrefix.length);
         const shotPath = resolve(screenshotsDir, relShot);
         if (!shotPath.startsWith(screenshotsDir + "/") || !existsSync(shotPath)) {
-          console.error(`FAIL [${file}]: Referenced screenshot "${relShot}" not found in screenshots/ directory.`);
+          console.error(`FAIL [${displayPath}]: Referenced screenshot "${relShot}" not found in screenshots/ directory.`);
           errorCount++;
           continue;
         }
@@ -282,18 +289,47 @@ async function validateAll() {
             inspectWebp(data);
           }
         } catch (err: any) {
-          console.error(`FAIL [${file}]: Invalid screenshot "${relShot}" - ${err.message}`);
+          console.error(`FAIL [${displayPath}]: Invalid screenshot "${relShot}": ${err.message}`);
           errorCount++;
         }
       }
     }
   }
 
-  if (errorCount > 0) {
-    console.error(`\nValidation failed with ${errorCount} error(s).\n`);
+  return { fileCount: files.length, errorCount };
+}
+
+async function validateAll() {
+  if (!existsSync(appsDir) && !existsSync(blacklistDir)) {
+    console.log("No apps/ or blacklist/ directory found. Run the importer to populate apps.");
+    return;
+  }
+
+  const seenSlugs = new Set<string>();
+  const seenAppIds = new Map<string, string>();
+  const specs: ManifestDirSpec[] = [
+    { label: "apps", dir: appsDir },
+    { label: "blacklist", dir: blacklistDir },
+  ];
+
+  let totalFiles = 0;
+  let totalErrors = 0;
+  const counts: string[] = [];
+
+  for (const spec of specs) {
+    const { fileCount, errorCount } = await validateManifestDir(spec, seenSlugs, seenAppIds);
+    totalFiles += fileCount;
+    totalErrors += errorCount;
+    counts.push(`${spec.label}/ (${fileCount})`);
+  }
+
+  console.log(`\nValidating ${totalFiles} application manifest(s) across ${counts.join(" and ")}...\n`);
+
+  if (totalErrors > 0) {
+    console.error(`\nValidation failed with ${totalErrors} error(s).\n`);
     process.exit(1);
   } else {
-    console.log(`All ${files.length} application manifests passed validation.\n`);
+    console.log(`All ${totalFiles} application manifests passed validation.\n`);
   }
 }
 

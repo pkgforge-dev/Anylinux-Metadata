@@ -21,6 +21,7 @@ Links: [Web Portal](https://pkgforge-dev.github.io/Anylinux-Metadata/) | [Status
 | Path | Purpose |
 | :--- | :--- |
 | `apps/` | Application manifests (`apps/<slug>.json`) |
+| `blacklist/` | Manifests excluded from catalog (for example, awaiting real screenshots) |
 | `icons/` | Square non-animated PNG icons (`128x128` to `1024x1024`) |
 | `schema/` | Zod schemas, sandbox v1 spec, and generated `app-manifest.json` |
 | `scripts/` | Validation, sync, import, enrichment, and export scripts |
