@@ -1,4 +1,4 @@
-name: "PR Validation & Visual Preview"
+name: "PR Validation"
 
 on:
   pull_request:
@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   validate:
@@ -35,41 +34,3 @@ jobs:
 
       - name: Compile Downstream Distribution Catalog
         run: bun run export
-
-      - name: Generate PR Visual Preview Card
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const path = require('path');
-            
-            // Find changed app files
-            const appsDir = path.resolve('apps');
-            const files = fs.readdirSync(appsDir).filter(f => f.endsWith('.json'));
-            
-            let comment = `### AnyLinux Metadata Verification Report\n\n`;
-            comment += `**Status:** All schema validations and unit tests passed.\n\n`;
-
-            for (const file of files.slice(0, 3)) {
-              try {
-                const data = JSON.parse(fs.readFileSync(path.join(appsDir, file), 'utf8'));
-                const meta = data.appstream.metadata;
-                const media = data.appstream.media;
-                
-                comment += `#### Application Card: **${meta.name}** (\`${file}\`)\n\n`;
-                comment += `| Icon | Details |\n`;
-                comment += `| :---: | :--- |\n`;
-                comment += `| <img src="${media.icon}" width="64" height="64" /> | **ID:** \`${meta.id}\`<br/>**Summary:** ${meta.summary}<br/>**License:** \`${meta.projectLicense}\` \| **Categories:** \`${meta.categories.join(', ')}\`<br/>**Developer:** [${meta.developer.name}](${meta.developer.url || meta.homepage}) |\n\n`;
-                
-                if (media.screenshots && media.screenshots.length > 0) {
-                  comment += `<details><summary><b>View Screenshot (${media.screenshots[0].caption})</b></summary>\n\n<img src="${media.screenshots[0].source}" width="400" />\n\n</details>\n\n`;
-                }
-              } catch (e) {}
-            }
-
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: comment
-            });
