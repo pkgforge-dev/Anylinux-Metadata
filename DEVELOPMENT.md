@@ -248,7 +248,7 @@ Then navigate to `http://localhost:3000` in your web browser.
 
 The project utilizes automated GitHub Actions workflows:
 
-1. **`validate-pr.yml`**: Triggers on pull requests to `main`. Executes unit tests, validates all manifests against the schema, confirms icon asset presence, and posts an automated summary card.
+1. **`validate-pr.yml`**: Triggers on pull requests to `main`. Executes unit tests, validates all manifests against the schema, confirms icon asset presence, and compiles the downstream catalog.
 2. **`sync-upstream.yml`**: Daily scheduled cron job. Runs `scripts/sync-upstream.ts` to diff against `pkgforge-dev/Anylinux-AppImages` and Flathub. Opens an automated update PR when backlog changes occur.
 3. **`issue-to-pr.yml`**: Triggers when a contributor submits the GitHub Issue Form (`add-app.yml`). Automatically converts the form inputs into a verified manifest and creates a pull request.
 4. **`deploy-pages.yml`**: Triggers on pushes to `main`. Builds catalog artifacts and deploys the static web portal and compiled catalog to GitHub Pages.
