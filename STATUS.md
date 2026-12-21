@@ -1,15 +1,15 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-20*
+*Last synchronized: 2026-12-21*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `535` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `536` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `264` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
-| **Target Database Apps** | `243` | Exclusive non-Flathub apps requiring metadata |
+| **Target Database Apps** | `244` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `234` (`96%`) | Fully validated and ready |
-| **Pending Backlog** | `9` | Pending manifest creation or verification |
+| **Pending Backlog** | `10` | Pending manifest creation or verification |
 
 ## Completed Applications (234)
 
@@ -250,13 +250,14 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (9)
+## Pending Backlog (10)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
 | Application | Slug | Release Source |
 | :--- | :--- | :--- |
 | **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
+| **Geardox** | `geardox` | [`pkgforge-dev/Geardox-AppImage`](https://github.com/pkgforge-dev/Geardox-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
 | **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
