@@ -1,15 +1,15 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-21*
+*Last synchronized: 2026-12-22*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `536` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `539` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `264` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
-| **Target Database Apps** | `244` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `234` (`96%`) | Fully validated and ready |
-| **Pending Backlog** | `10` | Pending manifest creation or verification |
+| **Target Database Apps** | `247` | Exclusive non-Flathub apps requiring metadata |
+| **Completed Manifests** | `234` (`95%`) | Fully validated and ready |
+| **Pending Backlog** | `13` | Pending manifest creation or verification |
 
 ## Completed Applications (234)
 
@@ -250,7 +250,7 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (10)
+## Pending Backlog (13)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -259,13 +259,16 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
 | **Geardox** | `geardox` | [`pkgforge-dev/Geardox-AppImage`](https://github.com/pkgforge-dev/Geardox-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
+| **RSCode** | `rscode` | [`pkgforge-dev/rscode-appimage`](https://github.com/pkgforge-dev/rscode-appimage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
 | **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
 | **Citron Neo** | `citron-neo` | [`citron-neo`](https://github.com/citron-neo) |
+| **Kiwi Weather** | `kiwi-weather` | [`kem-a/kiwi-weather`](https://github.com/kem-a/kiwi-weather) |
 | **LibreSplit** | `libresplit` | [`LibreSplit/LibreSplit`](https://github.com/LibreSplit/LibreSplit) |
 | **Luma** | `luma` | [`frida/luma`](https://github.com/frida/luma) |
 | **QDash** | `qdash` | [`https://git.crueter.xyz/QFRC/QDash`](https://git.crueter.xyz/QFRC/QDash) |
 | **ScarletNX** | `scarletnx` | [`scarletnx/ScarletNX`](https://github.com/scarletnx/ScarletNX) |
+| **Switchcraft** | `switchcraft` | [`kem-a/switchcraft`](https://github.com/kem-a/switchcraft) |
 
 ## Blacklisted Applications (28)
 

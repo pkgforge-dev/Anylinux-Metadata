@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T11:28:12.620Z",
-  "totalAnylinuxApps": 536,
+  "updatedAt": "2026-12-22T10:57:49.878Z",
+  "totalAnylinuxApps": 539,
   "flathubCoveredCount": 264,
   "blacklistedCount": 28,
-  "targetCount": 244,
+  "targetCount": 247,
   "completedCount": 234,
-  "pendingCount": 10,
-  "progressPercent": 96,
+  "pendingCount": 13,
+  "progressPercent": 95,
   "completed": [
     {
       "name": "12to11",
@@ -1433,6 +1433,12 @@
       "slug": "osmin"
     },
     {
+      "name": "RSCode",
+      "url": "https://github.com/pkgforge-dev/rscode-appimage",
+      "repo": "pkgforge-dev/rscode-appimage",
+      "slug": "rscode"
+    },
+    {
       "name": "TagStudio",
       "url": "https://github.com/pkgforge-dev/TagStudio-AppImage",
       "repo": "pkgforge-dev/TagStudio-AppImage",
@@ -1449,6 +1455,12 @@
       "url": "https://github.com/citron-neo",
       "repo": "citron-neo",
       "slug": "citron-neo"
+    },
+    {
+      "name": "Kiwi Weather",
+      "url": "https://github.com/kem-a/kiwi-weather",
+      "repo": "kem-a/kiwi-weather",
+      "slug": "kiwi-weather"
     },
     {
       "name": "LibreSplit",
@@ -1473,6 +1485,12 @@
       "url": "https://github.com/scarletnx/ScarletNX",
       "repo": "scarletnx/ScarletNX",
       "slug": "scarletnx"
+    },
+    {
+      "name": "Switchcraft",
+      "url": "https://github.com/kem-a/switchcraft",
+      "repo": "kem-a/switchcraft",
+      "slug": "switchcraft"
     }
   ],
   "blacklisted": [
