@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T10:57:49.878Z",
-  "totalAnylinuxApps": 539,
-  "flathubCoveredCount": 264,
+  "updatedAt": "2026-12-23T11:07:21.601Z",
+  "totalAnylinuxApps": 540,
+  "flathubCoveredCount": 265,
   "blacklistedCount": 28,
   "targetCount": 247,
   "completedCount": 234,
@@ -1905,6 +1905,7 @@
     "Warpinator",
     "Webcamoid",
     "WebCord",
+    "WeChat",
     "WhatSie",
     "wine",
     "WiVRn",
