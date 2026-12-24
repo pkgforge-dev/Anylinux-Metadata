@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-24T02:54:11.054Z",
-  "totalAnylinuxApps": 540,
+  "updatedAt": "2026-12-24T11:08:27.963Z",
+  "totalAnylinuxApps": 541,
   "flathubCoveredCount": 265,
   "blacklistedCount": 28,
-  "targetCount": 247,
+  "targetCount": 248,
   "completedCount": 233,
-  "pendingCount": 14,
+  "pendingCount": 15,
   "progressPercent": 94,
   "completed": [
     {
@@ -1431,6 +1431,12 @@
       "url": "https://github.com/pkgforge-dev/osmin-AppImage",
       "repo": "pkgforge-dev/osmin-AppImage",
       "slug": "osmin"
+    },
+    {
+      "name": "QQ",
+      "url": "https://github.com/pkgforge-dev/QQ-AppImage-Enhanced",
+      "repo": "pkgforge-dev/QQ-AppImage-Enhanced",
+      "slug": "qq"
     },
     {
       "name": "RSCode",
