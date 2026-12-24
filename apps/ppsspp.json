@@ -1,0 +1,64 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.ppsspp.PPSSPP"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/hrydgard/ppsspp/releases"
+    }
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "hrydgard/ppsspp"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-only"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.ScreenSaver",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.org.ppsspp.PPSSPP",
+          "access": "own"
+        },
+        {
+          "name": "org.ppsspp.PPSSPP",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

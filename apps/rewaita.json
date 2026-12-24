@@ -1,0 +1,50 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "io.github.swordpuffin.rewaita"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Rewaita-AppImage"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "wayland-or-x11",
+    "audio": "none",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "ca.desrt.dconf",
+          "access": "talk"
+        },
+        {
+          "name": "io.github.swordpuffin.rewaita",
+          "access": "own"
+        },
+        {
+          "name": "org.Cinnamon",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.Shell.Extensions",
+          "access": "talk"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

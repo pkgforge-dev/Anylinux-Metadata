@@ -1,0 +1,42 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.artsoft.rocksndiamonds"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/RocksnDiamonds-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.artsoft.rocksndiamonds",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.org.artsoft.rocksndiamonds",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

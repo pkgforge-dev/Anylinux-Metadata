@@ -1,0 +1,64 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.gnome.Shotwell"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Shotwell-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "none",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "downloads",
+        "access": "read-write"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-write"
+      },
+      {
+        "location": "pictures",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.FileManager1",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.secrets",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.Shotwell",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

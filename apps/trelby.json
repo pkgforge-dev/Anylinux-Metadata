@@ -1,0 +1,49 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.trelby.Trelby"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Trelby-AppImage"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "x11",
+    "audio": "none",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-write"
+      }
+    ],
+    "devices": [],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.freedesktop.FileManager1",
+          "access": "talk"
+        },
+        {
+          "name": "org.trelby.Trelby",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

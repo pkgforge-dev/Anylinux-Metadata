@@ -1,0 +1,42 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.debian.TuxPuck"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Tuxpuck-AppImage"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.debian.TuxPuck",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.org.debian.TuxPuck",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

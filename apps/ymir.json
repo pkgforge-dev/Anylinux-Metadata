@@ -1,0 +1,52 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "io.github.strikerx3.ymir"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Ymir-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "removable-media",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "io.github.strikerx3.ymir",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.io.github.strikerx3.ymir",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

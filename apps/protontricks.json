@@ -1,0 +1,72 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "com.github.Matoking.protontricks"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Protontricks-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-write"
+      },
+      {
+        "location": "pictures",
+        "access": "read-write"
+      },
+      {
+        "location": "downloads",
+        "access": "read-write"
+      },
+      {
+        "location": "documents",
+        "access": "read-write"
+      },
+      {
+        "location": "desktop",
+        "access": "read-write"
+      },
+      {
+        "location": "videos",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.github.Matoking.protontricks",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.github.Matoking.protontricks",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

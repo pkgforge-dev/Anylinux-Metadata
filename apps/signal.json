@@ -1,0 +1,91 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.signal.Signal"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Signal-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.canonical.AppMenu.Registrar",
+          "access": "talk"
+        },
+        {
+          "name": "com.canonical.indicator.application",
+          "access": "talk"
+        },
+        {
+          "name": "com.canonical.Unity",
+          "access": "talk"
+        },
+        {
+          "name": "org.ayatana.indicator.application",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.PowerManagement",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.ScreenSaver",
+          "access": "talk"
+        },
+        {
+          "name": "org.freedesktop.secrets",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.Mutter.IdleMonitor",
+          "access": "talk"
+        },
+        {
+          "name": "org.gnome.SessionManager",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.kwalletd6",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.StatusNotifierWatcher",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.org.signal.Signal",
+          "access": "own"
+        },
+        {
+          "name": "org.signal.Signal",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

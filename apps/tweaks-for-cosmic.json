@@ -1,0 +1,42 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "dev.edfloreshz.CosmicTweaks"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Tweaks-For-COSMIC-AppImage"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "none",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.system76.CosmicSettingsDaemon",
+          "access": "talk"
+        },
+        {
+          "name": "dev.edfloreshz.CosmicTweaks",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}
