@@ -69,6 +69,7 @@ export async function findAppsNeedingScreenshots(options: CandidateOptions): Pro
     const raw = await readFile(resolve(options.appsDir, file), "utf8");
     const manifest = JSON.parse(raw);
 
+    if (manifest?.appstream?.type === "flathub") continue;
     if (manifest?.sandbox?.display === "none") continue;
     if (needsScreenshot(manifest)) {
       candidates.push(slug);

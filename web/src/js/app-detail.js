@@ -30,10 +30,12 @@ function renderAppDetailPage(slug) {
 
   const meta = app.appstream?.metadata || {};
   const media = app.appstream?.media || {};
+  const isFlathub = app.appstream?.type === 'flathub';
+  const appId = meta.id || app.appstream?.id || slug;
   const sandbox = app.sandbox || {};
   const release = app.releaseSource || {};
   const releaseInfo = getReleaseSourceInfo(release);
-  const mainCategory = meta.categories?.[0] || 'Utility';
+  const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
   const iconSrc = getPrimaryIconUrl(slug);
   const appName = meta.name || slug;
 
@@ -59,8 +61,8 @@ function renderAppDetailPage(slug) {
   if (appPageHeroRelease) appPageHeroRelease.innerText = releaseInfo.label;
   if (appPageHeroAdded) appPageHeroAdded.innerText = app.addedAt ? `Added: ${app.addedAt}` : 'Added: 2026-09-16';
   if (appPageTitle) appPageTitle.innerText = appName;
-  if (appPageId) appPageId.innerText = meta.id || slug;
-  if (appPageSummary) appPageSummary.innerText = meta.summary || 'No summary available.';
+  if (appPageId) appPageId.innerText = appId;
+  if (appPageSummary) appPageSummary.innerText = meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : 'No summary available.');
 
   // External Links in Hero
   if (appPageExternalLinks) {
@@ -225,7 +227,7 @@ function renderAppDetailPage(slug) {
       </div>
       <div class="meta-row">
         <dt class="meta-label">Freedesktop ID</dt>
-        <dd class="meta-val"><span class="slug-code" style="font-size: 0.775rem;">${escapeHtml(meta.id || slug)}</span></dd>
+        <dd class="meta-val"><span class="slug-code" style="font-size: 0.775rem;">${escapeHtml(appId)}</span></dd>
       </div>
       <div class="meta-row">
         <dt class="meta-label">Project License</dt>

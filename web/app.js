@@ -621,10 +621,12 @@
   
     const meta = app.appstream?.metadata || {};
     const media = app.appstream?.media || {};
+    const isFlathub = app.appstream?.type === 'flathub';
+    const appId = meta.id || app.appstream?.id || slug;
     const sandbox = app.sandbox || {};
     const release = app.releaseSource || {};
     const releaseInfo = getReleaseSourceInfo(release);
-    const mainCategory = meta.categories?.[0] || 'Utility';
+    const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
     const iconSrc = getPrimaryIconUrl(slug);
   
     let descHtml = '';
@@ -672,8 +674,8 @@
         <img class="modal-header-icon" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(meta.name || slug)}" width="64" height="64" onerror="handleIconError(this, '${escapeHtml(slug)}', '${escapeAttr(meta.name || slug)}', '${escapeAttr(mainCategory)}')">
         <div class="modal-header-info">
           <h2 class="modal-header-title" id="modalDetailTitle">${escapeHtml(meta.name || slug)}</h2>
-          <div class="modal-header-id">${escapeHtml(meta.id || slug)}</div>
-          <p class="modal-header-summary">${escapeHtml(meta.summary || '')}</p>
+          <div class="modal-header-id">${escapeHtml(appId)}</div>
+          <p class="modal-header-summary">${escapeHtml(meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : ''))}</p>
         </div>
       </div>
   
@@ -805,10 +807,12 @@
   
     const meta = app.appstream?.metadata || {};
     const media = app.appstream?.media || {};
+    const isFlathub = app.appstream?.type === 'flathub';
+    const appId = meta.id || app.appstream?.id || slug;
     const sandbox = app.sandbox || {};
     const release = app.releaseSource || {};
     const releaseInfo = getReleaseSourceInfo(release);
-    const mainCategory = meta.categories?.[0] || 'Utility';
+    const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
     const iconSrc = getPrimaryIconUrl(slug);
     const appName = meta.name || slug;
   
@@ -834,8 +838,8 @@
     if (appPageHeroRelease) appPageHeroRelease.innerText = releaseInfo.label;
     if (appPageHeroAdded) appPageHeroAdded.innerText = app.addedAt ? `Added: ${app.addedAt}` : 'Added: 2026-09-16';
     if (appPageTitle) appPageTitle.innerText = appName;
-    if (appPageId) appPageId.innerText = meta.id || slug;
-    if (appPageSummary) appPageSummary.innerText = meta.summary || 'No summary available.';
+    if (appPageId) appPageId.innerText = appId;
+    if (appPageSummary) appPageSummary.innerText = meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : 'No summary available.');
   
     // External Links in Hero
     if (appPageExternalLinks) {
@@ -1000,7 +1004,7 @@
         </div>
         <div class="meta-row">
           <dt class="meta-label">Freedesktop ID</dt>
-          <dd class="meta-val"><span class="slug-code" style="font-size: 0.775rem;">${escapeHtml(meta.id || slug)}</span></dd>
+          <dd class="meta-val"><span class="slug-code" style="font-size: 0.775rem;">${escapeHtml(appId)}</span></dd>
         </div>
         <div class="meta-row">
           <dt class="meta-label">Project License</dt>
@@ -1156,7 +1160,7 @@
       const itemCats = getItemCategories(item);
       const name = (meta.name || '').toLowerCase();
       const slug = item.slug.toLowerCase();
-      const id = (meta.id || '').toLowerCase();
+      const id = (meta.id || item.appstream?.id || '').toLowerCase();
       const summary = (meta.summary || '').toLowerCase();
       const keywords = (meta.keywords || []).map((k) => k.toLowerCase()).join(' ');
       const categories = itemCats.map((c) => c.toLowerCase()).join(' ');
@@ -1211,10 +1215,13 @@
   
     filtered.forEach((item) => {
       const meta = item.appstream?.metadata || {};
+      const isFlathub = item.appstream?.type === 'flathub';
+      const appId = meta.id || item.appstream?.id || item.slug;
       const release = item.releaseSource || {};
       const sandbox = item.sandbox || {};
-      const mainCategory = meta.categories?.[0] || 'Utility';
-      const license = meta.projectLicense || 'Unknown';
+      const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
+      const license = meta.projectLicense || (isFlathub ? 'Flathub' : 'Unknown');
+      const summaryText = meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : 'No summary available.');
       const iconSrc = getPrimaryIconUrl(item.slug);
   
       const card = document.createElement('article');
@@ -1231,11 +1238,11 @@
             <a class="app-card-title-link" href="?app=${encodeURIComponent(item.slug)}" title="View ${escapeAttr(meta.name || item.slug)} details">
               <div class="app-card-title" id="card-title-${escapeAttr(item.slug)}">${escapeHtml(meta.name || item.slug)}</div>
             </a>
-            <div class="app-card-id">${escapeHtml(meta.id || item.slug)}</div>
+            <div class="app-card-id">${escapeHtml(appId)}</div>
           </div>
         </div>
   
-        <div class="app-card-summary">${escapeHtml(meta.summary || 'No summary available.')}</div>
+        <div class="app-card-summary">${escapeHtml(summaryText)}</div>
   
         <div class="app-card-chips">
           <span class="chip chip-category">${escapeHtml(mainCategory)}</span>
@@ -1463,6 +1470,7 @@
   
     // Comprehensive Schema Invariants Check aligned with apphub
     const errors = [];
+    const appstreamType = parsed?.appstream?.type;
     const meta = parsed?.appstream?.metadata;
     const media = parsed?.appstream?.media;
     const origin = parsed?.origin;
@@ -1486,51 +1494,61 @@
         });
       }
     }
-    if (parsed?.appstream?.type !== 'manual') {
-      errors.push({ path: 'appstream.type', msg: 'appstream.type must be "manual"' });
-    }
-  
-    if (!meta) {
-      errors.push({ path: 'appstream.metadata', msg: 'Missing appstream.metadata block' });
-    } else {
-      if (!meta.id || !/^[A-Za-z0-9][A-Za-z0-9._-]+$/.test(meta.id) || !meta.id.includes('.')) {
-        errors.push({ path: 'appstream.metadata.id', msg: `Invalid reverse-DNS identifier: "${meta.id || ''}"` });
-      }
-      if (!meta.name) errors.push({ path: 'appstream.metadata.name', msg: 'Application name is required' });
-      if (!meta.summary) {
-        errors.push({ path: 'appstream.metadata.summary', msg: 'Summary is required' });
-      } else {
-        if (meta.summary.length > 200) errors.push({ path: 'appstream.metadata.summary', msg: 'Summary exceeds 200 characters limit' });
-        if (meta.summary.endsWith('.')) errors.push({ path: 'appstream.metadata.summary', msg: 'Summary must NOT end with a period per AppStream spec' });
-      }
-      if (!Array.isArray(meta.description) || meta.description.length === 0) {
-        errors.push({ path: 'appstream.metadata.description', msg: 'Description must be an array of AST blocks (paragraphs and lists)' });
-      }
-      if (!meta.projectLicense) errors.push({ path: 'appstream.metadata.projectLicense', msg: 'SPDX project license is required' });
-      if (!meta.developer?.name) errors.push({ path: 'appstream.metadata.developer.name', msg: 'Developer name is required' });
-      if (!isHttpsUrl(meta.homepage)) errors.push({ path: 'appstream.metadata.homepage', msg: 'Homepage must be a valid HTTPS URL' });
-      if (!Array.isArray(meta.categories) || meta.categories.length === 0) {
-        errors.push({ path: 'appstream.metadata.categories', msg: 'At least one Freedesktop main category is required' });
-      }
-    }
-  
-    if (!media || !isHttpsUrl(media.icon)) {
-      errors.push({ path: 'appstream.media.icon', msg: 'Canonical HTTPS icon URL is required' });
-    } else if (hasUnsupportedImageExt(media.icon)) {
-      errors.push({ path: 'appstream.media.icon', msg: 'Icon must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
-    }
-  
-    if (!Array.isArray(media?.screenshots) || media.screenshots.length < 1 || media.screenshots.length > 5) {
-      errors.push({ path: 'appstream.media.screenshots', msg: 'Between 1 and 5 screenshots are required' });
-    } else {
-      media.screenshots.forEach((ss, idx) => {
-        if (!ss?.caption) errors.push({ path: `appstream.media.screenshots[${idx}].caption`, msg: 'Screenshot caption is required' });
-        if (!isHttpsUrl(ss?.source)) {
-          errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot source must be an HTTPS URL' });
-        } else if (hasUnsupportedImageExt(ss.source)) {
-          errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
+    if (appstreamType !== 'manual' && appstreamType !== 'flathub') {
+      errors.push({ path: 'appstream.type', msg: 'appstream.type must be "manual" or "flathub"' });
+    } else if (appstreamType === 'flathub') {
+      for (const key of Object.keys(parsed.appstream || {})) {
+        if (key !== 'type' && key !== 'id') {
+          errors.push({ path: `appstream.${key}`, msg: `Unexpected key "${key}" on flathub appstream source` });
         }
-      });
+      }
+      const flathubId = parsed.appstream?.id;
+      if (!flathubId || !/^[A-Za-z0-9][A-Za-z0-9._-]+$/.test(flathubId) || !flathubId.includes('.')) {
+        errors.push({ path: 'appstream.id', msg: `Invalid reverse-DNS identifier: "${flathubId || ''}"` });
+      }
+    } else {
+      if (!meta) {
+        errors.push({ path: 'appstream.metadata', msg: 'Missing appstream.metadata block' });
+      } else {
+        if (!meta.id || !/^[A-Za-z0-9][A-Za-z0-9._-]+$/.test(meta.id) || !meta.id.includes('.')) {
+          errors.push({ path: 'appstream.metadata.id', msg: `Invalid reverse-DNS identifier: "${meta.id || ''}"` });
+        }
+        if (!meta.name) errors.push({ path: 'appstream.metadata.name', msg: 'Application name is required' });
+        if (!meta.summary) {
+          errors.push({ path: 'appstream.metadata.summary', msg: 'Summary is required' });
+        } else {
+          if (meta.summary.length > 200) errors.push({ path: 'appstream.metadata.summary', msg: 'Summary exceeds 200 characters limit' });
+          if (meta.summary.endsWith('.')) errors.push({ path: 'appstream.metadata.summary', msg: 'Summary must NOT end with a period per AppStream spec' });
+        }
+        if (!Array.isArray(meta.description) || meta.description.length === 0) {
+          errors.push({ path: 'appstream.metadata.description', msg: 'Description must be an array of AST blocks (paragraphs and lists)' });
+        }
+        if (!meta.projectLicense) errors.push({ path: 'appstream.metadata.projectLicense', msg: 'SPDX project license is required' });
+        if (!meta.developer?.name) errors.push({ path: 'appstream.metadata.developer.name', msg: 'Developer name is required' });
+        if (!isHttpsUrl(meta.homepage)) errors.push({ path: 'appstream.metadata.homepage', msg: 'Homepage must be a valid HTTPS URL' });
+        if (!Array.isArray(meta.categories) || meta.categories.length === 0) {
+          errors.push({ path: 'appstream.metadata.categories', msg: 'At least one Freedesktop main category is required' });
+        }
+      }
+  
+      if (!media || !isHttpsUrl(media.icon)) {
+        errors.push({ path: 'appstream.media.icon', msg: 'Canonical HTTPS icon URL is required' });
+      } else if (hasUnsupportedImageExt(media.icon)) {
+        errors.push({ path: 'appstream.media.icon', msg: 'Icon must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
+      }
+  
+      if (!Array.isArray(media?.screenshots) || media.screenshots.length < 1 || media.screenshots.length > 5) {
+        errors.push({ path: 'appstream.media.screenshots', msg: 'Between 1 and 5 screenshots are required' });
+      } else {
+        media.screenshots.forEach((ss, idx) => {
+          if (!ss?.caption) errors.push({ path: `appstream.media.screenshots[${idx}].caption`, msg: 'Screenshot caption is required' });
+          if (!isHttpsUrl(ss?.source)) {
+            errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot source must be an HTTPS URL' });
+          } else if (hasUnsupportedImageExt(ss.source)) {
+            errors.push({ path: `appstream.media.screenshots[${idx}].source`, msg: 'Screenshot must be a raster image (PNG/JPEG/WebP/AVIF, not SVG or GIF)' });
+          }
+        });
+      }
     }
   
     if (!isIsoCalendarDate(parsed?.addedAt)) {
@@ -1546,6 +1564,20 @@
       }
       if (!isHttpsUrl(origin.evidence?.url)) {
         errors.push({ path: 'origin.evidence.url', msg: 'Upstream origin requires a valid HTTPS evidence URL' });
+      } else if (method === 'upstream-repository' && release && release.type !== 'feed' && release.repository) {
+        const hostMap = {
+          github: 'https://github.com/',
+          gitlab: 'https://gitlab.com/',
+          codeberg: 'https://codeberg.org/',
+        };
+        const basePrefix = hostMap[release.type] ? hostMap[release.type] + release.repository.replace(/\/+$/, '').toLowerCase() : null;
+        const evUrl = origin.evidence.url.toLowerCase();
+        if (!basePrefix || (evUrl !== basePrefix && !evUrl.startsWith(basePrefix + '/'))) {
+          errors.push({
+            path: 'origin.evidence.url',
+            msg: 'Upstream repository evidence must point to the configured release source',
+          });
+        }
       }
     }
   
@@ -1610,12 +1642,14 @@
     }
   
     if (errors.length === 0) {
+      const resolvedId = appstreamType === 'flathub' ? parsed.appstream.id : meta.id;
       validatorReportEl.innerHTML = `
         <div class="val-banner pass">${ICONS.check} Manifest passed all schema and AppStream invariants!</div>
         <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
-          <p>Verified application ID: <code>${escapeHtml(meta.id)}</code></p>
-          <p>License: <code>${escapeHtml(meta.projectLicense)}</code></p>
-          <p>Main Category: <code>${escapeHtml(meta.categories[0])}</code></p>
+          <p>Verified application ID: <code>${escapeHtml(resolvedId)}</code></p>
+          <p>AppStream source: <code>${escapeHtml(appstreamType)}</code></p>
+          ${appstreamType === 'manual' ? `<p>License: <code>${escapeHtml(meta.projectLicense)}</code></p>
+          <p>Main Category: <code>${escapeHtml(meta.categories[0])}</code></p>` : ''}
           <p>Origin: <code>${escapeHtml(origin.type)}</code></p>
           <p>Sandbox network: <code>${escapeHtml(sandbox.network || 'none')}</code></p>
         </div>

@@ -10,7 +10,7 @@ Operational rules and schema invariants for AI agents working in `Anylinux-Metad
 
 ## 2. Scope
 
-- Track applications from `pkgforge-dev/Anylinux-AppImages` that are **not** on Flathub.
+- Track applications from `pkgforge-dev/Anylinux-AppImages`: `manual` manifests for non-Flathub apps and `flathub` manifests (`{ "type": "flathub", "id": "<flathub-id>" }`) for Flathub-covered apps not yet listed on AppHub.
 - `scripts/sync-upstream.ts` diffs AnyLinux AppImages against `https://flathub.org/api/v2/appstream`, excludes manifests parked in `blacklist/`, and writes `status.json` and `STATUS.md`.
 
 ## 3. Manifest & Asset Invariants
@@ -19,7 +19,9 @@ Every `apps/<slug>.json` (and `blacklist/<slug>.json`) must pass [`schema/schema
 
 - **Manifest File**: Regular file at `apps/<slug>.json`, `<= 64 KiB`, with 1:1 strict AppHub schema parity (`$schema` and any other extra root keys must not be included). See upstream AppHub docs ([Catalog](https://github.com/xlc-dev/apphub/blob/main/docs/catalog.md), [Sandbox v1](https://github.com/xlc-dev/apphub/blob/main/docs/sandbox.md)).
 - **Slug & File**: `apps/<slug>.json` matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
-- **App ID (`appstream.metadata.id`)**: Globally unique reverse-DNS identifier (e.g. `io.github.<owner>.<repo>` or `org.<domain>.<app>`), converting hyphens in segments to underscores. Suffix with `_<slug>` if needed for uniqueness.
+- **App ID (`appstream.metadata.id` or `appstream.id`)**: Globally unique reverse-DNS identifier (e.g. `io.github.<owner>.<repo>` or `org.<domain>.<app>`), converting hyphens in segments to underscores. Suffix with `_<slug>` if needed for uniqueness.
+- **Flathub entries (`appstream.type === "flathub"`)**: Omit `metadata`, `media`, and local `icons/<slug>.png`; AppHub fetches AppStream data, translations, icon, and screenshots from Flathub API v2.
+- **Manual entries (`appstream.type === "manual"`)**: Include `metadata` and `media` per the rules below.
 - **Summary (`appstream.metadata.summary`)**: Under 200 characters, **must not end with a period (`.`)**.
 - **Description (`appstream.metadata.description`)**: AST array of `paragraph` (`content: [{ type: "text" | "emphasis" | "code", value }]`) and `unordered-list` / `ordered-list` (`items: [[...]]`) blocks. No raw HTML or bare strings.
 - **License (`appstream.metadata.projectLicense`)**: Valid SPDX expression (`spdx-expression-parse`), e.g. `MIT`, `GPL-3.0-or-later`, `MIT OR Apache-2.0`. Use `LicenseRef-Proprietary` for proprietary or unlicensed software. Upstream `LicenseRef-...=<eula-url>` values are accepted by stripping the `=URL` suffix before validation.

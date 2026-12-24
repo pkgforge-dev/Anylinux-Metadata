@@ -337,6 +337,11 @@ export async function enrichApp(file: string, options: { dryRun?: boolean; force
   const raw = await readFile(filePath, "utf8");
   const manifest = JSON.parse(raw);
 
+  if (manifest?.appstream?.type !== "manual") {
+    console.log(`[${slug}] appstream.type is "${manifest?.appstream?.type}", managed upstream. Skipping.`);
+    return;
+  }
+
   console.log(`\n========================================`);
   console.log(`Processing ${slug} (${file})...`);
 

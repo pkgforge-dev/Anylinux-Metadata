@@ -45,7 +45,6 @@ export const FLATHUB_ALIASES: Record<string, string> = {
   "rmg": "com.github.Rosalie241.RMG",
   "sayonara-player": "com.sayonara_player.Sayonara",
   "simplex-chat": "chat.simplex.simplex",
-  "super-zsnes": "io.github.xyproto.zsnes",
   "system-monitoring-center": "io.github.hakandundar34coding.system-monitoring-center",
   "taisei-project": "org.taisei_project.Taisei",
   "tauon": "com.github.taiko2k.tauonmb",
