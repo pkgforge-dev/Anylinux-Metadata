@@ -1,0 +1,47 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "org.taisei_project.Taisei"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Taisei-Project-AppImage"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "org.mpris.MediaPlayer2.org.taisei_project.Taisei",
+          "access": "own"
+        },
+        {
+          "name": "org.taisei_project.Taisei",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

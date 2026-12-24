@@ -1,0 +1,92 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "com.tutanota.Tutanota"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Tutanota-Desktop-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-write"
+      },
+      {
+        "location": "pictures",
+        "access": "read-write"
+      },
+      {
+        "location": "public-share",
+        "access": "read-write"
+      },
+      {
+        "location": "videos",
+        "access": "read-write"
+      },
+      {
+        "location": "downloads",
+        "access": "read-write"
+      },
+      {
+        "location": "documents",
+        "access": "read-write"
+      },
+      {
+        "location": "home",
+        "access": "read-only"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-only"
+      },
+      {
+        "location": "desktop",
+        "access": "read-write"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.tutanota.Tutanota",
+          "access": "own"
+        },
+        {
+          "name": "org.freedesktop.secrets",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.StatusNotifierWatcher",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.tutanota.Tutanota",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "com.sayonara_player.Sayonara"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Sayonara-Player-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "music",
+        "access": "read-write"
+      },
+      {
+        "location": "downloads",
+        "access": "read-write"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-write"
+      }
+    ],
+    "devices": [],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.canonical.AppMenu.Registrar",
+          "access": "talk"
+        },
+        {
+          "name": "com.sayonara_player.Sayonara",
+          "access": "own"
+        },
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.kconfig.notify",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.KGlobalSettings",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.StatusNotifierWatcher",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.sayonara_player.Sayonara",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.sayonara",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

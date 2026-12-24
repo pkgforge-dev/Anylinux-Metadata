@@ -1,0 +1,56 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "app.xemu.xemu"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/xemu-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-only"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-only"
+      }
+    ],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "app.xemu.xemu",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.app.xemu.xemu",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "com.bilingify.readest"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/Readest-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu",
+      "input",
+      "camera",
+      "usb",
+      "serial",
+      "optical"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.bilingify.readest",
+          "access": "own"
+        },
+        {
+          "name": "org.freedesktop.secrets",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.bilingify.readest",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

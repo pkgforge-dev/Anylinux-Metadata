@@ -1,0 +1,49 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "com.github.xournalpp.xournalpp"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "third-party"
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "pkgforge-dev/xournalpp-AppImage-Enhanced"
+  },
+  "sandbox": {
+    "network": "none",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [
+      {
+        "location": "home",
+        "access": "read-write"
+      },
+      {
+        "location": "removable-media",
+        "access": "read-write"
+      }
+    ],
+    "devices": [],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.github.xournalpp.xournalpp",
+          "access": "own"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.com.github.xournalpp.xournalpp",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  }
+}

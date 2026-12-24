@@ -1,6 +1,6 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-23*
+*Last synchronized: 2026-12-24*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
@@ -8,10 +8,10 @@
 | **Flathub Covered** | `265` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
 | **Target Database Apps** | `247` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `234` (`95%`) | Fully validated and ready |
-| **Pending Backlog** | `13` | Pending manifest creation or verification |
+| **Completed Manifests** | `233` (`94%`) | Fully validated and ready |
+| **Pending Backlog** | `14` | Pending manifest creation or verification |
 
-## Completed Applications (234)
+## Completed Applications (233)
 
 | Application | Manifest | Release Source |
 | :--- | :--- | :--- |
@@ -80,7 +80,6 @@
 | **FeatherPad** | [`apps/featherpad.json`](apps/featherpad.json) | [`pkgforge-dev/FeatherPad-AppImage`](https://github.com/pkgforge-dev/FeatherPad-AppImage) |
 | **FFmpeg** | [`apps/ffmpeg.json`](apps/ffmpeg.json) | [`pkgforge-dev/FFmpeg-AppImage`](https://github.com/pkgforge-dev/FFmpeg-AppImage) |
 | **FilmCraft** | [`apps/filmcraft.json`](apps/filmcraft.json) | [`pkgforge-dev/FilmCraft-AppImage`](https://github.com/pkgforge-dev/FilmCraft-AppImage) |
-| **Firefox-PowerPC64** | [`apps/firefox-powerpc64.json`](apps/firefox-powerpc64.json) | [`pkgforge-dev/Firefox-PowerPC64-AppImage`](https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage) |
 | **Flashrom** | [`apps/flashrom.json`](apps/flashrom.json) | [`pkgforge-dev/Flashrom-AppImage`](https://github.com/pkgforge-dev/Flashrom-AppImage) |
 | **foobar2000** | [`apps/foobar2000.json`](apps/foobar2000.json) | [`pkgforge-dev/foobar2000-AppImage`](https://github.com/pkgforge-dev/foobar2000-AppImage) |
 | **Galculator** | [`apps/galculator.json`](apps/galculator.json) | [`pkgforge-dev/Galculator-AppImage`](https://github.com/pkgforge-dev/Galculator-AppImage) |
@@ -250,13 +249,14 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (13)
+## Pending Backlog (14)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
 | Application | Slug | Release Source |
 | :--- | :--- | :--- |
 | **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
+| **Firefox-PowerPC64** | `firefox-powerpc64` | [`pkgforge-dev/Firefox-PowerPC64-AppImage`](https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage) |
 | **Geardox** | `geardox` | [`pkgforge-dev/Geardox-AppImage`](https://github.com/pkgforge-dev/Geardox-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **RSCode** | `rscode` | [`pkgforge-dev/rscode-appimage`](https://github.com/pkgforge-dev/rscode-appimage) |

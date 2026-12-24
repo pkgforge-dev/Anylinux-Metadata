@@ -1,0 +1,69 @@
+{
+  "appstream": {
+    "type": "flathub",
+    "id": "io.github.martinrotter.rssguard"
+  },
+  "addedAt": "2026-12-24",
+  "origin": {
+    "type": "upstream",
+    "evidence": {
+      "method": "upstream-repository",
+      "url": "https://github.com/martinrotter/rssguard/releases"
+    }
+  },
+  "releaseSource": {
+    "type": "github",
+    "repository": "martinrotter/rssguard"
+  },
+  "sandbox": {
+    "network": "full",
+    "display": "wayland-or-x11",
+    "audio": "full",
+    "processes": "isolated",
+    "ipc": false,
+    "filesystem": [],
+    "devices": [
+      "gpu"
+    ],
+    "sessionBus": {
+      "access": "filtered",
+      "rules": [
+        {
+          "name": "com.canonical.AppMenu.Registrar",
+          "access": "talk"
+        },
+        {
+          "name": "io.github.martinrotter.rssguard",
+          "access": "own"
+        },
+        {
+          "name": "org.freedesktop.Notifications",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.kconfig.notify",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.KGlobalSettings",
+          "access": "talk"
+        },
+        {
+          "name": "org.kde.StatusNotifierWatcher",
+          "access": "talk"
+        },
+        {
+          "name": "org.mpris.MediaPlayer2.io.github.martinrotter.rssguard",
+          "access": "own"
+        }
+      ]
+    },
+    "systemBus": {
+      "access": "none",
+      "rules": []
+    }
+  },
+  "assets": {
+    "x86_64": "rssguard-*-web-qt6-linux64.AppImage"
+  }
+}

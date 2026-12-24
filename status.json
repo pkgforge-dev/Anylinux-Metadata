@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23T11:07:21.601Z",
+  "updatedAt": "2026-12-24T02:48:35.054Z",
   "totalAnylinuxApps": 540,
   "flathubCoveredCount": 265,
   "blacklistedCount": 28,
   "targetCount": 247,
-  "completedCount": 234,
-  "pendingCount": 13,
-  "progressPercent": 95,
+  "completedCount": 233,
+  "pendingCount": 14,
+  "progressPercent": 94,
   "completed": [
     {
       "name": "12to11",
@@ -397,12 +397,6 @@
       "url": "https://github.com/pkgforge-dev/FilmCraft-AppImage",
       "repo": "pkgforge-dev/FilmCraft-AppImage",
       "slug": "filmcraft"
-    },
-    {
-      "name": "Firefox-PowerPC64",
-      "url": "https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage",
-      "repo": "pkgforge-dev/Firefox-PowerPC64-AppImage",
-      "slug": "firefox-powerpc64"
     },
     {
       "name": "Flashrom",
@@ -1419,6 +1413,12 @@
       "url": "https://github.com/pkgforge-dev/describealaign-AppImage",
       "repo": "pkgforge-dev/describealaign-AppImage",
       "slug": "describealaign"
+    },
+    {
+      "name": "Firefox-PowerPC64",
+      "url": "https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage",
+      "repo": "pkgforge-dev/Firefox-PowerPC64-AppImage",
+      "slug": "firefox-powerpc64"
     },
     {
       "name": "Geardox",

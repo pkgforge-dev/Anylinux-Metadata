@@ -35,6 +35,3 @@ streamlink
 syncthing
 yt-dlp
 zenity
-
-# Non-x86_64 builds that cannot run on x86_64 GitHub Actions runners
-firefox-powerpc64
