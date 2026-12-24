@@ -46,7 +46,7 @@ function renderCatalogGrid() {
     const itemCats = getItemCategories(item);
     const name = (meta.name || '').toLowerCase();
     const slug = item.slug.toLowerCase();
-    const id = (meta.id || '').toLowerCase();
+    const id = (meta.id || item.appstream?.id || '').toLowerCase();
     const summary = (meta.summary || '').toLowerCase();
     const keywords = (meta.keywords || []).map((k) => k.toLowerCase()).join(' ');
     const categories = itemCats.map((c) => c.toLowerCase()).join(' ');
@@ -101,10 +101,13 @@ function renderCatalogGrid() {
 
   filtered.forEach((item) => {
     const meta = item.appstream?.metadata || {};
+    const isFlathub = item.appstream?.type === 'flathub';
+    const appId = meta.id || item.appstream?.id || item.slug;
     const release = item.releaseSource || {};
     const sandbox = item.sandbox || {};
-    const mainCategory = meta.categories?.[0] || 'Utility';
-    const license = meta.projectLicense || 'Unknown';
+    const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
+    const license = meta.projectLicense || (isFlathub ? 'Flathub' : 'Unknown');
+    const summaryText = meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : 'No summary available.');
     const iconSrc = getPrimaryIconUrl(item.slug);
 
     const card = document.createElement('article');
@@ -121,11 +124,11 @@ function renderCatalogGrid() {
           <a class="app-card-title-link" href="?app=${encodeURIComponent(item.slug)}" title="View ${escapeAttr(meta.name || item.slug)} details">
             <div class="app-card-title" id="card-title-${escapeAttr(item.slug)}">${escapeHtml(meta.name || item.slug)}</div>
           </a>
-          <div class="app-card-id">${escapeHtml(meta.id || item.slug)}</div>
+          <div class="app-card-id">${escapeHtml(appId)}</div>
         </div>
       </div>
 
-      <div class="app-card-summary">${escapeHtml(meta.summary || 'No summary available.')}</div>
+      <div class="app-card-summary">${escapeHtml(summaryText)}</div>
 
       <div class="app-card-chips">
         <span class="chip chip-category">${escapeHtml(mainCategory)}</span>

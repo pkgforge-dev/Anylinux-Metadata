@@ -397,4 +397,77 @@ describe("Schema Validation Tests", () => {
       false
     );
   });
+
+  test("Validates flathub appstream manifests and upstream repository evidence", () => {
+    const flathubThirdParty = {
+      appstream: {
+        type: "flathub" as const,
+        id: "org.localsend.localsend_app",
+      },
+      addedAt: "2026-12-24",
+      origin: {
+        type: "third-party" as const,
+      },
+      releaseSource: {
+        type: "github" as const,
+        repository: "pkgforge-dev/LocalSend-AppImage",
+      },
+      sandbox: {
+        network: "full" as const,
+        display: "wayland-or-x11" as const,
+        audio: "none" as const,
+        processes: "isolated" as const,
+        ipc: false,
+        filesystem: [{ location: "downloads", access: "read-write" as const }],
+        devices: ["gpu" as const],
+        sessionBus: {
+          access: "filtered" as const,
+          rules: [{ name: "org.localsend.localsend_app", access: "own" as const }],
+        },
+        systemBus: { access: "none" as const, rules: [] },
+      },
+    };
+
+    assert.equal(appManifestSchema.safeParse(flathubThirdParty).success, true);
+
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...flathubThirdParty,
+        origin: {
+          type: "upstream",
+          evidence: {
+            method: "upstream-repository",
+            url: "https://github.com/pkgforge-dev/LocalSend-AppImage/releases",
+          },
+        },
+      }).success,
+      true
+    );
+
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...flathubThirdParty,
+        origin: {
+          type: "upstream",
+          evidence: {
+            method: "upstream-repository",
+            url: "https://github.com/other/repo/releases",
+          },
+        },
+      }).success,
+      false
+    );
+
+    assert.equal(
+      appManifestSchema.safeParse({
+        ...flathubThirdParty,
+        appstream: {
+          type: "flathub",
+          id: "org.localsend.localsend_app",
+          metadata: {},
+        },
+      }).success,
+      false
+    );
+  });
 });

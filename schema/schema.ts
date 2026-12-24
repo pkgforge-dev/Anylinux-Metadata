@@ -179,13 +179,47 @@ const appstreamTranslationSchema = z
     message: "Translation must not be empty",
   });
 
+type ReleaseSource = z.infer<typeof releaseSourceSchema>;
+
+function releaseSourceBaseUrl(source: ReleaseSource) {
+  switch (source.type) {
+    case "github":
+      return `https://github.com/${source.repository}`;
+    case "gitlab":
+      return `https://gitlab.com/${source.repository}`;
+    case "codeberg":
+      return `https://codeberg.org/${source.repository}`;
+    case "feed":
+      return undefined;
+  }
+}
+
+function urlWithin(candidate: string, base: string) {
+  const candidateUrl = new URL(candidate);
+  const baseUrl = new URL(base);
+
+  if (candidateUrl.origin.toLowerCase() !== baseUrl.origin.toLowerCase()) {
+    return false;
+  }
+
+  const basePath = baseUrl.pathname.replace(/\/+$/, "").toLowerCase();
+  if (!basePath) {
+    return true;
+  }
+
+  const candidatePath = candidateUrl.pathname.replace(/\/+$/, "").toLowerCase();
+  return candidatePath === basePath || candidatePath.startsWith(`${basePath}/`);
+}
+
+export const appstreamIdSchema = z
+  .string()
+  .min(2)
+  .max(255)
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._-]+$/, "Must be a reverse-DNS identifier (e.g. io.github.user.app)");
+
 export const appstreamMetadataSchema = z
   .object({
-    id: z
-      .string()
-      .min(2)
-      .max(255)
-      .regex(/^[A-Za-z0-9][A-Za-z0-9._-]+$/, "Must be a reverse-DNS identifier (e.g. io.github.user.app)"),
+    id: appstreamIdSchema,
     name: z.string().min(1).max(100),
     summary: z
       .string()
@@ -256,15 +290,25 @@ export const upstreamMediaSchema = z
   })
   .strict();
 
+export const appstreamSourceSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      type: z.literal("manual"),
+      metadata: appstreamMetadataSchema,
+      media: upstreamMediaSchema,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("flathub"),
+      id: appstreamIdSchema,
+    })
+    .strict(),
+]);
+
 export const appManifestSchema = z
   .object({
-    appstream: z
-      .object({
-        type: z.literal("manual"),
-        metadata: appstreamMetadataSchema,
-        media: upstreamMediaSchema,
-      })
-      .strict(),
+    appstream: appstreamSourceSchema,
     addedAt: z.string().date("Must be ISO date YYYY-MM-DD"),
     submittedBy: personSchema.optional(),
     origin: originSchema,
@@ -276,7 +320,23 @@ export const appManifestSchema = z
       .optional(),
   })
   .strict()
-  .describe("Anylinux Application Metadata Manifest");
+  .describe("Anylinux Application Metadata Manifest")
+  .superRefine((manifest, context) => {
+    const { origin, releaseSource } = manifest;
+
+    if (origin.type !== "upstream" || origin.evidence.method !== "upstream-repository") {
+      return;
+    }
+
+    const base = releaseSourceBaseUrl(releaseSource);
+    if (!base || !urlWithin(origin.evidence.url, base)) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["origin", "evidence", "url"],
+        message: "Upstream repository evidence must point to the configured release source",
+      });
+    }
+  });
 
 export type AppManifest = z.infer<typeof appManifestSchema>;
 export type AppstreamMetadata = z.infer<typeof appstreamMetadataSchema>;

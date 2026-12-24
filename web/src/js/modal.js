@@ -24,10 +24,12 @@ function openAppDetailModal(slug) {
 
   const meta = app.appstream?.metadata || {};
   const media = app.appstream?.media || {};
+  const isFlathub = app.appstream?.type === 'flathub';
+  const appId = meta.id || app.appstream?.id || slug;
   const sandbox = app.sandbox || {};
   const release = app.releaseSource || {};
   const releaseInfo = getReleaseSourceInfo(release);
-  const mainCategory = meta.categories?.[0] || 'Utility';
+  const mainCategory = meta.categories?.[0] || (isFlathub ? 'Flathub' : 'Utility');
   const iconSrc = getPrimaryIconUrl(slug);
 
   let descHtml = '';
@@ -75,8 +77,8 @@ function openAppDetailModal(slug) {
       <img class="modal-header-icon" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(meta.name || slug)}" width="64" height="64" onerror="handleIconError(this, '${escapeHtml(slug)}', '${escapeAttr(meta.name || slug)}', '${escapeAttr(mainCategory)}')">
       <div class="modal-header-info">
         <h2 class="modal-header-title" id="modalDetailTitle">${escapeHtml(meta.name || slug)}</h2>
-        <div class="modal-header-id">${escapeHtml(meta.id || slug)}</div>
-        <p class="modal-header-summary">${escapeHtml(meta.summary || '')}</p>
+        <div class="modal-header-id">${escapeHtml(appId)}</div>
+        <p class="modal-header-summary">${escapeHtml(meta.summary || (isFlathub ? 'Metadata fetched from Flathub AppStream.' : ''))}</p>
       </div>
     </div>
 

@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile, mkdir, copyFile } from "node:fs/promises"
 import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
-import { appManifestSchema, type AppManifest } from "../schema/schema.ts";
+import { appManifestSchema, type AppManifest, type AppstreamMetadata } from "../schema/schema.ts";
 
 const currentDir = import.meta.dirname ?? dirname(fileURLToPath(import.meta.url));
 const appsDir = resolve(currentDir, "../apps");
@@ -17,7 +17,7 @@ function escapeXml(unsafe: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function astToXml(blocks: AppManifest["appstream"]["metadata"]["description"]): string {
+function astToXml(blocks: AppstreamMetadata["description"]): string {
   let xml = "";
   for (const block of blocks) {
     if (block.type === "paragraph") {
@@ -44,6 +44,7 @@ async function exportCatalog() {
 
   const apps: Record<string, AppManifest> = {};
   let xmlComponents = "";
+  let flathubCount = 0;
 
   for (const file of files) {
     const slug = basename(file, ".json");
@@ -57,7 +58,12 @@ async function exportCatalog() {
 
     apps[slug] = manifest;
 
-    // Build AppStream XML component
+    if (manifest.appstream.type !== "manual") {
+      flathubCount++;
+      continue;
+    }
+
+    // Build AppStream XML component for manual manifests (Flathub entries are served upstream)
     const meta = manifest.appstream.metadata;
     const media = manifest.appstream.media;
 
@@ -155,7 +161,9 @@ ${xmlComponents}</components>
   await writeFile(resolve(distDir, "appstream.xml"), appstreamXml);
   const compressed = gzipSync(Buffer.from(appstreamXml, "utf8"));
   await writeFile(resolve(distDir, "appstream.xml.gz"), compressed);
-  console.log(`Generated dist/appstream.xml and dist/appstream.xml.gz (${(compressed.length / 1024).toFixed(1)} KB compressed)`);
+  console.log(
+    `Generated dist/appstream.xml and dist/appstream.xml.gz (${(compressed.length / 1024).toFixed(1)} KB compressed; ${flathubCount} Flathub manifest(s) omitted)`
+  );
 
   // 3. Copy icon assets to dist/icons and web/icons
   const iconsSrcDir = resolve(currentDir, "../icons");

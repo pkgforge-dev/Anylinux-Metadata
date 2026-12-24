@@ -209,7 +209,10 @@ async function validateManifestDir(
     }
 
     const manifest = result.data;
-    const appId = manifest.appstream.metadata.id;
+    const appId =
+      manifest.appstream.type === "manual"
+        ? manifest.appstream.metadata.id
+        : manifest.appstream.id;
 
     // 4. Global AppStream ID uniqueness across apps/ and blacklist/
     if (seenAppIds.has(appId)) {
@@ -217,6 +220,10 @@ async function validateManifestDir(
       errorCount++;
     } else {
       seenAppIds.set(appId, displayPath);
+    }
+
+    if (manifest.appstream.type !== "manual") {
+      continue;
     }
 
     // 5. Icon format and dimension checks aligned with apphub media rules
