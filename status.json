@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-24T11:08:27.963Z",
-  "totalAnylinuxApps": 541,
+  "updatedAt": "2026-12-25T11:17:31.677Z",
+  "totalAnylinuxApps": 542,
   "flathubCoveredCount": 265,
   "blacklistedCount": 28,
-  "targetCount": 248,
+  "targetCount": 249,
   "completedCount": 233,
-  "pendingCount": 15,
+  "pendingCount": 16,
   "progressPercent": 94,
   "completed": [
     {
@@ -1425,6 +1425,12 @@
       "url": "https://github.com/pkgforge-dev/Geardox-AppImage",
       "repo": "pkgforge-dev/Geardox-AppImage",
       "slug": "geardox"
+    },
+    {
+      "name": "Monstar",
+      "url": "https://github.com/pkgforge-dev/Monstar-AppImage",
+      "repo": "pkgforge-dev/Monstar-AppImage",
+      "slug": "monstar"
     },
     {
       "name": "osmin",

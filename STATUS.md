@@ -1,15 +1,15 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-24*
+*Last synchronized: 2026-12-25*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `541` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `542` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `265` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
-| **Target Database Apps** | `248` | Exclusive non-Flathub apps requiring metadata |
+| **Target Database Apps** | `249` | Exclusive non-Flathub apps requiring metadata |
 | **Completed Manifests** | `233` (`94%`) | Fully validated and ready |
-| **Pending Backlog** | `15` | Pending manifest creation or verification |
+| **Pending Backlog** | `16` | Pending manifest creation or verification |
 
 ## Completed Applications (233)
 
@@ -249,7 +249,7 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (15)
+## Pending Backlog (16)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -258,6 +258,7 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **describealaign** | `describealaign` | [`pkgforge-dev/describealaign-AppImage`](https://github.com/pkgforge-dev/describealaign-AppImage) |
 | **Firefox-PowerPC64** | `firefox-powerpc64` | [`pkgforge-dev/Firefox-PowerPC64-AppImage`](https://github.com/pkgforge-dev/Firefox-PowerPC64-AppImage) |
 | **Geardox** | `geardox` | [`pkgforge-dev/Geardox-AppImage`](https://github.com/pkgforge-dev/Geardox-AppImage) |
+| **Monstar** | `monstar` | [`pkgforge-dev/Monstar-AppImage`](https://github.com/pkgforge-dev/Monstar-AppImage) |
 | **osmin** | `osmin` | [`pkgforge-dev/osmin-AppImage`](https://github.com/pkgforge-dev/osmin-AppImage) |
 | **QQ** | `qq` | [`pkgforge-dev/QQ-AppImage-Enhanced`](https://github.com/pkgforge-dev/QQ-AppImage-Enhanced) |
 | **RSCode** | `rscode` | [`pkgforge-dev/rscode-appimage`](https://github.com/pkgforge-dev/rscode-appimage) |
