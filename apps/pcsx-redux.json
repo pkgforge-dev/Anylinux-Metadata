@@ -65,8 +65,8 @@
         "name": "GrumpyCoders",
         "url": "https://github.com/grumpycoders"
       },
-      "homepage": "https://github.com/grumpycoders/pcsx-redux",
-      "repository": "https://github.com/grumpycoders/pcsx-redux",
+      "homepage": "https://github.com/pcsx-redux/pcsx-redux",
+      "repository": "https://github.com/pcsx-redux/pcsx-redux",
       "keywords": [
         "playstation",
         "psx",
