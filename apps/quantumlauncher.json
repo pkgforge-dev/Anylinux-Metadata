@@ -2,7 +2,7 @@
   "appstream": {
     "type": "manual",
     "metadata": {
-      "id": "io.github.Mrmayman.QuantumLauncher",
+      "id": "io.github.mrmaydie.quantumlauncher",
       "name": "QuantumLauncher",
       "summary": "Lightweight and powerful open-source Minecraft launcher designed for high performance",
       "description": [
