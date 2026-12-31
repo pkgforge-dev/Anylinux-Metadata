@@ -1,15 +1,15 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-30*
+*Last synchronized: 2026-12-31*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Total AnyLinux AppImages** | `542` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| **Total AnyLinux AppImages** | `543` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
 | **Flathub Covered** | `265` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
-| **Target Database Apps** | `249` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `233` (`94%`) | Fully validated and ready |
-| **Pending Backlog** | `16` | Pending manifest creation or verification |
+| **Target Database Apps** | `250` | Exclusive non-Flathub apps requiring metadata |
+| **Completed Manifests** | `233` (`93%`) | Fully validated and ready |
+| **Pending Backlog** | `17` | Pending manifest creation or verification |
 
 ## Completed Applications (233)
 
@@ -249,7 +249,7 @@
 | **Stoat** | [`apps/stoat.json`](apps/stoat.json) | [`stoatchat/for-desktop`](https://github.com/stoatchat/for-desktop) |
 | **Vita3K** | [`apps/vita3k.json`](apps/vita3k.json) | [`vita3k/vita3k`](https://github.com/vita3k/vita3k) |
 
-## Pending Backlog (16)
+## Pending Backlog (17)
 
 To submit an application, use the [Application Submission Form](../../issues/new?template=add-app.yml) or open a pull request.
 
@@ -263,6 +263,7 @@ To submit an application, use the [Application Submission Form](../../issues/new
 | **QQ** | `qq` | [`pkgforge-dev/QQ-AppImage-Enhanced`](https://github.com/pkgforge-dev/QQ-AppImage-Enhanced) |
 | **RSCode** | `rscode` | [`pkgforge-dev/rscode-appimage`](https://github.com/pkgforge-dev/rscode-appimage) |
 | **TagStudio** | `tagstudio` | [`pkgforge-dev/TagStudio-AppImage`](https://github.com/pkgforge-dev/TagStudio-AppImage) |
+| **Velocitty** | `velocitty` | [`pkgforge-dev/Velocitty-AppImage`](https://github.com/pkgforge-dev/Velocitty-AppImage) |
 | **Blue Dove** | `blue-dove` | [`pkgforge-apps/blue-dove`](https://github.com/pkgforge-apps/blue-dove) |
 | **Citron Neo** | `citron-neo` | [`citron-neo`](https://github.com/citron-neo) |
 | **Kiwi Weather** | `kiwi-weather` | [`kem-a/kiwi-weather`](https://github.com/kem-a/kiwi-weather) |

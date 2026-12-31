@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-30T11:29:59.396Z",
-  "totalAnylinuxApps": 542,
+  "updatedAt": "2026-12-31T11:52:46.257Z",
+  "totalAnylinuxApps": 543,
   "flathubCoveredCount": 265,
   "blacklistedCount": 28,
-  "targetCount": 249,
+  "targetCount": 250,
   "completedCount": 233,
-  "pendingCount": 16,
-  "progressPercent": 94,
+  "pendingCount": 17,
+  "progressPercent": 93,
   "completed": [
     {
       "name": "12to11",
@@ -1455,6 +1455,12 @@
       "url": "https://github.com/pkgforge-dev/TagStudio-AppImage",
       "repo": "pkgforge-dev/TagStudio-AppImage",
       "slug": "tagstudio"
+    },
+    {
+      "name": "Velocitty",
+      "url": "https://github.com/pkgforge-dev/Velocitty-AppImage",
+      "repo": "pkgforge-dev/Velocitty-AppImage",
+      "slug": "velocitty"
     },
     {
       "name": "Blue Dove",
