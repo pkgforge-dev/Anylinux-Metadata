@@ -73,7 +73,7 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/geargrafx.png",
       "screenshots": [
         {
-          "caption": "Geargrafx interface screenshot 1",
+          "caption": "Geargrafx PC Engine emulator showing gameplay alongside hardware debuggers",
           "source": "https://www.geardome.com/files/geargrafx/geargrafx_debug_02.png"
         }
       ]

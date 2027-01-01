@@ -72,7 +72,7 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gearcoleco.png",
       "screenshots": [
         {
-          "caption": "Gearcoleco interface screenshot 1",
+          "caption": "Gearcoleco ColecoVision emulator displaying gameplay and debugger panels",
           "source": "https://www.geardome.com/files/gearcoleco/gearcoleco_debug_02.png"
         }
       ]

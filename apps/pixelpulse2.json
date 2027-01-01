@@ -88,7 +88,7 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/pixelpulse2.png",
       "screenshots": [
         {
-          "caption": "Pixelpulse2 interface screenshot 1",
+          "caption": "Pixelpulse2 dual-channel oscilloscope and signal monitoring interface",
           "source": "https://analogdevicesinc.github.io/Pixelpulse2/pp2screenshot.png"
         }
       ]

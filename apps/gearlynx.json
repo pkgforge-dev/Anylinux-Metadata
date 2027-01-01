@@ -72,7 +72,7 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gearlynx.png",
       "screenshots": [
         {
-          "caption": "Gearlynx interface screenshot 1",
+          "caption": "Gearlynx Atari Lynx emulator displaying gameplay and debugging views",
           "source": "https://www.geardome.com/files/gearlynx/gearlynx_debug_07.png"
         }
       ]

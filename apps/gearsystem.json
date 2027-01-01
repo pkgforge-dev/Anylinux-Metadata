@@ -72,7 +72,7 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/gearsystem.png",
       "screenshots": [
         {
-          "caption": "Gearsystem interface screenshot 1",
+          "caption": "Gearsystem Master System emulator showing gameplay alongside debugger windows",
           "source": "https://www.geardome.com/files/gearsystem/gearsystem_debug_03.png"
         }
       ]

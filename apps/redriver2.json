@@ -87,15 +87,15 @@
       "screenshots": [
         {
           "caption": "REDRIVER2 running in-game action on desktop",
-          "source": "https://i.ibb.co/2q1pp06/red2.png"
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/redriver2/action.webp"
         },
         {
           "caption": "REDRIVER2 vehicle gameplay showcase",
-          "source": "https://i.ibb.co/JxfC5xX/aaa.png"
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/redriver2/vehicle.webp"
         },
         {
           "caption": "REDRIVER2 in-game driving perspective",
-          "source": "https://i.ibb.co/ydLsK9z/aaa.png"
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/redriver2/driving.webp"
         }
       ]
     }

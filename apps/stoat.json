@@ -92,12 +92,12 @@
           "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/stoat/login.webp"
         },
         {
-          "caption": "Stoat chat interface",
-          "source": "https://stoat.chat/_astro/product.BRlszcml.png"
+          "caption": "Stoat chat interface displaying server channels, messages, and member list",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/stoat/chat.webp"
         },
         {
-          "caption": "Stoat theming",
-          "source": "https://stoat.chat/_astro/theming.D0GN9aVs.png"
+          "caption": "Stoat theming options and appearance customization",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/stoat/theming.webp"
         }
       ]
     }

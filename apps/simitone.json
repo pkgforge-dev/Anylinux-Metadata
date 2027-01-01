@@ -79,8 +79,8 @@
       "icon": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/icons/simitone.png",
       "screenshots": [
         {
-          "caption": "Simitone in-game 3D rendering and neighborhood gameplay interface",
-          "source": "https://user-images.githubusercontent.com/6294155/29047328-2bb60b54-7bc3-11e7-8d88-cee5309495ed.png"
+          "caption": "Simitone running The Sims 1 in 3D inside a furnished house",
+          "source": "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-Metadata/main/screenshots/simitone/gameplay.webp"
         }
       ]
     }
