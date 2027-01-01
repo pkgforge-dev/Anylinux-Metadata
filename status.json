@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T11:52:46.257Z",
+  "updatedAt": "2027-01-01T12:05:53.866Z",
   "totalAnylinuxApps": 543,
-  "flathubCoveredCount": 265,
+  "flathubCoveredCount": 266,
   "blacklistedCount": 28,
-  "targetCount": 250,
-  "completedCount": 233,
+  "targetCount": 249,
+  "completedCount": 232,
   "pendingCount": 17,
   "progressPercent": 93,
   "completed": [
@@ -1017,12 +1017,6 @@
       "slug": "roller"
     },
     {
-      "name": "rquickshare",
-      "url": "https://github.com/pkgforge-dev/rquickshare-AppImage-Enhanced",
-      "repo": "pkgforge-dev/rquickshare-AppImage-Enhanced",
-      "slug": "rquickshare"
-    },
-    {
       "name": "RSDKv3",
       "url": "https://github.com/pkgforge-dev/RSDKv3-AppImage",
       "repo": "pkgforge-dev/RSDKv3-AppImage",
@@ -1864,6 +1858,7 @@
     "RMG",
     "Rnote",
     "RocksnDiamonds",
+    "rquickshare",
     "Ruffle",
     "RustDesk",
     "SameBoy",

@@ -1,17 +1,17 @@
 # Catalog Coverage and Status Dashboard
 
-*Last synchronized: 2026-12-31*
+*Last synchronized: 2027-01-01*
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
 | **Total AnyLinux AppImages** | `543` | [pkgforge-dev/Anylinux-AppImages](https://github.com/pkgforge-dev/Anylinux-AppImages) |
-| **Flathub Covered** | `265` | Handled directly by Flathub AppStream |
+| **Flathub Covered** | `266` | Handled directly by Flathub AppStream |
 | **Blacklisted Manifests** | `28` | Excluded from catalog in `blacklist/` |
-| **Target Database Apps** | `250` | Exclusive non-Flathub apps requiring metadata |
-| **Completed Manifests** | `233` (`93%`) | Fully validated and ready |
+| **Target Database Apps** | `249` | Exclusive non-Flathub apps requiring metadata |
+| **Completed Manifests** | `232` (`93%`) | Fully validated and ready |
 | **Pending Backlog** | `17` | Pending manifest creation or verification |
 
-## Completed Applications (233)
+## Completed Applications (232)
 
 | Application | Manifest | Release Source |
 | :--- | :--- | :--- |
@@ -183,7 +183,6 @@
 | **Riseup-VPN** | [`apps/riseup-vpn.json`](apps/riseup-vpn.json) | [`pkgforge-dev/Riseup-VPN-AppImage`](https://github.com/pkgforge-dev/Riseup-VPN-AppImage) |
 | **rofi** | [`apps/rofi.json`](apps/rofi.json) | [`pkgforge-dev/rofi-AppImage`](https://github.com/pkgforge-dev/rofi-AppImage) |
 | **ROLLER** | [`apps/roller.json`](apps/roller.json) | [`pkgforge-dev/ROLLER-AppImage`](https://github.com/pkgforge-dev/ROLLER-AppImage) |
-| **rquickshare** | [`apps/rquickshare.json`](apps/rquickshare.json) | [`pkgforge-dev/rquickshare-AppImage-Enhanced`](https://github.com/pkgforge-dev/rquickshare-AppImage-Enhanced) |
 | **RSDKv3** | [`apps/rsdkv3.json`](apps/rsdkv3.json) | [`pkgforge-dev/RSDKv3-AppImage`](https://github.com/pkgforge-dev/RSDKv3-AppImage) |
 | **RSDKv4** | [`apps/rsdkv4.json`](apps/rsdkv4.json) | [`pkgforge-dev/RSDKv4-AppImage`](https://github.com/pkgforge-dev/RSDKv4-AppImage) |
 | **RVGL** | [`apps/rvgl.json`](apps/rvgl.json) | [`pkgforge-dev/RVGL-AppImage`](https://github.com/pkgforge-dev/RVGL-AppImage) |
